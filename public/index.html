@@ -10,6 +10,10 @@ h1{font-size:21px}.sub{opacity:.85;font-size:12.5px}
 #bar{display:flex;gap:6px;padding:8px 10px 4px}
 #bar input{flex:1;padding:11px;border-radius:12px;border:0;font-size:16px;min-width:0}
 #bar button{padding:11px 14px;border:0;border-radius:12px;background:#fe2c55;color:#fff;font-weight:700;font-size:15px}
+#viewers{display:inline-block;margin-top:6px;padding:5px 16px;border-radius:999px;background:rgba(254,44,85,.9);font-size:19px;font-weight:800;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+#testbar{padding:0 10px 6px}
+#test{width:100%;padding:12px;border:0;border-radius:12px;background:#25f4ee;color:#062a2a;font-weight:800;font-size:16px}
+#test.on{background:#ffd166;color:#4a3200}
 #status{text-align:center;font-size:12.5px;padding:2px 10px;min-height:17px;color:#ffd7e2}
 #menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
 .card{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.18);border-radius:18px;padding:16px 10px;text-align:center;cursor:pointer}
@@ -51,8 +55,9 @@ h1{font-size:21px}.sub{opacity:.85;font-size:12.5px}
 @keyframes fall{to{transform:translateY(340px) rotate(40deg);opacity:.2}}
 #win{position:fixed;inset:0;display:none;place-items:center;background:rgba(0,0,0,.78);font-size:30px;font-weight:800;text-align:center;padding:22px;z-index:9;line-height:1.4}
 </style></head><body>
-<header><h1>🐱 Live Interativa da Jaed</h1><div class="sub">Todos os nossos jogos — quem comanda é quem está assistindo!</div></header>
+<header><h1>🐱 Live Interativa da Jaed</h1><div class="sub">Todos os nossos jogos — quem comanda é quem está assistindo!</div><div id="viewers">👁️ — online</div></header>
 <div id="bar"><input id="user" placeholder="Seu @ do TikTok" value="jaedfreitas"><button id="go">Conectar</button></div>
+<div id="testbar"><button id="test">🧪 Testar sem conectar</button></div>
 <div id="status">Escolhe um jogo 👇 (conecta pelo @, sem senha)</div>
 
 <div id="menu"></div>
@@ -311,6 +316,7 @@ $('back').onclick=()=>{if(current&&current.stop)current.stop();current=null;
 /* ===== Eventos da live (WebSocket real) ===== */
 function handle(e){
   if(e.type==='status'){$('status').textContent=e.text;feed(e.text);return;}
+  if(e.type==='viewers'){$('viewers').textContent='👁️ '+Number(e.count).toLocaleString('pt-BR')+' online';return;}
   if(e.type==='gift'){gifters[e.user]=(gifters[e.user]||0)+e.coins;feed(`🎁 ${e.nickname||e.user} mandou ${e.gift} (+${e.coins})`);}
   if(e.type==='chat')feed(`💬 ${e.nickname||e.user}: ${e.comment}`);
   if(e.type==='follow')feed(`⭐ ${e.nickname||e.user} seguiu!`);
@@ -329,16 +335,31 @@ $('go').onclick=async()=>{const u=$('user').value.trim();if(!u)return;
   try{await fetch('/connect?user='+encodeURIComponent(u));}
   catch(err){$('status').textContent='Servidor da plataforma não alcançado — usa o modo demonstração ou publica o servidor.';}};
 
-/* ===== Modo demonstração: público simulado jogando ===== */
-if(new URLSearchParams(location.search).get('demo')){
-  $('status').textContent='🎬 MODO DEMONSTRAÇÃO — público simulado (escolhe um jogo!)';
+/* ===== Modo teste/demonstração: público simulado jogando ===== */
+let demoTimers=[];
+function startDemo(){
+  if(demoTimers.length)return;
+  $('status').textContent='🧪 MODO TESTE — público simulado (escolhe um jogo!)';
+  $('test').textContent='⏹️ Parar o teste';$('test').classList.add('on');
   const names=['Marina','Pedro','Ana','Lucas','Bia','Rafa','Gabi','Thiago','Lari','Enzo'];
   const gifts=[['Rosa',1],['Coração',5],['Sorvete',10],['Guarda-sol',20],['Coroa',100],['Foguete',500]];
   const chats=['A','B','1','2','3','4','5','6','7','8','9','E','A','O','pega','desejo','PRAIA','16','12','3'];
-  setInterval(()=>{const n=rnd(names);const r=Math.random();
+  let fakeViewers=40+Math.floor(Math.random()*80);
+  handle({type:'viewers',count:fakeViewers});
+  demoTimers.push(setInterval(()=>{fakeViewers=Math.max(5,fakeViewers+Math.floor(Math.random()*21)-8);
+    handle({type:'viewers',count:fakeViewers});},3000));
+  demoTimers.push(setInterval(()=>{const n=rnd(names);const r=Math.random();
     if(r<.55)handle({type:'chat',user:n,nickname:n,comment:rnd(chats)});
     else if(r<.85){const[g,c]=rnd(gifts);handle({type:'gift',user:n,nickname:n,gift:g,coins:c});}
-    else handle({type:'like',user:n,count:25});},1500);
+    else handle({type:'like',user:n,count:25});},1500));
 }
+function stopDemo(){
+  demoTimers.forEach(clearInterval);demoTimers=[];
+  $('test').textContent='🧪 Testar sem conectar';$('test').classList.remove('on');
+  $('viewers').textContent='👁️ — online';
+  $('status').textContent='Teste parado. Conecta pelo @ ou testa de novo 👇';
+}
+$('test').onclick=()=>demoTimers.length?stopDemo():startDemo();
+if(new URLSearchParams(location.search).get('demo'))startDemo();
 renderRank();
 </script></body></html>
