@@ -34,6 +34,10 @@ async function connectTikTok(username) {
   connection.on(WebcastEvent.FOLLOW, d => broadcast({ type: 'follow', user: d.user?.uniqueId || '', nickname: d.user?.nickname || '' }));
   connection.on(WebcastEvent.SHARE, d => broadcast({ type: 'share', user: d.user?.uniqueId || '' }));
   connection.on(WebcastEvent.MEMBER, d => broadcast({ type: 'join', user: d.user?.uniqueId || '', nickname: d.user?.nickname || '', avatar: d.user?.profilePictureUrl || '' }));
+  connection.on(WebcastEvent.ROOM_USER, d => {
+    const count = parseInt(d.totalUser || d.total || '0', 10);
+    if (!Number.isNaN(count)) broadcast({ type: 'viewers', count });
+  });
   connection.on(WebcastEvent.STREAM_END, () => broadcast({ type: 'status', text: 'A live terminou.' }));
 
   try {
