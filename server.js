@@ -253,7 +253,6 @@ if (!process.env.SESSION_SECRET) console.warn('[auth] SESSION_SECRET não defini
 const SESSION_MS = 30 * 24 * 60 * 60 * 1000;
 let sql = null;
 const memUsers = new Map(); let memNextId = 1;
-const memTrials = [];
 const memProcessedPayments = new Set(); // paymentIds do MP já convertidos em Pro (dev)
 const lastSeen = new Map(); // userId -> timestamp (online no painel admin)
 let dbReady = false;
@@ -276,12 +275,6 @@ async function initDB() {
     await sql`CREATE TABLE IF NOT EXISTS mp_payments (
       payment_id TEXT PRIMARY KEY,
       user_id INTEGER NOT NULL,
-      criado_em TIMESTAMPTZ NOT NULL DEFAULT now())`;
-    await sql`CREATE TABLE IF NOT EXISTS trials (
-      id SERIAL PRIMARY KEY,
-      token_hash TEXT UNIQUE NOT NULL,
-      ip_hash TEXT,
-      expira_em TIMESTAMPTZ NOT NULL,
       criado_em TIMESTAMPTZ NOT NULL DEFAULT now())`;
     console.log('[auth] Banco Postgres conectado (tabela users ok).');
   } else {
@@ -348,36 +341,20 @@ async function setUserPro(id, proAte, mpRef) {
   if (sql) { await sql`UPDATE users SET pro = ${!!proAte}, pro_ate = ${proAte}, mp_ref = COALESCE(${mpRef || null}, mp_ref) WHERE id = ${id}`; return; }
   const u = memUsers.get(Number(id)); if (u) { u.pro = !!proAte; u.pro_ate = proAte; if (mpRef) u.mp_ref = mpRef; }
 }
-// Teste grátis do Mestre: 2 minutos, uma vez, controlado no servidor
-// (cookie assinado + registro do token e do IP no banco).
-const TRIAL_MS = 2 * 60 * 1000;
+// Prévia dos jogos: público simulado no navegador, sem conta. A voz (/tts)
+// é liberada na prévia com limite por IP; conectar no TikTok (/connect),
+// WebSocket de eventos reais e /api/access continuam só para Pro/admin.
 function clientIp(req) {
   const fwd = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
   return fwd || req.socket.remoteAddress || '';
 }
-const sha256 = t => crypto.createHash('sha256').update(String(t)).digest('hex');
-function trialCookie(req, token) {
-  const secure = req.headers['x-forwarded-proto'] === 'https' || process.env.NODE_ENV === 'production';
-  return `interlive_trial=${encodeURIComponent(token)}; HttpOnly; Path=/; SameSite=Lax; Max-Age=${30 * 24 * 3600}${secure ? '; Secure' : ''}`;
-}
-function trialTokenFromReq(req) {
-  const m = /(?:^|;\s*)interlive_trial=([^;]+)/.exec(req.headers.cookie || '');
-  return m ? decodeURIComponent(m[1]) : null;
-}
-async function findTrial(tokenHash, ipHash) {
-  if (sql) {
-    const r = await sql`SELECT * FROM trials WHERE token_hash = ${tokenHash} OR (ip_hash = ${ipHash} AND criado_em > now() - interval '30 days') ORDER BY criado_em DESC LIMIT 1`;
-    return r[0] || null;
-  }
-  return [...memTrials].reverse().find(t => t.token_hash === tokenHash || (t.ip_hash === ipHash && Date.now() - t.criado_ms < 30 * 24 * 3600 * 1000)) || null;
-}
-async function currentTrial(req) {
-  const token = trialTokenFromReq(req);
-  if (!token) return null;
-  const t = await findTrial(sha256(token), sha256(clientIp(req)));
-  if (!t || t.token_hash !== sha256(token)) return null;
-  const expira = new Date(t.expira_em).getTime();
-  return { expiraEm: expira, ativo: expira > Date.now(), usado: true };
+const ttsPreviewHits = new Map(); // ip -> {n, reset}
+function ttsPreviewAllowed(req) {
+  const ip = clientIp(req), now = Date.now();
+  let h = ttsPreviewHits.get(ip);
+  if (!h || now > h.reset) { h = { n: 0, reset: now + 10 * 60 * 1000 }; ttsPreviewHits.set(ip, h); }
+  if (ttsPreviewHits.size > 5000) ttsPreviewHits.clear();
+  return ++h.n <= 40; // 40 falas a cada 10 min por IP fora do Pro
 }
 // Mercado Pago (dormente sem MERCADOPAGO_ACCESS_TOKEN)
 const MP_TOKEN = () => (process.env.MERCADOPAGO_ACCESS_TOKEN || '').trim();
@@ -567,32 +544,13 @@ async function handleAuthAPI(req, res, pathname) {
     if (req.method === 'GET' && pathname === '/api/plan') {
       return sendJSON(res, 200, { preco: PRO_PRICE, pagamentoAtivo: !!MP_TOKEN() });
     }
-    if (req.method === 'GET' && pathname === '/api/trial/status') {
-      const t = await currentTrial(req);
-      return sendJSON(res, 200, t ? { usado: true, ativo: t.ativo, expiraEm: t.expiraEm } : { usado: false, ativo: false });
-    }
-    if (req.method === 'POST' && pathname === '/api/trial/start') {
-      const me = await currentUserFromReq(req);
-      if (isProUser(me)) return sendJSON(res, 400, { error: 'Você já tem o Pro ativo! 👑' });
-      const ipHash = sha256(clientIp(req));
-      const existing = await findTrial(sha256(trialTokenFromReq(req) || ''), ipHash);
-      if (existing) {
-        const expira = new Date(existing.expira_em).getTime();
-        if (expira > Date.now() && existing.token_hash === sha256(trialTokenFromReq(req) || ''))
-          return sendJSON(res, 200, { expiraEm: expira });
-        return sendJSON(res, 403, { error: 'Seu teste grátis de 2 minutos já foi usado. Assine o InterLive Pro para continuar jogando. 👑', code: 'trial_used' });
-      }
-      const token = crypto.randomBytes(32).toString('base64url');
-      const expiraEm = Date.now() + TRIAL_MS;
-      if (sql) await sql`INSERT INTO trials (token_hash, ip_hash, expira_em) VALUES (${sha256(token)}, ${ipHash}, ${new Date(expiraEm).toISOString()})`;
-      else memTrials.push({ token_hash: sha256(token), ip_hash: ipHash, expira_em: new Date(expiraEm).toISOString(), criado_ms: Date.now() });
-      return sendJSON(res, 200, { expiraEm }, { 'Set-Cookie': trialCookie(req, token) });
+    if (pathname === '/api/trial/status' || pathname === '/api/trial/start') {
+      return sendJSON(res, 410, { error: 'O teste de 2 minutos acabou. Veja a prévia dos jogos no botão 👀 Prévia de cada jogo, ou assine o InterLive Pro. 👑', code: 'trial_removed' });
     }
     if (req.method === 'POST' && pathname === '/api/access') {
       const { game } = await readJSONBody(req);
       const me = await currentUserFromReq(req);
       if (isProUser(me)) return sendJSON(res, 200, { ok: true });
-      if (game === 'genio') { const t = await currentTrial(req); if (t && t.ativo) return sendJSON(res, 200, { ok: true, trial: true }); }
       return sendJSON(res, 403, { error: 'Este jogo é do InterLive Pro. Assine por R$ 9,90/mês para liberar todos os jogos. 👑', code: 'pro_required' });
     }
     if (req.method === 'POST' && pathname === '/api/checkout') {
@@ -754,13 +712,11 @@ const server = http.createServer(async (req, res) => {
   const pathname0 = new URL(req.url, 'http://x').pathname;
   if (pathname0.startsWith('/api/')) { handleAuthAPI(req, res, pathname0); return; }
   if (req.url.startsWith('/tts') || req.url.startsWith('/connect')) {
-    // Jogos Pro: só Pro/admin; teste grátis só no Mestre (voz + conectar).
+    // Conectar no TikTok: só Pro/admin. Voz: Pro livre; prévia com limite por IP.
     const me = dbReady ? await currentUserFromReq(req).catch(() => null) : null;
     if (!isProUser(me)) {
-      const game = new URL(req.url, 'http://x').searchParams.get('game') || '';
-      const t = await currentTrial(req).catch(() => null);
-      const trialOk = t && t.ativo && (req.url.startsWith('/tts') || game === 'genio');
-      if (!trialOk) { sendJSON(res, 403, { error: 'Este jogo é do InterLive Pro. Assine por R$ 9,90/mês para liberar todos os jogos. 👑', code: 'pro_required' }); return; }
+      if (req.url.startsWith('/connect')) { sendJSON(res, 403, { error: 'Este jogo é do InterLive Pro. Assine por R$ 9,90/mês para liberar todos os jogos. 👑', code: 'pro_required' }); return; }
+      if (!ttsPreviewAllowed(req)) { sendJSON(res, 429, { error: 'Prévia: limite de voz atingido por agora. Assine o InterLive Pro para usar sem limite. 👑', code: 'preview_tts_limit' }); return; }
     }
   }
   if (req.url.startsWith('/tts')) { handleTTS(req, res); return; }
@@ -788,9 +744,7 @@ const server = http.createServer(async (req, res) => {
 const wss = new WebSocketServer({ server, verifyClient: async (info, cb) => {
   try {
     const u = dbReady ? await currentUserFromReq(info.req) : null;
-    if (isProUser(u)) return cb(true);
-    const t = await currentTrial(info.req);
-    cb(!!(t && t.ativo), 403, 'pro necessario');
+    cb(isProUser(u), 403, 'pro necessario');
   } catch { cb(false, 403, 'pro necessario'); }
 } });
 wss.on('connection', ws => { clients.add(ws); ws.on('close', () => clients.delete(ws));
