@@ -31,8 +31,8 @@ async function connectTikTok(username) {
       avatar: d.user?.profilePictureUrl || '' });
   });
   connection.on(WebcastEvent.CHAT, d => broadcast({ type: 'chat', user: d.user?.uniqueId || '', nickname: d.user?.nickname || '', comment: d.comment || '', avatar: d.user?.profilePictureUrl || '' }));
-  connection.on(WebcastEvent.LIKE, d => broadcast({ type: 'like', user: d.user?.uniqueId || '', count: d.likeCount || 1, total: d.totalLikeCount || 0 }));
-  connection.on(WebcastEvent.FOLLOW, d => broadcast({ type: 'follow', user: d.user?.uniqueId || '', nickname: d.user?.nickname || '' }));
+  connection.on(WebcastEvent.LIKE, d => broadcast({ type: 'like', user: d.user?.uniqueId || '', nickname: d.user?.nickname || '', count: d.likeCount || 1, total: d.totalLikeCount || 0, avatar: d.user?.profilePictureUrl || '' }));
+  connection.on(WebcastEvent.FOLLOW, d => broadcast({ type: 'follow', user: d.user?.uniqueId || '', nickname: d.user?.nickname || '', avatar: d.user?.profilePictureUrl || '' }));
   connection.on(WebcastEvent.SHARE, d => broadcast({ type: 'share', user: d.user?.uniqueId || '' }));
   connection.on(WebcastEvent.MEMBER, d => broadcast({ type: 'join', user: d.user?.uniqueId || '', nickname: d.user?.nickname || '', avatar: d.user?.profilePictureUrl || '' }));
   connection.on(WebcastEvent.ROOM_USER, d => {
