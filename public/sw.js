@@ -1,7 +1,7 @@
 // Service worker do InterLive (PWA)
 // Rede primeiro de verdade: index/navegação nunca vem de cache velho.
 // Cache só guarda ícones (reserva offline). /tts e WebSocket nunca são cacheados.
-const CACHE = 'interlive-v8';
+const CACHE = 'interlive-v9';
 const ASSETS = ['/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
