@@ -253,6 +253,7 @@ if (!process.env.SESSION_SECRET) console.warn('[auth] SESSION_SECRET não defini
 const SESSION_MS = 30 * 24 * 60 * 60 * 1000;
 let sql = null;
 const memUsers = new Map(); let memNextId = 1;
+const memTrials = [];
 const lastSeen = new Map(); // userId -> timestamp (online no painel admin)
 let dbReady = false;
 
@@ -267,6 +268,15 @@ async function initDB() {
       senha_hash TEXT NOT NULL,
       status TEXT NOT NULL DEFAULT 'ativo',
       admin BOOLEAN NOT NULL DEFAULT FALSE,
+      criado_em TIMESTAMPTZ NOT NULL DEFAULT now())`;
+    await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS pro BOOLEAN NOT NULL DEFAULT FALSE`;
+    await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS pro_ate TIMESTAMPTZ`;
+    await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS mp_ref TEXT`;
+    await sql`CREATE TABLE IF NOT EXISTS trials (
+      id SERIAL PRIMARY KEY,
+      token_hash TEXT UNIQUE NOT NULL,
+      ip_hash TEXT,
+      expira_em TIMESTAMPTZ NOT NULL,
       criado_em TIMESTAMPTZ NOT NULL DEFAULT now())`;
     console.log('[auth] Banco Postgres conectado (tabela users ok).');
   } else {
@@ -303,11 +313,11 @@ async function createUser({ nome, email, senha_hash, admin = false }) {
     const r = await sql`INSERT INTO users (nome, email, senha_hash, admin) VALUES (${nome}, ${email}, ${senha_hash}, ${admin}) RETURNING *`;
     return r[0];
   }
-  const u = { id: memNextId++, nome, email, senha_hash, status: 'ativo', admin, criado_em: new Date().toISOString() };
+  const u = { id: memNextId++, nome, email, senha_hash, status: 'ativo', admin, pro: false, pro_ate: null, mp_ref: null, criado_em: new Date().toISOString() };
   memUsers.set(u.id, u); return u;
 }
 async function listUsers() {
-  if (sql) return sql`SELECT id, nome, email, status, admin, criado_em FROM users ORDER BY criado_em ASC`;
+  if (sql) return sql`SELECT id, nome, email, status, admin, pro, pro_ate, criado_em FROM users ORDER BY criado_em ASC`;
   return [...memUsers.values()].sort((a, b) => a.id - b.id);
 }
 async function setUserStatus(id, status) {
@@ -321,6 +331,60 @@ async function setAdmin(id, admin) {
 async function deleteUser(id) {
   if (sql) { const r = await sql`DELETE FROM users WHERE id = ${id} RETURNING id`; return r.length > 0; }
   return memUsers.delete(Number(id));
+}
+function isProUser(u) {
+  if (!u || u.status === 'bloqueado') return false;
+  if (u.admin) return true;
+  if (!u.pro) return false;
+  if (!u.pro_ate) return true;
+  return new Date(u.pro_ate).getTime() > Date.now();
+}
+async function setUserPro(id, proAte, mpRef) {
+  if (sql) { await sql`UPDATE users SET pro = ${!!proAte}, pro_ate = ${proAte}, mp_ref = COALESCE(${mpRef || null}, mp_ref) WHERE id = ${id}`; return; }
+  const u = memUsers.get(Number(id)); if (u) { u.pro = !!proAte; u.pro_ate = proAte; if (mpRef) u.mp_ref = mpRef; }
+}
+// Teste grátis do Mestre: 2 minutos, uma vez, controlado no servidor
+// (cookie assinado + registro do token e do IP no banco).
+const TRIAL_MS = 2 * 60 * 1000;
+function clientIp(req) {
+  const fwd = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+  return fwd || req.socket.remoteAddress || '';
+}
+const sha256 = t => crypto.createHash('sha256').update(String(t)).digest('hex');
+function trialCookie(req, token) {
+  const secure = req.headers['x-forwarded-proto'] === 'https' || process.env.NODE_ENV === 'production';
+  return `interlive_trial=${encodeURIComponent(token)}; HttpOnly; Path=/; SameSite=Lax; Max-Age=${30 * 24 * 3600}${secure ? '; Secure' : ''}`;
+}
+function trialTokenFromReq(req) {
+  const m = /(?:^|;\s*)interlive_trial=([^;]+)/.exec(req.headers.cookie || '');
+  return m ? decodeURIComponent(m[1]) : null;
+}
+async function findTrial(tokenHash, ipHash) {
+  if (sql) {
+    const r = await sql`SELECT * FROM trials WHERE token_hash = ${tokenHash} OR (ip_hash = ${ipHash} AND criado_em > now() - interval '30 days') ORDER BY criado_em DESC LIMIT 1`;
+    return r[0] || null;
+  }
+  return [...memTrials].reverse().find(t => t.token_hash === tokenHash || (t.ip_hash === ipHash && Date.now() - t.criado_ms < 30 * 24 * 3600 * 1000)) || null;
+}
+async function currentTrial(req) {
+  const token = trialTokenFromReq(req);
+  if (!token) return null;
+  const t = await findTrial(sha256(token), sha256(clientIp(req)));
+  if (!t || t.token_hash !== sha256(token)) return null;
+  const expira = new Date(t.expira_em).getTime();
+  return { expiraEm: expira, ativo: expira > Date.now(), usado: true };
+}
+// Mercado Pago (dormente sem MERCADOPAGO_ACCESS_TOKEN)
+const MP_TOKEN = () => (process.env.MERCADOPAGO_ACCESS_TOKEN || '').trim();
+const PRO_PRICE = 9.90;
+async function mpFetch(pathname, opts = {}) {
+  const r = await fetch('https://api.mercadopago.com' + pathname, {
+    ...opts,
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${MP_TOKEN()}`, ...(opts.headers || {}) },
+  });
+  let data = {}; try { data = await r.json(); } catch {}
+  if (!r.ok) throw new Error(data.message || `Mercado Pago respondeu ${r.status}`);
+  return data;
 }
 function hashPassword(senha) {
   const salt = crypto.randomBytes(16);
@@ -369,6 +433,8 @@ async function currentUserFromReq(req) {
 }
 function publicUser(u) {
   return { id: u.id, nome: u.nome, email: u.email, status: u.status, admin: !!u.admin,
+    pro: isProUser(u),
+    pro_ate: u.pro_ate instanceof Date ? u.pro_ate.toISOString() : (u.pro_ate || null),
     criado_em: u.criado_em instanceof Date ? u.criado_em.toISOString() : u.criado_em };
 }
 function sendJSON(res, code, obj, extraHeaders = {}) {
@@ -426,6 +492,115 @@ async function handleAuthAPI(req, res, pathname) {
       if (!user) return sendJSON(res, 401, { error: 'Não logado.' });
       return sendJSON(res, 200, { user: publicUser(user) });
     }
+    if (req.method === 'GET' && pathname === '/api/plan') {
+      return sendJSON(res, 200, { preco: PRO_PRICE, pagamentoAtivo: !!MP_TOKEN() });
+    }
+    if (req.method === 'GET' && pathname === '/api/trial/status') {
+      const t = await currentTrial(req);
+      return sendJSON(res, 200, t ? { usado: true, ativo: t.ativo, expiraEm: t.expiraEm } : { usado: false, ativo: false });
+    }
+    if (req.method === 'POST' && pathname === '/api/trial/start') {
+      const me = await currentUserFromReq(req);
+      if (isProUser(me)) return sendJSON(res, 400, { error: 'Você já tem o Pro ativo! 👑' });
+      const ipHash = sha256(clientIp(req));
+      const existing = await findTrial(sha256(trialTokenFromReq(req) || ''), ipHash);
+      if (existing) {
+        const expira = new Date(existing.expira_em).getTime();
+        if (expira > Date.now() && existing.token_hash === sha256(trialTokenFromReq(req) || ''))
+          return sendJSON(res, 200, { expiraEm: expira });
+        return sendJSON(res, 403, { error: 'Seu teste grátis de 2 minutos já foi usado. Assine o InterLive Pro para continuar jogando. 👑', code: 'trial_used' });
+      }
+      const token = crypto.randomBytes(32).toString('base64url');
+      const expiraEm = Date.now() + TRIAL_MS;
+      if (sql) await sql`INSERT INTO trials (token_hash, ip_hash, expira_em) VALUES (${sha256(token)}, ${ipHash}, ${new Date(expiraEm).toISOString()})`;
+      else memTrials.push({ token_hash: sha256(token), ip_hash: ipHash, expira_em: new Date(expiraEm).toISOString(), criado_ms: Date.now() });
+      return sendJSON(res, 200, { expiraEm }, { 'Set-Cookie': trialCookie(req, token) });
+    }
+    if (req.method === 'POST' && pathname === '/api/access') {
+      const { game } = await readJSONBody(req);
+      const me = await currentUserFromReq(req);
+      if (isProUser(me)) return sendJSON(res, 200, { ok: true });
+      if (game === 'genio') { const t = await currentTrial(req); if (t && t.ativo) return sendJSON(res, 200, { ok: true, trial: true }); }
+      return sendJSON(res, 403, { error: 'Este jogo é do InterLive Pro. Assine por R$ 9,90/mês para liberar todos os jogos. 👑', code: 'pro_required' });
+    }
+    if (req.method === 'POST' && pathname === '/api/checkout') {
+      const me = await currentUserFromReq(req);
+      if (!me) return sendJSON(res, 401, { error: 'Cria sua conta ou entra para assinar.' });
+      if (isProUser(me)) return sendJSON(res, 400, { error: 'Você já tem o Pro ativo! 👑' });
+      if (!MP_TOKEN()) return sendJSON(res, 503, { error: 'O pagamento online ainda está em ativação. Nenhum valor foi cobrado.', code: 'payment_not_configured' });
+      const { metodo } = await readJSONBody(req);
+      const base = (process.env.PUBLIC_URL || `https://${req.headers.host}`).replace(/\/$/, '');
+      try {
+        if (metodo === 'Pix') {
+          // Pix: pagamento de 1 mês (renova pagando de novo); webhook libera 30 dias.
+          const pref = await mpFetch('/checkout/preferences', { method: 'POST', body: JSON.stringify({
+            items: [{ title: 'InterLive Pro — 1 mês', quantity: 1, unit_price: PRO_PRICE, currency_id: 'BRL' }],
+            payer: { email: me.email },
+            external_reference: String(me.id),
+            back_urls: { success: base + '/', pending: base + '/', failure: base + '/' },
+            notification_url: base + '/api/webhooks/mercadopago',
+          }) });
+          return sendJSON(res, 200, { init_point: pref.init_point });
+        }
+        // Cartão: assinatura mensal que renova sozinha.
+        const pre = await mpFetch('/preapproval', { method: 'POST', body: JSON.stringify({
+          reason: 'InterLive Pro',
+          auto_recurring: { frequency: 1, frequency_type: 'months', transaction_amount: PRO_PRICE, currency_id: 'BRL' },
+          payer_email: me.email,
+          back_url: base + '/',
+          external_reference: String(me.id),
+          status: 'pending',
+        }) });
+        await setUserPro(me.id, me.pro_ate || null, pre.id).catch(() => {});
+        return sendJSON(res, 200, { init_point: pre.init_point });
+      } catch (e) {
+        console.error('[mp] checkout falhou:', e.message);
+        return sendJSON(res, 502, { error: 'Não consegui iniciar o pagamento no Mercado Pago. Tenta de novo em instantes.' });
+      }
+    }
+    if (req.method === 'POST' && pathname === '/api/webhooks/mercadopago') {
+      // Dormente sem token: confirma o recebimento e não mexe em nada.
+      if (!MP_TOKEN()) return sendJSON(res, 200, { ok: true, ignored: true });
+      const body = await readJSONBody(req).catch(() => ({}));
+      const url = new URL(req.url, 'http://x');
+      const type = body.type || url.searchParams.get('type') || '';
+      const dataId = (body.data && body.data.id) || url.searchParams.get('data.id') || '';
+      // Assinatura do webhook (se o segredo estiver configurado)
+      const secret = (process.env.MERCADOPAGO_WEBHOOK_SECRET || '').trim();
+      if (secret) {
+        const sig = String(req.headers['x-signature'] || '');
+        const ts = (/(?:^|,)ts=([^,]+)/.exec(sig) || [])[1] || '';
+        const v1 = (/(?:^|,)v1=([^,]+)/.exec(sig) || [])[1] || '';
+        const manifest = `id:${String(dataId).toLowerCase()};request-id:${req.headers['x-request-id'] || ''};ts:${ts};`;
+        const expected = crypto.createHmac('sha256', secret).update(manifest).digest('hex');
+        if (!v1 || v1.length !== expected.length || !crypto.timingSafeEqual(Buffer.from(v1), Buffer.from(expected)))
+          return sendJSON(res, 401, { error: 'assinatura inválida' });
+      }
+      try {
+        // Nunca confiar só no aviso: busca o recurso no Mercado Pago.
+        if (type === 'payment' && dataId) {
+          const pay = await mpFetch('/v1/payments/' + encodeURIComponent(dataId));
+          const uid = Number(pay.external_reference);
+          if (uid && pay.status === 'approved' && Number(pay.transaction_amount) >= PRO_PRICE - 0.01) {
+            const u = await findUserById(uid);
+            const base = u && u.pro_ate && new Date(u.pro_ate) > new Date() ? new Date(u.pro_ate) : new Date();
+            await setUserPro(uid, new Date(base.getTime() + 30 * 24 * 3600 * 1000).toISOString(), String(pay.id));
+            console.log('[mp] Pro liberado (Pix/pagamento) para usuário', uid);
+          }
+        } else if ((type === 'subscription_preapproval' || type === 'preapproval') && dataId) {
+          const pre = await mpFetch('/preapproval/' + encodeURIComponent(dataId));
+          const uid = Number(pre.external_reference);
+          if (uid && pre.status === 'authorized') {
+            await setUserPro(uid, new Date(Date.now() + 35 * 24 * 3600 * 1000).toISOString(), pre.id);
+            console.log('[mp] Pro liberado (assinatura cartão) para usuário', uid);
+          } else if (uid && (pre.status === 'cancelled' || pre.status === 'paused')) {
+            await setUserPro(uid, null, pre.id);
+            console.log('[mp] Pro removido (assinatura', pre.status + ') usuário', uid);
+          }
+        }
+      } catch (e) { console.error('[mp] webhook:', e.message); }
+      return sendJSON(res, 200, { ok: true });
+    }
     // ===== Admin =====
     if (pathname.startsWith('/api/admin/')) {
       const me = await currentUserFromReq(req);
@@ -444,6 +619,17 @@ async function handleAuthAPI(req, res, pathname) {
         await setUserStatus(target.id, m[2] === 'block' ? 'bloqueado' : 'ativo');
         if (m[2] === 'block') lastSeen.delete(target.id);
         return sendJSON(res, 200, { ok: true });
+      }
+      const pr = /^\/api\/admin\/users\/(\d+)\/pro$/.exec(pathname);
+      if (pr && (req.method === 'POST' || req.method === 'DELETE')) {
+        const target = await findUserById(Number(pr[1]));
+        if (!target) return sendJSON(res, 404, { error: 'Usuário não encontrado.' });
+        if (target.admin) return sendJSON(res, 400, { error: 'A administradora já tem tudo liberado. 👑' });
+        if (req.method === 'DELETE') { await setUserPro(target.id, null); return sendJSON(res, 200, { ok: true }); }
+        const { dias } = await readJSONBody(req).catch(() => ({}));
+        const d = Math.min(366, Math.max(1, Number(dias) || 30));
+        await setUserPro(target.id, new Date(Date.now() + d * 24 * 3600 * 1000).toISOString());
+        return sendJSON(res, 200, { ok: true, dias: d });
       }
       const d = /^\/api\/admin\/users\/(\d+)$/.exec(pathname);
       if (req.method === 'DELETE' && d) {
@@ -466,9 +652,14 @@ const server = http.createServer(async (req, res) => {
   const pathname0 = new URL(req.url, 'http://x').pathname;
   if (pathname0.startsWith('/api/')) { handleAuthAPI(req, res, pathname0); return; }
   if (req.url.startsWith('/tts') || req.url.startsWith('/connect')) {
-    // Jogos só para quem está logado no InterLive
-    const logged = dbReady && await currentUserFromReq(req).catch(() => null);
-    if (!logged) { sendJSON(res, 401, { error: 'Faça login no InterLive para usar.' }); return; }
+    // Jogos Pro: só Pro/admin; teste grátis só no Mestre (voz + conectar).
+    const me = dbReady ? await currentUserFromReq(req).catch(() => null) : null;
+    if (!isProUser(me)) {
+      const game = new URL(req.url, 'http://x').searchParams.get('game') || '';
+      const t = await currentTrial(req).catch(() => null);
+      const trialOk = t && t.ativo && (req.url.startsWith('/tts') || game === 'genio');
+      if (!trialOk) { sendJSON(res, 403, { error: 'Este jogo é do InterLive Pro. Assine por R$ 9,90/mês para liberar todos os jogos. 👑', code: 'pro_required' }); return; }
+    }
   }
   if (req.url.startsWith('/tts')) { handleTTS(req, res); return; }
   if (req.url.startsWith('/connect')) {
@@ -493,8 +684,12 @@ const server = http.createServer(async (req, res) => {
 });
 
 const wss = new WebSocketServer({ server, verifyClient: async (info, cb) => {
-  try { const u = dbReady && await currentUserFromReq(info.req); cb(!!u, 401, 'login necessario'); }
-  catch { cb(false, 401, 'login necessario'); }
+  try {
+    const u = dbReady ? await currentUserFromReq(info.req) : null;
+    if (isProUser(u)) return cb(true);
+    const t = await currentTrial(info.req);
+    cb(!!(t && t.ativo), 403, 'pro necessario');
+  } catch { cb(false, 403, 'pro necessario'); }
 } });
 wss.on('connection', ws => { clients.add(ws); ws.on('close', () => clients.delete(ws));
   ws.send(JSON.stringify({ type: 'status', text: currentUser ? `Ouvindo @${currentUser}` : 'Digite seu @ e toque em Conectar' })); });
