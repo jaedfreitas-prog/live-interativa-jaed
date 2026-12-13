@@ -2096,6 +2096,192 @@ body.in-game .hero,body.in-game .stats3,body.in-game .home-card,body.in-game .se
 @media(max-width:380px){.ad-letter{width:29px;height:40px;font-size:22px}.ad-board{width:92vw}
  .ad-big-gifter{max-width:34%}.ad-title{padding-right:28%}.ad-support{gap:7px}}
 
+/* ===== Alistamento Militar: fila, oficial, cartão e soldado ===== */
+.al-wrap{width:100%;max-width:460px}
+.al-scene{position:relative;width:100%;height:min(64dvh,580px);min-height:470px;border-radius:24px;overflow:hidden;cursor:pointer;
+ background:linear-gradient(180deg,#bfe6f2 0%,#dff3f7 30%,#eef7f9 46%,#f4efe2 46.2%,#efe6d2 100%);
+ box-shadow:inset 0 0 0 2px rgba(255,255,255,.55),0 14px 34px rgba(20,58,84,.45);color:#17324a;
+ font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.al-scene *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.al-sol{position:absolute;top:7%;left:50%;transform:translateX(-50%);width:17%;aspect-ratio:1;border-radius:50%;
+ background:radial-gradient(circle,#fffbe8,#fff3c4 60%,rgba(255,243,196,0) 72%)}
+.al-montanha{position:absolute;top:15%;width:70%;height:16%;background:linear-gradient(#ffffff,#d7e9f2);
+ clip-path:polygon(0 100%,22% 35%,38% 62%,55% 18%,72% 55%,88% 30%,100% 100%)}
+.al-montanha.esq{left:-18%}.al-montanha.dir{right:-18%;transform:scaleX(-1)}
+.al-torre{position:absolute;top:10%;left:4%;width:9%;height:26%}
+.al-radar{position:absolute;top:18%;left:10.5%;width:14%;aspect-ratio:1;border-radius:50%;
+ background:radial-gradient(circle at 65% 40%,#fff,#cfdde6 70%);box-shadow:inset -6px -6px 14px rgba(90,120,140,.35)}
+.al-trilho{position:absolute;top:30%;left:0;right:0;height:1.2%;opacity:.7;
+ background:repeating-linear-gradient(90deg,#8a97a3 0 3%,transparent 3% 6%)}
+.al-vagao{position:absolute;top:22%;width:23%;height:7.5%;border-radius:12px;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.al-vagao::before{content:'';position:absolute;inset:22% 8% auto;height:34%;
+ background:repeating-linear-gradient(90deg,#ffe9a8 0 13%,transparent 13% 20%)}
+.al-vagao::after{content:'';position:absolute;left:12%;right:12%;bottom:-38%;height:38%;
+ background:linear-gradient(90deg,#5b6a75 0 6%,transparent 6% 47%,#5b6a75 47% 53%,transparent 53% 94%,#5b6a75 94%)}
+.al-v1{left:14%;background:linear-gradient(#f07840,#d95d28)}
+.al-v2{left:39%;background:linear-gradient(#e8433f,#c92f2c);width:25%;top:21.2%;height:8.4%}
+.al-v3{right:13%;background:linear-gradient(#f07840,#d95d28)}
+.al-v4{right:-6%;background:linear-gradient(#f5a83d,#e08f22)}
+.al-cupula{position:absolute;top:19.2%;left:49%;width:6%;aspect-ratio:1;border-radius:50%;
+ background:radial-gradient(circle at 40% 35%,#fff,#b9cdd9)}
+.al-campo{position:absolute;top:31.5%;left:0;right:0;height:15%;background:linear-gradient(#e8f3f7,#dfeef4)}
+.al-mancha{position:absolute;border-radius:50%;background:rgba(160,190,205,.35)}
+.al-barril{position:absolute;width:3.4%;height:2.4%;border-radius:3px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+.al-cerca{position:absolute;top:45%;left:0;right:0;height:3.4%;border-top:2px solid #93a5b1;border-bottom:2px solid #93a5b1;
+ background:repeating-linear-gradient(45deg,transparent 0 10px,rgba(110,125,135,.55) 10px 11px,transparent 11px 22px),
+ repeating-linear-gradient(-45deg,transparent 0 10px,rgba(110,125,135,.55) 10px 11px,transparent 11px 22px)}
+.al-bandeira{position:absolute;top:42%;width:8.5%;height:7.5%;z-index:2;color:#ffd94d;text-align:center;
+ clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);padding-top:2.2%;font-size:clamp(12px,3.4vw,20px)}
+.al-band-azul{left:12%;background:linear-gradient(#1d4e6e,#143a54)}
+.al-band-verm{right:12%;background:linear-gradient(#d92b4f,#b31b3c)}
+.al-chao{position:absolute;top:48.5%;left:0;right:0;bottom:9%;background:linear-gradient(#f6efdd,#eadfc6)}
+.al-chao::before{content:'';position:absolute;inset:0;
+ background:repeating-linear-gradient(0deg,transparent 0 34px,rgba(180,160,120,.18) 34px 35px),
+ repeating-linear-gradient(90deg,transparent 0 44px,rgba(180,160,120,.14) 44px 45px)}
+.al-caminho{position:absolute;left:3%;bottom:9%;width:36%;height:27%;opacity:.95;border-radius:0 60px 0 0;
+ background:linear-gradient(#7d9b8a,#5f7f6e);transform:skewX(-8deg)}
+.al-tapete{position:absolute;right:-4%;bottom:9%;width:52%;height:27%;
+ background:linear-gradient(105deg,#e91e63,#c2185b);clip-path:polygon(38% 0,62% 0,100% 100%,30% 100%)}
+.al-tapete::after{content:'';position:absolute;inset:0;
+ background:radial-gradient(ellipse 22% 12% at 50% 18%,rgba(255,255,255,.28),transparent 70%)}
+.al-neve{position:absolute;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+.al-floco{position:absolute;top:-4%;border-radius:50%;background:#fff;opacity:.9;animation:alCair linear infinite}
+@keyframes alCair{to{transform:translate(3vw,112%) translateY(600px)}}
+.al-titulo{position:absolute;top:1.4%;left:50%;transform:translateX(-50%);z-index:30;white-space:nowrap;
+ background:linear-gradient(90deg,#143a54,#1d5c7a,#143a54);color:#fff;font-weight:900;letter-spacing:.5px;
+ padding:6px 18px;border-radius:999px;border:2px solid #ffd94d;font-size:clamp(13px,4vw,20px);
+ box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.al-online{position:absolute;top:7.6%;left:3%;z-index:30;background:rgba(20,58,84,.92);color:#fff;
+ border-radius:999px;padding:4px 12px;font-weight:800;font-size:clamp(11px,3.2vw,15px);border:2px solid rgba(255,255,255,.5)}
+.al-online i{display:inline-block;width:.62em;height:.62em;border-radius:50%;background:#39e07a;margin-right:.35em;animation:alPulsa 1.2s infinite}
+@keyframes alPulsa{50%{opacity:.35}}
+.al-ranking{position:absolute;top:7.6%;right:3%;z-index:30;background:rgba(16,32,48,.85);color:#ffe9a8;
+ border-radius:12px;padding:6px 11px;font-size:clamp(9px,2.7vw,12.5px);font-weight:700;line-height:1.45;
+ min-width:34%;max-width:46%;border:1px solid rgba(255,217,77,.55)}
+.al-ranking b{color:#fff;display:block;font-size:1.05em}
+.al-ranking .al-rrow{display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden}
+.al-ranking .al-rrow b{white-space:nowrap;color:#ffd94d}
+.al-ranking .al-rrow .nx-av{border-width:1.5px}
+.al-ranking .al-rname{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;color:#fff}
+.al-faixa{position:absolute;top:17.2%;left:50%;transform:translate(-50%,-16px);z-index:31;max-width:96%;
+ background:linear-gradient(90deg,#20262e,#39434e,#20262e);color:#fff;font-weight:900;padding:7px 18px;
+ border-radius:10px;border:2px solid #ffd94d;font-size:clamp(11px,3.5vw,17px);white-space:nowrap;
+ overflow:hidden;text-overflow:ellipsis;opacity:0;transition:.35s;pointer-events:none}
+.al-faixa.mostra{opacity:1;transform:translate(-50%,0)}
+.al-balcao{position:absolute;left:50%;bottom:24%;transform:translateX(-50%);width:72%;z-index:10;text-align:center}
+.al-oficial{width:34%;margin:0 auto -4%;position:relative;z-index:1;animation:alRespira 2.6s ease-in-out infinite}
+@keyframes alRespira{50%{transform:translateY(-1.5%)}}
+.al-braco-dir{transform-origin:88% 30%;animation:alAcena 2.2s ease-in-out infinite}
+@keyframes alAcena{0%,100%{transform:rotate(0)}50%{transform:rotate(-26deg)}}
+.al-olho{animation:alPisca 4.4s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes alPisca{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.al-balao-oficial{position:absolute;right:46%;top:8%;z-index:12;background:#fff;color:#17324a;font-weight:900;
+ border-radius:14px;padding:8px 14px;font-size:clamp(11px,3.6vw,17px);box-shadow:0 4px 12px rgba(0,0,0,.22);
+ opacity:0;transform:scale(.6);transition:.25s;max-width:60%;text-align:center;line-height:1.2}
+.al-balao-oficial::after{content:'';position:absolute;right:14%;bottom:-8px;border:9px solid transparent;border-top-color:#fff;border-bottom:0}
+.al-balao-oficial.mostra{opacity:1;transform:scale(1)}
+.al-mesa{position:relative;background:linear-gradient(#e8c79a,#d9ae76);border-radius:14px 14px 6px 6px;
+ padding:10px 10px 13px;box-shadow:0 10px 22px rgba(90,60,20,.35);border:3px solid #b98d54}
+.al-mesa::before{content:'';position:absolute;top:-7px;left:2%;right:2%;height:9px;background:#8a5a33;border-radius:8px}
+.al-letreiro{background:linear-gradient(#f43f6e,#d81b60);color:#fff;border-radius:10px;padding:10px 6px 12px;
+ border:3px solid #143a54;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.al-letreiro h1{margin:0;font-size:clamp(14px,4.8vw,25px);letter-spacing:1px;text-shadow:0 2px 0 rgba(0,0,0,.3)}
+.al-letreiro .al-setas{color:rgba(255,255,255,.75);font-size:clamp(13px,4.4vw,23px);letter-spacing:6px}
+.al-letreiro .al-setas b{color:#ffd94d}
+.al-selo{position:absolute;left:-4%;top:34%;width:13%;aspect-ratio:1;border-radius:50%;background:#143a54;color:#fff;
+ display:flex;align-items:center;justify-content:center;font-weight:900;font-size:clamp(12px,3.8vw,19px);
+ border:3px solid #fff;z-index:3}
+.al-placa{position:absolute;right:-3%;top:16%;background:linear-gradient(#5f7f4e,#47633a);color:#fff;font-weight:900;
+ border-radius:8px;padding:6px 12px;font-size:clamp(11px,3.6vw,17px);border:2px solid #33482a;transform:rotate(2deg);z-index:3}
+.al-item-mesa{position:absolute;top:-14px;font-size:clamp(15px,5vw,27px);z-index:2}
+.al-fila{position:absolute;left:0;bottom:20.6%;width:100%;height:30%;z-index:14;pointer-events:none}
+.al-bonequinho{position:absolute;width:9.5%;text-align:center;transform-origin:bottom center;
+ transition:left .9s ease,bottom .9s ease,transform .9s ease;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25))}
+.al-bonequinho .al-foto{width:82%;aspect-ratio:1;margin:0 auto;position:relative;z-index:2;line-height:0}
+.al-bonequinho .al-foto .nx-av{width:100%!important;height:100%!important;border:2.5px solid #fff;box-shadow:0 3px 9px rgba(0,0,0,.4)}
+.al-bonequinho .al-foto .nx-av i{font-size:clamp(11px,3.6vw,17px)}
+.al-bonequinho .al-tronco{position:relative;width:72%;margin:-5% auto 0}
+.al-bonequinho .al-corpo{height:clamp(26px,7vw,42px);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
+.al-bonequinho .al-braco{position:absolute;top:8%;width:22%;height:80%;border-radius:99px;z-index:-1}
+.al-bonequinho .al-braco.esq{left:-20%;transform:rotate(20deg)}
+.al-bonequinho .al-braco.dir{right:-20%;transform:rotate(-20deg)}
+.al-bonequinho .al-pernas{display:flex;justify-content:center;gap:18%}
+.al-bonequinho .al-pernas i{width:15%;height:clamp(15px,4vw,23px);background:#37424e;border-radius:0 0 5px 5px;display:block}
+.al-bonequinho .al-nome{display:block;width:max-content;max-width:190%;margin:2px auto 0;position:relative;left:50%;
+ transform:translateX(-50%);background:rgba(255,243,196,.95);color:#5a4510;font-weight:900;
+ font-size:clamp(8px,2.4vw,11.5px);padding:1px 7px;border-radius:99px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.al-bonequinho.andando{animation:alBalanca .38s ease-in-out infinite alternate}
+@keyframes alBalanca{from{rotate:-3deg}to{rotate:3deg;translate:0 -4px}}
+.al-bonequinho .al-balao{position:absolute;bottom:108%;left:50%;transform:translateX(-50%) scale(.6);z-index:5;
+ background:#fff;color:#17324a;font-weight:800;font-size:clamp(9px,3vw,13.5px);padding:5px 9px;border-radius:12px;
+ white-space:nowrap;max-width:230px;overflow:hidden;text-overflow:ellipsis;
+ box-shadow:0 4px 10px rgba(0,0,0,.25);opacity:0;transition:.25s}
+.al-bonequinho .al-balao.mostra{opacity:1;transform:translateX(-50%) scale(1)}
+.al-bonequinho .al-estrela{position:absolute;top:-16%;right:-10%;font-size:clamp(14px,4.6vw,23px);z-index:4;animation:alPulsa 1s infinite}
+.al-cartao{position:absolute;top:15%;left:50%;width:90%;z-index:35;overflow:hidden;
+ transform:translate(-50%,-135%) rotate(-2deg);transition:transform .55s cubic-bezier(.2,1.4,.4,1);
+ background:linear-gradient(#fdf6e0,#f5e9c8);border-radius:16px;border:3px solid #143a54;
+ box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.al-cartao.mostra{transform:translate(-50%,0) rotate(-1deg)}
+.al-cartao.dourado{background:linear-gradient(135deg,#fff3b0,#ffd94d 45%,#fff0a0 70%,#f0b429);border-color:#8a5a00}
+.al-cartao .al-cab{background:linear-gradient(90deg,#143a54,#1d5c7a);color:#fff;display:flex;justify-content:space-between;
+ align-items:center;gap:8px;padding:9px 14px;font-weight:900;letter-spacing:.5px;font-size:clamp(12px,4vw,20px);white-space:nowrap}
+.al-cartao.dourado .al-cab{background:linear-gradient(90deg,#8a5a00,#c98a00,#8a5a00)}
+.al-cartao .al-corpoC{display:flex;gap:4%;padding:14px}
+.al-cartao .al-fotoG{align-self:flex-start;width:30%;aspect-ratio:1;flex:none;line-height:0}
+.al-cartao .al-fotoG .nx-av{width:100%!important;height:100%!important;border:4px solid #143a54}
+.al-cartao .al-fotoG .nx-av i{font-size:clamp(24px,9vw,44px)}
+.al-cartao .al-dados{flex:1;min-width:0}
+.al-cartao .al-rot{color:#7a8a96;font-weight:800;font-size:clamp(9px,2.8vw,12.5px);letter-spacing:2px}
+.al-cartao .al-nomeG{font-size:clamp(20px,7vw,34px);font-weight:900;color:#17324a;line-height:1.05;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.al-cartao .al-exercito{color:#8a97a3;font-weight:800;letter-spacing:2px;font-size:clamp(10px,3.2vw,14.5px)}
+.al-cartao .al-funcao{color:#143a54;font-weight:900;font-size:clamp(13px,4.4vw,21px);line-height:1.15;margin:4px 0}
+.al-cartao .al-pais{font-weight:900;color:#37424e;font-size:clamp(12px,4vw,18px)}
+.al-cartao .al-mini{width:24%;flex:none;border-left:2px dashed #c9b98a;padding-left:3%;text-align:center;position:relative}
+.al-carimbo{position:absolute;right:4%;bottom:9%;width:19%;aspect-ratio:1;border:3px solid #d32f2f;border-radius:50%;
+ color:#d32f2f;font-weight:900;display:flex;align-items:center;justify-content:center;text-align:center;
+ font-size:clamp(8px,2.6vw,12.5px);line-height:1.15;transform:rotate(-14deg) scale(2.6);opacity:0;background:rgba(255,255,255,.18)}
+.al-carimbo.bate{animation:alCarimba .45s cubic-bezier(.2,2.2,.4,1) forwards}
+@keyframes alCarimba{to{transform:rotate(-14deg) scale(1);opacity:.92}}
+.al-confete{position:absolute;width:9px;height:14px;z-index:36;pointer-events:none;border-radius:2px}
+.al-soldado{position:absolute;top:28.5%;left:-24%;width:21%;z-index:8;text-align:center;opacity:0;pointer-events:none}
+.al-soldado.marchando{opacity:1;animation:alMarcha 5.2s linear forwards}
+@keyframes alMarcha{0%{left:-24%}12%{left:8%}82%{left:66%}100%{left:104%}}
+.al-soldado .al-bob{animation:alBalanca .3s ease-in-out infinite alternate}
+.al-foto-soldado{position:absolute;left:50%;top:9%;transform:translateX(-50%);width:42%;aspect-ratio:1;line-height:0;z-index:2}
+.al-foto-soldado .nx-av{width:100%!important;height:100%!important;border:2.5px solid #fff}
+.al-pernaS{transform-origin:top center;transform-box:fill-box;animation:alPasso .3s ease-in-out infinite alternate}
+.al-pernaS.b{animation-direction:alternate-reverse}
+@keyframes alPasso{from{transform:rotate(17deg)}to{transform:rotate(-17deg)}}
+.al-desfile{position:absolute;left:0;right:0;bottom:0;height:9%;z-index:15;overflow:hidden;
+ background:linear-gradient(#3d4a42,#2c3831);border-top:3px solid #ffd94d}
+.al-desfilante{position:absolute;bottom:8%;font-size:clamp(18px,6.4vw,32px);animation:alDesfila linear infinite;white-space:nowrap}
+@keyframes alDesfila{from{transform:translateX(-70px)}to{transform:translateX(500px)}}
+.al-ficha{position:absolute;left:50%;transform:translateX(-50%);bottom:10.2%;z-index:16;white-space:nowrap;
+ background:rgba(38,44,34,.94);color:#ffe9a8;border:2px solid #c9a227;border-radius:12px;padding:6px 16px;
+ text-align:center;font-weight:900;letter-spacing:1px;font-size:clamp(10px,3.4vw,15.5px)}
+.al-ficha small{display:block;color:#fff;font-size:1.22em;letter-spacing:0;max-width:86vw;overflow:hidden;text-overflow:ellipsis}
+.al-coracao{position:absolute;z-index:44;pointer-events:none;animation:alSobe 2.4s ease-out forwards}
+@keyframes alSobe{to{transform:translateY(-46vh) translateX(4vw) scale(1.5) rotate(14deg);opacity:0}}
+.al-anuncio{position:absolute;bottom:19.6%;border-radius:20px;left:50%;transform:translateX(-50%) scale(.85);z-index:38;max-width:94%;
+ padding:10px 18px;background:linear-gradient(90deg,#b45309,#f59e0b,#fde047);color:#451a03;
+ font-size:clamp(14px,4.6vw,20px);font-weight:950;box-shadow:0 12px 30px rgba(245,158,11,.55);
+ opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;text-align:center;line-height:1.2}
+.al-anuncio.mostra{opacity:1;transform:translateX(-50%) scale(1)}
+/* card do Alistamento na grade: gradiente militar/neve + brilho dourado */
+.card.al-card{background:linear-gradient(165deg,rgba(29,92,122,.55),rgba(20,58,84,.92) 45%,rgba(217,43,79,.28) 82%,rgba(245,158,11,.32))!important;
+ border:2px solid rgba(255,217,77,.85)!important;
+ box-shadow:0 0 26px rgba(255,217,77,.45),0 0 18px rgba(29,92,122,.6),0 12px 26px rgba(0,0,0,.5)!important}
+.card.al-card .ico svg{filter:drop-shadow(0 8px 16px rgba(0,0,0,.5)) drop-shadow(0 0 12px rgba(255,217,77,.55))}
+.destaque-chip.al-chip{background:linear-gradient(150deg,rgba(29,92,122,.75),rgba(20,58,84,.95) 52%,rgba(217,43,79,.4) 85%,rgba(245,158,11,.4));
+ border-color:rgba(255,217,77,.9);box-shadow:0 0 24px rgba(255,217,77,.45),0 10px 24px rgba(0,0,0,.45)}
+.destaque-chip.al-chip .dc-ic{filter:drop-shadow(0 0 12px rgba(255,217,77,.7))}
+.destaques-row{grid-template-columns:1fr 1fr}
+.destaque-chip.al-chip{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px}
+.destaque-chip.al-chip .dc-ic svg{width:72px;height:72px}
+.destaque-chip.al-chip b{font-size:19px}
+@media(max-width:380px){.al-titulo{font-size:13px}.al-ranking{min-width:31%}.al-balcao{width:78%}}
 </style></head><body>
 <div id="authGate"><div class="auth-in"><button id="authClose" type="button">⬅ Voltar</button>
   <div class="auth-brand"><img src="/icons/icon-512.png" alt="Logo InterLive"><h1>InterLive</h1><p>Quem comanda é quem está assistindo ✨</p></div>
@@ -2128,7 +2314,7 @@ body.in-game .hero,body.in-game .stats3,body.in-game .home-card,body.in-game .se
   <p class="pro-sub">Libere todos os jogos da plataforma e faça lives ainda mais interativas.</p>
   <div class="pro-price">R$ 9,90<small>/mês</small></div>
   <div class="pro-benefits">
-    <div>👑 <b>Todos os 24 jogos</b> liberados na plataforma</div>
+    <div>👑 <b>Todos os 25 jogos</b> liberados na plataforma</div>
     <div>🥠 <b>Mestre do Biscoito da Sorte</b> com voz e desejos</div>
     <div>🔤 <b>Jogo das Palavras</b>, Batalha de Times e muito mais</div>
     <div>✨ Novos recursos Pro conforme a plataforma crescer</div>
@@ -2178,7 +2364,7 @@ body.in-game .hero,body.in-game .stats3,body.in-game .home-card,body.in-game .se
     <div id="pixSuccess">
       <div class="big">🎉</div>
       <h3>Pagamento confirmado! Pro liberado 🎉</h3>
-      <p class="pix-inst">Status do pedido: <b>Confirmado ✅</b><br>Todos os 24 jogos estão liberados para você. Boas lives! 👑</p>
+      <p class="pix-inst">Status do pedido: <b>Confirmado ✅</b><br>Todos os 25 jogos estão liberados para você. Boas lives! 👑</p>
       <button id="pixEnter" type="button">Entrar e jogar 👑</button>
     </div>
    </div>
@@ -2212,7 +2398,7 @@ body.in-game .hero,body.in-game .stats3,body.in-game .home-card,body.in-game .se
 </div>
 <div class="home-card pro" id="cardPro" role="button" tabindex="0">
  <div class="hc-ic">👑</div>
- <div><b>Assine o InterLive Pro · R$ 9,90/mês</b><span>24 jogos ao vivo, animações em tela cheia, ações ilimitadas</span></div>
+ <div><b>Assine o InterLive Pro · R$ 9,90/mês</b><span>25 jogos ao vivo, animações em tela cheia, ações ilimitadas</span></div>
  <div class="seta">›</div>
 </div>
 <div id="bar"><input id="user" placeholder="Seu @ do TikTok" autocomplete="off" autocapitalize="none"><button id="go">Conectar</button></div>
@@ -2221,6 +2407,7 @@ body.in-game .hero,body.in-game .stats3,body.in-game .home-card,body.in-game .se
 
 <h2 class="sec-title">⭐ Destaques</h2>
 <div class="destaques-row">
+ <button class="destaque-chip al-chip" type="button" data-jogo="alistamento"><span class="dc-ic">🎖️</span><span><b>Alistamento Militar</b><small>Quem entra na live aparece na fila e é alistado pela oficial, com dublagem em português 🎖️</small></span><span class="dc-tag">⭐ DESTAQUE</span></button>
  <button class="destaque-chip" type="button" data-jogo="casamento"><span class="dc-ic">💒</span><span><b>Casamento da Formiga</b><small>Quem entra vira formiguinha 🐜</small></span><span class="dc-tag">⭐ DESTAQUE</span></button>
  <button class="destaque-chip" type="button" data-jogo="desenha"><span class="dc-ic">🎨</span><span><b>Adivinhe o Desenho</b><small>O chat adivinha traço a traço</small></span><span class="dc-tag">⭐ DESTAQUE</span></button>
 </div>
@@ -2271,7 +2458,7 @@ body.in-game .hero,body.in-game .stats3,body.in-game .home-card,body.in-game .se
 <div class="tut-card"><h3>🥠 2) No InterLive e no jogo</h3><ol>
 <li>Abre o <b>InterLive</b> uns minutos antes da live — assim o servidor já acorda. ⏰</li>
 <li>Digita seu <b>@ do TikTok</b> e toca em <b>Conectar</b>. É só o @, <b>sem senha</b>.</li>
-<li>Escolhe o <b>jogo</b> que você quer — os destaques Casamento da Formiga 💒 e Adivinhe o Desenho 🎨 são os primeiros. ⭐</li>
+<li>Escolhe o <b>jogo</b> que você quer — os destaques Alistamento Militar 🎖️, Casamento da Formiga 💒 e Adivinhe o Desenho 🎨 são os primeiros. ⭐</li>
 <li>Toca em <b>Entrar</b> para a voz e a trilha começarem.</li>
 <li>Deixa a <b>tela do jogo aberta</b> durante a live, sem trocar de app.</li>
 <li>Pronto! <b>Comentários e presentes comandam sozinhos</b> — você não precisa tocar em nada.</li>
@@ -2311,6 +2498,32 @@ const _sp=(x,y,s,c)=>`<path d="M${x} ${y-s} L${x+s*.28} ${y-s*.28} L${x+s} ${y} 
 const _ht=(x,y,s,c)=>`<path d="M${x} ${y+s*.85} C${x-s*1.15} ${y+s*.1} ${x-s*.95} ${y-s*.95} ${x} ${y-s*.3} C${x+s*.95} ${y-s*.95} ${x+s*1.15} ${y+s*.1} ${x} ${y+s*.85}Z" fill="${c}"/>`;
 const gi=(k,a,b,scene,label)=>`<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}"><defs><linearGradient id="gi${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><linearGradient id="gi${k}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect x="4" y="4" width="88" height="88" rx="23" fill="url(#gi${k})"/><circle cx="82" cy="14" r="17" fill="#fff" opacity=".14"/><circle cx="10" cy="86" r="14" fill="#000" opacity=".13"/>${_sp(15,17,5)}${_sp(83,74,4,'#fff')} <ellipse cx="48" cy="83" rx="25" ry="5.5" fill="#000" opacity=".22"/>${scene}<rect x="4" y="4" width="88" height="88" rx="23" fill="url(#gi${k}g)"/><rect x="4" y="4" width="88" height="88" rx="23" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/></svg>`;
 const GAME_ART={
+alistamento:gi('alistamento','#7dd3fc','#1d4e6e',`
+ <circle cx="80" cy="16" r="8" fill="#fef9c3"/>
+ <path d="M8 30 L26 14 L38 26 L52 10 L66 26 L80 15 L92 30 V40 H8Z" fill="#ffffff" opacity=".92"/>
+ <rect x="12" y="30" width="20" height="11" rx="4" fill="#e8433f"/><rect x="40" y="28" width="22" height="12" rx="4" fill="#d95d28"/><rect x="68" y="30" width="18" height="11" rx="4" fill="#f5a83d"/>
+ <g fill="#ffe9a8"><rect x="16" y="34" width="4" height="4"/><rect x="23" y="34" width="4" height="4"/><rect x="45" y="32" width="4" height="4"/><rect x="53" y="32" width="4" height="4"/><rect x="72" y="34" width="4" height="4"/></g>
+ <path d="M14 42 V58 M82 42 V58" stroke="#5b6a75" stroke-width="2.4"/>
+ <path d="M14 44 h11 v13 l-5.5-4L14 57Z" fill="#1d4e6e"/><path d="M71 44 h11 v13 l-5.5-4L71 57Z" fill="#d92b4f"/>
+ <text x="19.5" y="52" text-anchor="middle" font-size="8" fill="#ffd94d">★</text><text x="76.5" y="52" text-anchor="middle" font-size="8" fill="#ffd94d">★</text>
+ <circle cx="48" cy="50" r="10" fill="#f6c79b"/>
+ <path d="M37 48 Q39 36 48 36 Q57 36 59 48 Q48 42 37 48Z" fill="#1d3a52"/>
+ <rect x="36" y="46" width="24" height="4" rx="2" fill="#d81b60"/>
+ <circle cx="48" cy="39" r="4.6" fill="#143a54"/><text x="48" y="42.4" text-anchor="middle" font-size="7" fill="#ffd94d">★</text>
+ <circle cx="44.5" cy="51" r="1.7" fill="#26303a"/><circle cx="51.5" cy="51" r="1.7" fill="#26303a"/>
+ <path d="M44 55.5 Q48 58.5 52 55.5" fill="none" stroke="#a85b3a" stroke-width="2" stroke-linecap="round"/>
+ <path d="M38 62 Q48 56 58 62 L60 70 H36Z" fill="#1d3a52"/>
+ <path d="M44 60 L48 66 L52 60 L49.5 58.5 H46.5Z" fill="#fff"/><path d="M46.5 60 L48 65 L49.5 60 L48 58.6Z" fill="#d81b60"/>
+ <rect x="18" y="66" width="60" height="17" rx="5" fill="#e91e63" stroke="#143a54" stroke-width="2.6"/>
+ <text x="48" y="78.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.5" font-weight="900" letter-spacing=".6" fill="#fff">ALISTAMENTO</text>
+ <g><circle cx="17" cy="88" r="5.5" fill="#f472b6" stroke="#fff" stroke-width="1.8"/><path d="M12.5 93 h9 l1.6 5 h-12.2Z" fill="#e84393"/></g>
+ <g><circle cx="30" cy="88" r="5.5" fill="#22d3ee" stroke="#fff" stroke-width="1.8"/><path d="M25.5 93 h9 l1.6 5 h-12.2Z" fill="#0984e3"/></g>
+ <path d="M58 98 L72 84 H84 L90 98Z" fill="#d81b60"/>
+ <g><circle cx="79" cy="86" r="6" fill="#5a6e46" stroke="#fff" stroke-width="1.8"/><path d="M72.5 85 Q74 78 79 78 Q84 78 85.5 85 Q79 81.5 72.5 85Z" fill="#43543a"/><path d="M74 92 h10 l1.4 6 H72.6Z" fill="#5a6e46"/></g>
+ <circle cx="66" cy="60" r="10.5" fill="none" stroke="#d32f2f" stroke-width="2.6" opacity=".92"/>
+ <text x="66" y="63" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.2" font-weight="900" fill="#d32f2f" transform="rotate(-14 66 60)">ALISTADO</text>
+ <g fill="#fff"><circle cx="24" cy="20" r="1.8"/><circle cx="62" cy="14" r="1.6"/><circle cx="88" cy="52" r="1.7"/><circle cx="10" cy="62" r="1.6"/></g>
+ ${_sp(90,70,4.5)}`,'Alistamento Militar'),
 casamento:gi('casamento','#ff7eb6','#a855f7',`
  <path d="M22 84 V46 C22 28 34 18 48 18 C62 18 74 28 74 46 V84" fill="none" stroke="#ffe9a8" stroke-width="5" stroke-linecap="round"/>
  <circle cx="22" cy="46" r="4" fill="#fff"/><circle cx="74" cy="46" r="4" fill="#fff"/><circle cx="48" cy="18" r="4.5" fill="#fff"/>
@@ -6954,12 +7167,481 @@ const casamento={
   }
  }
 };
+/* ===== Alistamento Militar: quem entra aparece na fila e é alistado ===== */
+const AL_PAISES=[['Brasil','🇧🇷'],['Brasil','🇧🇷'],['Brasil','🇧🇷'],['Brasil','🇧🇷'],['Portugal','🇵🇹'],['Argentina','🇦🇷'],['Índia','🇮🇳'],['Etiópia','🇪🇹'],['Japão','🇯🇵'],['França','🇫🇷'],['Itália','🇮🇹'],['Espanha','🇪🇸'],['México','🇲🇽'],['Coreia do Sul','🇰🇷'],['Alemanha','🇩🇪'],['Canadá','🇨🇦']];
+const AL_FUNCOES=[['Atirador de Sinalizador','Sinalizadores'],['Defesa Aérea','Míssil de Ombro'],['Piloto de Tanque','Blindado'],['Paraquedista','Saltos de Precisão'],['Médico de Campo','Kit de Socorro'],['Operador de Rádio','Comunicações'],['Franco-Atirador de Elite','Mira Telescópica'],['Engenheiro Militar','Pontes e Minas'],['Piloto de Helicóptero','Resgate Aéreo'],['Fuzileiro Naval','Desembarque'],['Artilheiro','Canhão de Campanha'],['Batedor de Reconhecimento','Binóculo Noturno'],['Cozinheiro do Quartel','Rancho da Tropa'],['Músico da Banda','Corneta Oficial'],['Guarda da Bandeira','Cerimonial']];
+const AL_CORES=['#e84393','#6c5ce7','#00b894','#e17055','#0984e3','#d63031','#00cec9','#e8a13a','#0ea47a','#7c6cf0','#f07840','#e75480'];
+const AL_FALAS=['Façam a gente ter orgulho!','Próximo recruta!','Postura, soldado!','Muito bem, tropa!','Quem mais quer entrar?','A fila está andando!'];
+const AL_PLAYLIST=[
+ {name:'Marchinha do Alistamento',step:235,loops:3,wave:'triangle',vol:.12,bassEvery:2,
+  mel:'C5 C5 E5 G5 E5 G5 C6 G5 A5 G5 E5 D5 C5 D5 E5 - C5 C5 E5 G5 A5 G5 E5 D5 E5 G5 A5 G5 E5 D5 C5 -',
+  bass:'C3 G3 C3 G3 F3 C3 G3 B3 C3 G3 F3 G3 C3 G3 C3 G3',drums:'K.HSK.HSK.HSK.HS'},
+ {name:'Corneta da Manhã',step:255,loops:3,wave:'sawtooth',vol:.06,bassEvery:2,
+  mel:'G4 C5 E5 G5 C6 B5 A5 G5 F5 A5 G5 E5 D5 F5 E5 C5 G4 C5 E5 G5 A5 G5 E5 D5 E5 G5 A5 G5 E5 D5 C5 -',
+  bass:'C3 G3 F3 G3 C3 G3 D3 G3 C3 G3 F3 G3 C3 G3 C3 G3',drums:'K.H.K.HSK.H.K.HS'},
+ {name:'Desfile da Tropa',step:245,loops:3,wave:'square',vol:.07,bassEvery:2,
+  mel:'E5 G5 A5 G5 E5 D5 E5 G5 A5 C6 A5 G5 E5 D5 C5 D5 E5 G5 A5 G5 E5 D5 E5 G5 A5 G5 E5 D5 C5 - D5 E5',
+  bass:'C3 G3 F3 G3 C3 G3 A3 G3 C3 G3 F3 G3 E3 A3 D3 G3',drums:'K.HSK.HSK.HSK.HS'}];
+const alHash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%9973;return h;};
+const alFeminino=nome=>{
+ const p=String(nome||'').trim().split(/\s+/)[0]||'';
+ const norm=p.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ if(['beatriz','larissa','camila','fernanda','juliana','mariana','amanda','patricia','renata','vanessa','tatiane','priscila','debora','carla','simone','elaine','cristiane','jaed','samara','alice','helena','laura','sophia','sofia','maria','ana','bia','gabi','lari','clara','vitoria','isabela','gabriela','leticia','rafaela','manuela','valentina','heloisa','eloah','mavie','liz','isis','maya'].includes(norm))return true;
+ if(['luca','lucca','noah','gael','ravi','theo','davi','miguel','arthur','heitor','bernardo','samuel','enzo','pedro','lucas','rafael','thiago','bruno','felipe','rodrigo','vinicius','andre','diego','matheus','leonardo','gustavo','henrique','marcos','paulo','caio','joao','carlos','gabriel','eduardo','antonio','jose','francisco','luiz','luis'].includes(norm))return false;
+ return /a$/.test(norm);
+};
+const alistamento={
+ ico:'🎖️',nome:'Alistamento Militar',
+ desc:'Quem entra na live aparece na fila e é alistado pela oficial, com dublagem!',
+ how:'🎖️ <b>Entre na live</b> e apareça na <b>fila</b> · 💬 <b>Comente</b> que o balãozinho aparece · 🎁 <b>Presente</b> promove a <b>Forças Especiais</b> e sobe sua patente ⭐',
+ start(){
+  nxStopTimers(this);this._on=true;
+  this._people=new Map();this._queue=[];this._numero=135;this._alistados=0;
+  this._busy=false;this._heartAt=0;this._online=0;this._demoN=0;
+  this.render();
+  say('🎖️ Entra pra fila, recruta! Quem presentear vira Forças Especiais ⭐');
+  const scene=$('alScene');
+  if(scene)scene.onclick=()=>{if(typeof unlockAudio==='function')unlockAudio(true);this._musicStart();};
+  if(typeof audioUnlocked!=='undefined'&&audioUnlocked)this._musicStart();
+  /* oficial chama o próximo da fila de tempos em tempos */
+  nxT(this,()=>{this._syncOnline();this._callNext();},1400);
+  nxT(this,()=>this._cleanup(),8000);
+  nxT(this,()=>{if(this._on&&Math.random()<.5)this._officer(rnd(AL_FALAS));},9000);
+  if(document.body.classList.contains('demo-on'))this._demo();
+ },
+ stop(){this._on=false;nxStopTimers(this);this._musicStop();
+  if(typeof clearSpeechQueue==='function')clearSpeechQueue();},
+ render(){
+  const manchas=Array.from({length:14},()=>`<div class="al-mancha" style="left:${(Math.random()*92).toFixed(1)}%;top:${(Math.random()*80).toFixed(1)}%;width:${(5+Math.random()*9).toFixed(1)}%;height:${(12+Math.random()*16).toFixed(1)}%"></div>`).join('');
+  const coresB=['#3f7fbf','#d64545','#3f7fbf','#d64545','#e8a13a','#3f7fbf'];
+  const barris=Array.from({length:9},(_,i)=>`<div class="al-barril" style="left:${(4+Math.random()*90).toFixed(1)}%;top:${(35+Math.random()*8).toFixed(1)}%;background:linear-gradient(${coresB[i%6]},${coresB[(i+2)%6]})"></div>`).join('');
+  const flocos=Array.from({length:42},()=>{const s=(2+Math.random()*5).toFixed(1);
+   return `<div class="al-floco" style="left:${(Math.random()*100).toFixed(1)}%;width:${s}px;height:${s}px;animation-duration:${(5+Math.random()*7).toFixed(1)}s;animation-delay:-${(Math.random()*8).toFixed(1)}s;opacity:${(.4+Math.random()*.6).toFixed(2)}"></div>`;}).join('');
+  const desfile=['🪖','🪖','🛡️','🪖','🚁','🪖','🎺','🪖','✈️','🪖','🥁','🪖']
+   .map((e,i)=>`<div class="al-desfilante" style="animation-duration:${(16+Math.random()*8).toFixed(1)}s;animation-delay:${(-i*1.9).toFixed(1)}s">${e}</div>`).join('');
+  $('stage').innerHTML=`<div class="al-wrap"><div class="al-scene" id="alScene">
+   <div class="al-sol"></div>
+   <div class="al-montanha esq"></div><div class="al-montanha dir"></div>
+   <svg class="al-torre" viewBox="0 0 60 160"><path d="M30 4 L8 156 M30 4 L52 156 M16 92 H44 M21 58 H39 M12 124 H48 M16 92 L44 124 M44 92 L16 124" stroke="#5b6a75" stroke-width="3" fill="none"/><circle cx="30" cy="6" r="5" fill="#e8433f"/></svg>
+   <div class="al-radar"></div><div class="al-trilho"></div>
+   <div class="al-vagao al-v1"></div><div class="al-vagao al-v2"></div><div class="al-vagao al-v3"></div><div class="al-vagao al-v4"></div>
+   <div class="al-cupula"></div>
+   <div class="al-campo">${manchas}</div>${barris}
+   <div class="al-chao"></div><div class="al-caminho"></div><div class="al-tapete"></div>
+   <div class="al-cerca"></div>
+   <div class="al-bandeira al-band-azul">★</div><div class="al-bandeira al-band-verm">★</div>
+   <div class="al-titulo">🎖️ ALISTAMENTO MILITAR</div>
+   <div class="al-online"><i></i><span id="alOnlineN">—</span> online</div>
+   <div class="al-ranking"><b>🏆 Maiores patentes</b><span id="alRankList">— aguardando recrutas —</span></div>
+   <div class="al-faixa" id="alFaixa"></div>
+   <div class="al-anuncio" id="alAnuncio"></div>
+   <div class="al-soldado" id="alSoldado"><div class="al-bob" id="alSoldadoSvg"></div></div>
+   <div class="al-balcao">
+    <div class="al-balao-oficial" id="alBalaoOficial">Façam a gente ter orgulho!</div>
+    <svg class="al-oficial" viewBox="0 0 200 190">
+      <g><path d="M52 118 Q18 104 12 70" stroke="#1d3a52" stroke-width="21" fill="none" stroke-linecap="round"/><circle cx="12" cy="64" r="11" fill="#f6c79b"/></g>
+      <g class="al-braco-dir"><path d="M148 118 Q182 104 188 66" stroke="#1d3a52" stroke-width="21" fill="none" stroke-linecap="round"/><circle cx="188" cy="60" r="11" fill="#f6c79b"/></g>
+      <path d="M48 190 L56 112 Q100 96 144 112 L152 190 Z" fill="#1d3a52"/>
+      <path d="M84 106 L100 132 L116 106 L108 100 H92 Z" fill="#fff"/>
+      <path d="M92 104 L100 126 L108 104 L100 98 Z" fill="#d81b60"/>
+      <circle cx="100" cy="146" r="5" fill="#ffd94d"/><circle cx="100" cy="166" r="5" fill="#ffd94d"/>
+      <rect x="58" y="122" width="20" height="6" rx="3" fill="#ffd94d"/><rect x="122" y="122" width="20" height="6" rx="3" fill="#ffd94d"/>
+      <rect x="62" y="134" width="16" height="10" rx="2" fill="#2e9e5b"/><rect x="62" y="134" width="16" height="4" fill="#ffd94d"/>
+      <circle cx="100" cy="72" r="40" fill="#f6c79b"/>
+      <path d="M60 70 Q58 30 100 30 Q142 30 140 70 Q126 46 100 46 Q74 46 60 70Z" fill="#3a2a20"/>
+      <ellipse class="al-olho" cx="84" cy="74" rx="4.6" ry="6" fill="#26303a"/><ellipse class="al-olho" cx="116" cy="74" rx="4.6" ry="6" fill="#26303a"/>
+      <circle cx="72" cy="88" r="7" fill="#f4a7a7" opacity=".8"/><circle cx="128" cy="88" r="7" fill="#f4a7a7" opacity=".8"/>
+      <path d="M86 90 Q100 102 114 90" stroke="#a85b3a" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M56 44 Q100 22 144 44 L140 30 Q100 12 60 30 Z" fill="#1d3a52"/>
+      <rect x="54" y="40" width="92" height="9" rx="4" fill="#d81b60"/>
+      <circle cx="100" cy="27" r="10" fill="#143a54"/><text x="100" y="33" text-anchor="middle" font-size="14" fill="#ffd94d">★</text>
+    </svg>
+    <div class="al-mesa">
+      <span class="al-item-mesa" style="left:5%">🪖</span>
+      <span class="al-item-mesa" style="right:16%">📻</span>
+      <div class="al-selo" id="alSelo">—</div>
+      <div class="al-placa" id="alPlaca">Nº 135</div>
+      <div class="al-letreiro">
+        <h1>ESCRITÓRIO DE ALISTAMENTO</h1>
+        <div class="al-setas">◀◀◀ <b>★</b> ▶▶▶</div>
+      </div>
+    </div>
+   </div>
+   <div class="al-fila" id="alFila"></div>
+   <div class="al-cartao" id="alCartao">
+    <div class="al-cab"><span>★ ORDEM DE ALISTAMENTO</span><span id="alCartaoNo">Nº 135</span></div>
+    <div class="al-corpoC">
+      <div class="al-fotoG" id="alCartaoFoto"></div>
+      <div class="al-dados">
+        <div class="al-rot">RECRUTA</div>
+        <div class="al-nomeG" id="alCartaoNome">—</div>
+        <div class="al-exercito" id="alCartaoExercito">EXÉRCITO REGULAR</div>
+        <div class="al-funcao" id="alCartaoFuncao">—</div>
+        <div class="al-pais" id="alCartaoPais">—</div>
+      </div>
+      <div class="al-mini" id="alCartaoMini"></div>
+    </div>
+    <div class="al-carimbo" id="alCarimbo">★<br>ALISTADO</div>
+   </div>
+   <div class="al-ficha">MINHA FICHA DE SERVIÇO · <span id="alFichaN">0</span> / 5080<small id="alFichaUltimo">🪖 aguardando o primeiro recruta…</small></div>
+   <div class="al-desfile">${desfile}</div>
+   <div class="al-neve">${flocos}</div>
+  </div></div>`;
+  this._syncOnline();this._rank();
+ },
+ _soldierSVG(p,especial){
+  const cor=AL_CORES[alHash(p.user)%AL_CORES.length];
+  const camo=especial?'#8a6d1f':'#5a6e46',camo2=especial?'#c9a227':'#43543a';
+  return `<div style="position:relative"><svg viewBox="0 0 120 170" style="width:100%;display:block">
+    <g class="al-pernaS"><rect x="42" y="118" width="15" height="40" rx="6" fill="${camo2}"/><rect x="38" y="152" width="22" height="10" rx="4" fill="#2c2c2c"/></g>
+    <g class="al-pernaS b"><rect x="64" y="118" width="15" height="40" rx="6" fill="${camo}"/><rect x="60" y="152" width="22" height="10" rx="4" fill="#2c2c2c"/></g>
+    <path d="M34 122 L40 66 Q60 56 80 66 L86 122 Z" fill="${camo}"/>
+    <ellipse cx="50" cy="88" rx="11" ry="8" fill="${camo2}"/><ellipse cx="72" cy="104" rx="10" ry="7" fill="${camo2}"/>
+    <rect x="38" y="108" width="44" height="9" fill="#3a3226"/><rect x="55" y="107" width="11" height="11" fill="#ffd94d"/>
+    <path d="M40 72 Q18 84 16 104" stroke="${camo}" stroke-width="14" fill="none" stroke-linecap="round"/>
+    <path d="M80 72 Q102 58 104 38" stroke="${camo}" stroke-width="14" fill="none" stroke-linecap="round"/>
+    <circle cx="105" cy="34" r="8" fill="#f6c79b"/>
+    <circle cx="60" cy="42" r="25" fill="${cor}"/>
+    <path d="M31 40 Q34 8 60 8 Q86 8 89 40 Q60 28 31 40Z" fill="${camo}"/>
+    <ellipse cx="48" cy="20" rx="9" ry="6" fill="${camo2}"/><ellipse cx="72" cy="16" rx="8" ry="5" fill="${camo2}"/>
+    ${especial?'<text x="60" y="94" text-anchor="middle" font-size="20">⭐</text>':''}
+   </svg><div class="al-foto-soldado">${avHTML(p,44)}</div></div>`;
+ },
+ _person(e){
+  const k=nxKey(e);
+  if(!this._people.has(k)){
+   this._people.set(k,{user:k,nickname:nxNick(e),avatar:e.avatar||'',pts:0,coins:0,
+    state:'',especial:false,patente:'',el:null,last:Date.now(),enlistedAt:0});
+  }
+  const p=this._people.get(k);
+  p.nickname=nxNick(e);if(e.avatar)p.avatar=e.avatar;p.last=Date.now();
+  return p;
+ },
+ _joinQueue(p){
+  if(p.state==='fila'||p.state==='chamado')return false;
+  /* quem acabou de alistar não volta pra fila na hora (evita repetição) */
+  if(p.state==='alistado'&&Date.now()-p.enlistedAt<120000)return false;
+  if(this._queue.length>=40)return false; /* teto anti-flood: fila de espera */
+  p.state='fila';this._queue.push(p);
+  this._drawQueue();
+  return true;
+ },
+ _drawQueue(){
+  const layer=$('alFila');if(!layer)return;
+  const vis=this._queue.slice(0,6);
+  const visSet=new Set(vis.map(p=>p.user));
+  this._people.forEach(p=>{
+   if(p.state==='fila'&&!visSet.has(p.user)&&p.el){p.el.remove();p.el=null;}
+  });
+  vis.forEach((p,i)=>{
+   if(!p.el){
+    const cor=AL_CORES[alHash(p.user)%AL_CORES.length];
+    p.el=document.createElement('div');
+    p.el.className='al-bonequinho andando';
+    p.el.innerHTML=`<div class="al-balao"></div>
+     <div class="al-foto">${avHTML(p,40)}</div>
+     <div class="al-tronco"><i class="al-braco esq" style="background:${cor}"></i><i class="al-braco dir" style="background:${cor}"></i><div class="al-corpo" style="background:${cor}"></div></div>
+     <div class="al-pernas"><i></i><i></i></div>
+     <span class="al-nome">${esc(p.nickname)}</span>`;
+    layer.appendChild(p.el);
+    const el=p.el;nxTO(this,()=>{if(el.isConnected)el.classList.remove('andando');},950);
+   }
+   if(p.especial&&!p.el.querySelector('.al-estrela')){
+    const s=document.createElement('div');s.className='al-estrela';s.textContent='⭐';p.el.appendChild(s);
+   }
+   const nomeEl=p.el.querySelector('.al-nome');
+   if(nomeEl&&nomeEl.textContent!==p.nickname)nomeEl.textContent=p.nickname;
+   p.el.style.display='';
+   p.el.style.left=(2+i*11.2)+'%';
+   p.el.style.bottom=(1.5+(i%2)*2.5)+'%';
+   p.el.style.zIndex=String(20-i);
+   p.el.style.transform='scale('+(1-i*.03).toFixed(2)+')';
+  });
+ },
+ _bubble(p,txt){
+  if(!p.el)return;
+  const b=p.el.querySelector('.al-balao');if(!b)return;
+  b.textContent=String(txt).slice(0,46);b.classList.add('mostra');
+  clearTimeout(p._bubTO);
+  p._bubTO=setTimeout(()=>b.classList.remove('mostra'),3600);
+  this._to.push(p._bubTO);
+ },
+ _officer(txt,ms){
+  const b=$('alBalaoOficial');if(!b)return;
+  b.textContent=txt;b.classList.add('mostra');
+  clearTimeout(this._offTO);
+  this._offTO=setTimeout(()=>b.classList.remove('mostra'),ms||2800);
+  this._to.push(this._offTO);
+ },
+ _announce(txt){
+  const a=$('alAnuncio');if(!a)return;
+  a.textContent=txt;a.classList.add('mostra');
+  clearTimeout(this._annTO);
+  this._annTO=setTimeout(()=>a.classList.remove('mostra'),3400);
+  this._to.push(this._annTO);
+ },
+ _speak(txt,priority){
+  if(typeof genieSpeak!=='function')return;
+  /* fila de falas curta: descarta as antigas pra dublagem não atrasar a live */
+  try{
+   if(typeof speechQueue!=='undefined'&&Array.isArray(speechQueue)&&speechQueue.length>2)
+    speechQueue.splice(0,speechQueue.length-2);
+  }catch(_){}
+  try{genieSpeak(txt,!!priority,false);}catch(_){}
+ },
+ _rank(){
+  const el=$('alRankList');if(!el)return;
+  const top=[...this._people.values()].filter(p=>p.pts>0)
+   .sort((a,b)=>b.pts-a.pts||a.nickname.localeCompare(b.nickname)).slice(0,3);
+  el.innerHTML=top.length?top.map((p,i)=>
+   `<span class="al-rrow">${['🥇','🥈','🥉'][i]}${avHTML(p,20)}<span class="al-rname">${esc(p.nickname)}</span><b>${p.pts} pts</b></span>`).join('')
+   :'— aguardando recrutas —';
+ },
+ _syncOnline(){
+  /* o evento viewers é tratado pela plataforma (#viewers fixo no topo);
+     aqui só espelhamos o número no selo da cena */
+  if(!(this._online>0)){
+   const t=($('viewers')||{}).textContent||'';
+   const n=parseInt(t.replace(/[^0-9]/g,''),10);
+   if(n>0)this._online=n;
+  }
+  const v=this._online>0?this._online:'—';
+  const n=$('alOnlineN'),s=$('alSelo');
+  if(n)n.textContent=v;if(s)s.textContent=v;
+ },
+ _fxConfetti(n){
+  const scene=$('alScene');if(!scene)return;
+  const cores=['#ffd94d','#e91e63','#00b894','#0984e3','#ffffff'];
+  for(let i=0;i<(n||36);i++){
+   const c=document.createElement('div');c.className='al-confete';
+   c.style.background=rnd(cores);c.style.left=(18+Math.random()*64)+'%';c.style.top='16%';
+   scene.appendChild(c);
+   const anim=c.animate([{transform:'translateY(0) rotate(0)',opacity:1},
+    {transform:'translate('+((Math.random()-.5)*180)+'px,'+(180+Math.random()*260)+'px) rotate('+(Math.random()*720-360)+'deg)',opacity:0}],
+    {duration:1300+Math.random()*900,easing:'cubic-bezier(.2,.8,.4,1)'});
+   if(anim)anim.onfinish=()=>c.remove();else setTimeout(()=>c.remove(),1600);
+  }
+ },
+ _hearts(n){
+  const scene=$('alScene');if(!scene)return;
+  for(let i=0;i<(n||7);i++){
+   const c=document.createElement('div');c.className='al-coracao';
+   c.textContent=rnd(['❤️','💖','💗','🧡']);
+   c.style.cssText='right:'+(4+Math.random()*16)+'%;bottom:'+(14+Math.random()*8)+'%;font-size:'+(18+Math.random()*20)+'px;animation-delay:'+(i*.13)+'s';
+   scene.appendChild(c);setTimeout(()=>c.remove(),3000);
+  }
+ },
+ _callNext(){
+  if(!this._on||this._busy||!this._queue.length)return;
+  const p=this._queue[0];
+  this._busy=true;p.state='chamado';
+  this._officer('Próximo recruta: '+p.nickname.split(/\s+/)[0]+'!');
+  this._sfx('apito');
+  if(p.el){
+   p.el.classList.add('andando');
+   p.el.style.left='82%';p.el.style.bottom='10%';p.el.style.zIndex='25';
+   p.el.style.transform='scale(1.18)';
+  }
+  nxTO(this,()=>this._enlist(p),1150);
+ },
+ _enlist(p){
+  if(!this._on){this._busy=false;return;}
+  this._queue.shift();
+  p.state='alistado';p.enlistedAt=Date.now();
+  this._numero++;this._alistados++;
+  const [pais,bandeira]=rnd(AL_PAISES);
+  const [funcao,equip]=p.especial?['Forças Especiais','Operações de Elite']:rnd(AL_FUNCOES);
+  const fem=alFeminino(p.nickname);
+  const placa=$('alPlaca');if(placa)placa.textContent='Nº '+this._numero;
+  const set=(id,txt)=>{const el=$(id);if(el)el.textContent=txt;};
+  set('alCartaoNo','Nº '+this._numero);
+  const foto=$('alCartaoFoto');if(foto)foto.innerHTML=avHTML(p,110);
+  set('alCartaoNome',p.nickname);
+  set('alCartaoExercito',p.especial?'⭐ FORÇAS ESPECIAIS':'EXÉRCITO REGULAR');
+  set('alCartaoFuncao',funcao.toUpperCase());
+  set('alCartaoPais',bandeira+' '+pais.toUpperCase()+' · '+equip);
+  const mini=$('alCartaoMini');if(mini)mini.innerHTML=this._soldierSVG(p,p.especial);
+  const cartao=$('alCartao');
+  if(cartao){cartao.classList.toggle('dourado',!!p.especial);cartao.classList.add('mostra');}
+  const carimbo=$('alCarimbo');
+  if(carimbo){carimbo.innerHTML='★<br>'+(fem?'ALISTADA':'ALISTADO');carimbo.classList.remove('bate');}
+  this._drawQueue();
+  nxTO(this,()=>{
+   if(!this._on)return;
+   if(carimbo)carimbo.classList.add('bate');
+   this._sfx('carimbo');this._fxConfetti(p.especial?54:38);this._sfx('corneta');
+   this._officer('Faça a gente ter orgulho!');
+   this._speak('Recruta '+p.nickname+', '+(fem?'alistada':'alistado')+'! Função: '+funcao+'. País: '+pais+'. Faça a gente ter orgulho!');
+   p.pts+=p.especial?100:10;
+   if(!p.patente)p.patente=p.especial?'Forças Especiais':'Soldado';
+   this._rank();
+   set('alFichaN',String(this._alistados));
+   set('alFichaUltimo','🪖 '+p.nickname+' · '+funcao);
+   say('🎖️ '+p.nickname+' '+(fem?'alistada':'alistado')+'! '+funcao+' · '+bandeira+' '+pais);
+  },650);
+  nxTO(this,()=>{
+   if(cartao)cartao.classList.remove('mostra');
+   if(p.el){p.el.remove();p.el=null;}
+   const s=$('alSoldado'),svg=$('alSoldadoSvg');
+   if(svg)svg.innerHTML=this._soldierSVG(p,p.especial);
+   const faixa=$('alFaixa');
+   if(faixa){faixa.textContent=bandeira+' '+funcao.toUpperCase()+' · '+equip.toUpperCase();
+    faixa.classList.add('mostra');
+    clearTimeout(this._faixaTO);
+    this._faixaTO=setTimeout(()=>faixa.classList.remove('mostra'),4600);
+    this._to.push(this._faixaTO);}
+   if(s){s.classList.remove('marchando');void s.offsetWidth;s.classList.add('marchando');}
+  },4050);
+  nxTO(this,()=>{this._busy=false;this._callNext();},6650);
+ },
+ _cleanup(){
+  if(!this._on)return;
+  const now=Date.now();
+  this._people.forEach((p,k)=>{
+   if(p.state==='fila'||p.state==='chamado')return;
+   if(now-p.last>180000&&p.pts===0)this._people.delete(k);
+  });
+  if(this._people.size>300){
+   const ordenados=[...this._people.values()].sort((a,b)=>a.last-b.last);
+   for(const p of ordenados){
+    if(this._people.size<=300)break;
+    if(p.state==='fila'||p.state==='chamado')continue;
+    this._people.delete(p.user);
+   }
+  }
+ },
+ /* marchinha sintetizada (playlist da plataforma), baixinha, para ao sair */
+ _musicStart(){
+  if(!this._on)return;
+  if(!this._playlist)this._playlist=makeSynthPlaylist(AL_PLAYLIST,{volume:.1});
+  this._playlist.start();
+ },
+ _musicStop(){if(this._playlist)this._playlist.stop();},
+ _sfx(kind){
+  try{
+   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+   if(typeof audioCtx!=='undefined'&&audioCtx)this._ctx=audioCtx;
+   else{if(!this._ownCtx)this._ownCtx=new AC();this._ctx=this._ownCtx;}
+   const ctx=this._ctx;if(ctx.resume)ctx.resume();
+   const t=ctx.currentTime;
+   const nota=(freq,when,dur,tipo,vol)=>{
+    const o=ctx.createOscillator(),g=ctx.createGain();
+    o.type=tipo;o.frequency.value=freq;
+    g.gain.setValueAtTime(vol,when);g.gain.exponentialRampToValueAtTime(.0001,when+dur);
+    o.connect(g);g.connect(ctx.destination);o.start(when);o.stop(when+dur+.02);
+   };
+   const tambor=(when,vol)=>{
+    const len=Math.floor(ctx.sampleRate*.07),buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);
+    for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+    const s=ctx.createBufferSource();s.buffer=buf;
+    const f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=900;
+    const g=ctx.createGain();g.gain.value=vol;
+    s.connect(f);f.connect(g);g.connect(ctx.destination);s.start(when);
+   };
+   if(kind==='apito'){
+    for(let i=0;i<3;i++){
+     const o=ctx.createOscillator(),g=ctx.createGain();o.type='square';
+     o.frequency.setValueAtTime(2100,t+i*.14);
+     o.frequency.linearRampToValueAtTime(2500,t+i*.14+.09);
+     g.gain.setValueAtTime(.022,t+i*.14);
+     g.gain.exponentialRampToValueAtTime(.0001,t+i*.14+.1);
+     o.connect(g);g.connect(ctx.destination);o.start(t+i*.14);o.stop(t+i*.14+.11);
+    }
+   }else if(kind==='carimbo'){tambor(t,.45);nota(90,t,.18,'sine',.3);}
+   else if(kind==='corneta'){
+    [392,523,659,784].forEach((f,i)=>{nota(f,t+i*.13,.22,'sawtooth',.03);nota(f/2,t+i*.13,.22,'triangle',.045);});
+   }
+  }catch(_){}
+ },
+ _demo(){
+  const folks=['Maria Clara','João Pedro','Ana Beatriz','Lucas','Fernanda','Rafael','Juliana','Thiago','Camila','Bruno','Larissa','Felipe','Patrícia','Rodrigo','Beatriz','Aline','Diego','Renata'];
+  folks.slice(0,8).forEach((n,i)=>nxTO(this,()=>{
+   if(this._on)this.on({type:'join',user:'demo-'+n,nickname:n});
+  },250+i*420));
+  nxTO(this,()=>{if(!this._on)return;
+   this.on({type:'gift',user:'demo-Fernanda',nickname:'Fernanda',gift:'Coroa',coins:100});
+   this.on({type:'chat',user:'demo-Lucas',nickname:'Lucas',comment:'Quero me alistar! 🙋'});
+  },2600);
+  const chats=['Quero me alistar! 🙋','Cheguei, oficial!','Brasil! 🇧🇷','Manda a próxima!','Que fila bonita! 😍','Tô pronto! 💪','Me chama, me chama!','Adorei essa live! ❤️','Só esperando minha vez…','Vou ser o melhor recruta!'];
+  const gifts=[['Rosa',1],['Coração',5],['Sorvete',10],['Guarda-sol',20],['Coroa',100]];
+  nxT(this,()=>{
+   if(!this._on)return;
+   const r=Math.random();
+   if(r<.16){
+    this._demoN++;
+    const n=rnd(['Vitória','Miguel','Helena','Davi','Alice','Laura','Heitor','Manuela'])+' '+this._demoN;
+    this.on({type:'join',user:'demo-'+n,nickname:n});
+    return;
+   }
+   const n=rnd(folks);
+   if(r<.55)this.on({type:'chat',user:'demo-'+n,nickname:n,comment:rnd(chats)});
+   else if(r<.8){const[g,c]=rnd(gifts);this.on({type:'gift',user:'demo-'+n,nickname:n,gift:g,coins:c});}
+   else if(r<.93)this.on({type:'like',user:'demo-'+n,nickname:n,count:30});
+   else this.on({type:'follow',user:'demo-'+n,nickname:n});
+  },2600);
+ },
+ on(e){
+  if(!this._on||!e)return;
+  if(e.type==='viewers'){this._online=Number(e.count)||0;this._syncOnline();return;}
+  if(e.type==='join'||e.type==='follow'||e.type==='share'){
+   const p=this._person(e);
+   if(this._joinQueue(p)){
+    this._bubble(p,e.type==='follow'?'Segui! ⭐':'Cheguei! 🙋');
+    this._callNext();
+   }
+  }else if(e.type==='chat'){
+   const raw=String(e.comment||'').trim();if(!raw)return;
+   const p=this._person(e);
+   this._joinQueue(p);
+   this._bubble(p,raw);
+   this._callNext();
+  }else if(e.type==='gift'){
+   const coins=Math.max(1,parseInt(e.coins,10)||1);
+   const p=this._person(e);
+   p.coins+=coins;p.pts+=coins;
+   nxAdd(e,coins);
+   const fem=alFeminino(p.nickname);
+   const patente=coins>=100?'General':coins>=10?'Capitão':'Forças Especiais';
+   const patenteFem=coins>=100?'General':coins>=10?'Capitã':'Forças Especiais';
+   if(p.state==='fila'||p.state==='chamado'){
+    p.especial=true;p.patente=fem?patenteFem:patente;
+    this._drawQueue();
+    this._bubble(p,'🎁 Forças Especiais!');
+    this._officer('Presente! Promoção a Forças Especiais! ⭐');
+    this._announce('⭐ '+p.nickname+' virou Forças Especiais!');
+    this._speak('Presente recebido! '+p.nickname+' foi '+(fem?'promovida':'promovido')+' a Forças Especiais!');
+   }else if(p.state==='alistado'){
+    p.especial=p.especial||coins>=10;
+    p.patente=fem?patenteFem:patente;
+    this._officer('Promoção de patente! 🎖️');
+    this._announce('🎖️ '+p.nickname+' agora é '+p.patente+'!');
+    this._speak('Promoção! '+p.nickname+' agora é '+p.patente+'!');
+   }else{
+    p.especial=true;p.patente=fem?patenteFem:patente;
+    this._joinQueue(p);
+    this._bubble(p,'🎁 Forças Especiais!');
+    this._officer('Presente! Promoção a Forças Especiais! ⭐');
+    this._announce('⭐ '+p.nickname+' entrou como Forças Especiais!');
+    this._speak('Presente recebido! '+p.nickname+' entrou direto como Forças Especiais!');
+    this._callNext();
+   }
+   this._rank();
+   this._fxConfetti(coins>=100?64:coins>=10?44:26);
+   this._sfx('corneta');
+   if(coins>=100)confetti(60);
+   say('🎁 '+p.nickname+' mandou '+(e.gift||'presente')+'! Patente: '+p.patente+' · '+p.pts+' pts 🎖️');
+  }else if(e.type==='like'){
+   const now=Date.now();
+   if(now-this._heartAt>1500){this._heartAt=now;this._hearts(7);}
+  }
+ }
+};
 /* ===== Ícones premium: aplica nos jogos novos + Mestre ===== */
-const NX_ART={taptap:GAME_ART.taptap,cidades:GAME_ART.cidades,quiz:GAME_ART.quiz,torre:GAME_ART.torre,
+const NX_ART={alistamento:GAME_ART.alistamento,taptap:GAME_ART.taptap,cidades:GAME_ART.cidades,quiz:GAME_ART.quiz,torre:GAME_ART.torre,
 corrida:GAME_ART.corrida,arena:GAME_ART.arena,chefao:GAME_ART.chefao,desenha:GAME_ART.desenha,
 stopgame:GAME_ART.stopgame,comilona:GAME_ART.comilona,pista:GAME_ART.pista,roleta:GAME_ART.roleta,
 bolinhas:GAME_ART.bolinhas,gael:GAME_ART.gael,casamento:GAME_ART.casamento,genio:GAME_ART.genio};
-[taptap,cidades,quiz,torre,corrida,arena,chefao,desenha,stopgame,comilona,pista,roleta,bolinhas,gael,casamento,genio]
+[alistamento,taptap,cidades,quiz,torre,corrida,arena,chefao,desenha,stopgame,comilona,pista,roleta,bolinhas,gael,casamento,genio]
  .forEach(g=>{const k=Object.keys(NX_ART).find(x=>eval(x)===g);if(k)g.art=NX_ART[k];});
 /* voz do quiz reaproveita a voz do Mestre, sem balão do Mestre */
 window.quizSpeak=t=>{try{genieSpeak(t,false);}catch(e){}};
@@ -6996,16 +7678,16 @@ function mestreAcao(e){
 }
 
 /* ===== Menu e navegação ===== */
-const GAMES=[casamento,desenha,genio,gael,batalha,concha,roda,memoria,rangers,velha,guardiao,misterio,taptap,cidades,quiz,torre,corrida,arena,chefao,stopgame,comilona,pista,roleta,bolinhas];
+const GAMES=[alistamento,casamento,desenha,genio,gael,batalha,concha,roda,memoria,rangers,velha,guardiao,misterio,taptap,cidades,quiz,torre,corrida,arena,chefao,stopgame,comilona,pista,roleta,bolinhas];
 let current=null;
 const cardSvg=(svg,p)=>svg.replace(/id="([^"]+)"/g,'id="'+p+'$1"').replace(/url\(#([^)]+)\)/g,'url(#'+p+'$1)');
 const PRO_GAMES=new Set(GAMES);
 const proBadge=g=>'<div class="pro-ribbon">PRO</div><div class="pro-lock">🔒</div>';
-const DESTAQUE_GAMES=new Set([casamento,desenha]);
+const DESTAQUE_GAMES=new Set([alistamento,casamento,desenha]);
 const destaqueBadge=g=>DESTAQUE_GAMES.has(g)?'<div class="destaque-badge">⭐ DESTAQUE</div>':'';
-$('menu').innerHTML=GAMES.map((g,i)=>`<div class="card${DESTAQUE_GAMES.has(g)?' destaque':''}" data-i="${i}">${proBadge(g)}${destaqueBadge(g)}<div class="ico">${g.art||g.ico}</div><b>${g.nome}</b><span>${g.desc}</span></div>`).join('');
+$('menu').innerHTML=GAMES.map((g,i)=>`<div class="card${DESTAQUE_GAMES.has(g)?' destaque':''}${g===alistamento?' al-card':''}" data-i="${i}">${proBadge(g)}${destaqueBadge(g)}<div class="ico">${g.art||g.ico}</div><b>${g.nome}</b><span>${g.desc}</span></div>`).join('');
 /* ===== PRO: conta real no servidor; sem demo público (teste só Pro/admin) ===== */
-const GAME_IDS=['casamento','desenha','genio','gael','batalha','concha','roda','memoria','rangers','velha','guardiao','misterio','taptap','cidades','quiz','torre','corrida','arena','chefao','stopgame','comilona','pista','roleta','bolinhas'];
+const GAME_IDS=['alistamento','casamento','desenha','genio','gael','batalha','concha','roda','memoria','rangers','velha','guardiao','misterio','taptap','cidades','quiz','torre','corrida','arena','chefao','stopgame','comilona','pista','roleta','bolinhas'];
 const gameId=g=>GAME_IDS[GAMES.indexOf(g)]||'';
 document.querySelectorAll('.destaque-chip').forEach(ch=>{const g=GAMES[GAME_IDS.indexOf(ch.dataset.jogo)];const ic=ch.querySelector('.dc-ic');if(g&&ic)ic.innerHTML=g.art||g.ico;});
 let accountUser=null,pendingProGame=null,proPayMethod='Pix';
@@ -7410,7 +8092,7 @@ window.addEventListener('interlive-account-changed',async()=>{
  if($id('cardTutorial'))$id('cardTutorial').onclick=function(){var t=$id('tutorialBtn');if(t)t.click();};
  if($id('cardPro'))$id('cardPro').onclick=function(){abrirDestaque();};
  document.querySelectorAll('.destaque-chip').forEach(function(ch){ch.onclick=function(){
-   var alvo=ch.getAttribute('data-jogo')==='casamento'?'Casamento da Formiga':'Adivinhe o Desenho';
+   var mapa={'alistamento':'Alistamento Militar','casamento':'Casamento da Formiga','desenha':'Adivinhe o Desenho'};var alvo=mapa[ch.getAttribute('data-jogo')]||'Alistamento Militar';
    var cards=document.querySelectorAll('#menu .card');
    for(var i=0;i<cards.length;i++){var b=cards[i].querySelector('b');
      if(b&&b.textContent.trim()===alvo){cards[i].click();return;}}
