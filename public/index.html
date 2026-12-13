@@ -478,6 +478,31 @@ body.in-game #proTop{display:none!important}
 #proNotice{display:none;margin:0 0 14px;padding:12px;border-radius:14px;background:rgba(254,44,85,.2);
  border:1px solid rgba(254,44,85,.65);color:#ffe4e6;font-weight:900;line-height:1.4}
 #proNotice.on{display:block}
+#pixFallback{display:none;width:100%;margin-top:12px;border:2px solid rgba(37,244,238,.8);border-radius:18px;padding:15px 12px;
+ background:linear-gradient(90deg,rgba(37,244,238,.2),rgba(124,58,237,.35));color:#ccfffb;font-size:17px;font-weight:1000;cursor:pointer}
+#pixFallback.on{display:block}
+#pixBox{display:none;margin-top:16px;padding:18px 14px;border-radius:22px;text-align:center;
+ background:linear-gradient(165deg,rgba(37,244,238,.14),rgba(14,10,44,.85) 55%,rgba(254,44,85,.16));
+ border:2px solid rgba(37,244,238,.65);box-shadow:0 0 30px rgba(37,244,238,.35),inset 0 1px 0 rgba(255,255,255,.2)}
+#pixBox.on{display:block}
+#pixBox h3{margin:0 0 6px;font-size:23px;color:#fff}
+#pixBox .pix-valor{font-size:34px;font-weight:1000;color:#fde047;line-height:1.1}
+#pixBox .pix-inst{margin:10px auto 14px;max-width:380px;line-height:1.5;color:#f5f0ff;font-size:15px}
+#pixQr{width:min(260px,78vw);aspect-ratio:1;border-radius:18px;background:#fff;padding:10px;box-shadow:0 0 26px rgba(37,244,238,.55)}
+#pixCode{width:100%;margin-top:14px;padding:12px;border-radius:14px;border:1.5px solid rgba(255,255,255,.35);
+ background:rgba(0,0,0,.45);color:#ccfffb;font-size:12.5px;word-break:break-all;text-align:left;box-sizing:border-box}
+#pixCopy{width:100%;margin-top:10px;border:0;border-radius:16px;padding:16px 12px;font-size:18px;font-weight:1000;color:#04202b;cursor:pointer;
+ background:linear-gradient(90deg,#25f4ee,#7c3aed);color:#fff;box-shadow:0 10px 28px rgba(124,58,237,.5)}
+#pixStatus{margin-top:14px;font-weight:900;color:#fde68a;line-height:1.45}
+#pixCountdown{margin-top:6px;font-size:14px;font-weight:800;opacity:.9}
+#pixNew{display:none;width:100%;margin-top:12px;border:0;border-radius:16px;padding:15px 12px;font-size:17px;font-weight:1000;color:#451a03;cursor:pointer;
+ background:linear-gradient(90deg,#fde047,#f59e0b,#fe2c55)}
+#pixNew.on{display:block}
+#pixSuccess{display:none}
+#pixSuccess.on{display:block}
+#pixSuccess .big{font-size:64px;line-height:1}
+#pixEnter{width:100%;margin-top:14px;border:0;border-radius:16px;padding:16px 12px;font-size:19px;font-weight:1000;color:#451a03;cursor:pointer;
+ background:linear-gradient(90deg,#fde047,#f59e0b,#fe2c55);box-shadow:0 12px 32px rgba(254,44,85,.42)}
 #trialTimer{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);z-index:70;display:none;
  padding:5px 12px;border-radius:999px;background:rgba(0,0,0,.52);border:1px solid rgba(37,244,238,.65);color:#ccfffb;
  font-size:12px;font-weight:900;letter-spacing:.4px;pointer-events:none;backdrop-filter:blur(6px)}
@@ -1750,9 +1775,29 @@ body.in-game .hero,body.in-game .stats3,body.in-game .home-card,body.in-game .se
     <button id="proCard" type="button">💳 Cartão</button>
   </div>
   <button id="proSubscribe" type="button">Assinar agora</button>
+  <button id="pixFallback" type="button">◆ Pagar Pix pela tela do Mercado Pago</button>
+  <div id="pixBox" aria-live="polite">
+    <div id="pixPay">
+      <h3>◆ Pague com Pix aqui mesmo</h3>
+      <div class="pix-valor">R$ 9,90</div>
+      <p class="pix-inst">Abra o app do seu banco &gt; <b>Pix</b> &gt; <b>Ler QR code</b> e aponte para a tela — ou use o <b>Pix copia e cola</b> abaixo. O Pro libera sozinho assim que o pagamento cair. ✨</p>
+      <img id="pixQr" alt="QR code Pix para pagar o InterLive Pro">
+      <div id="pixCode"></div>
+      <button id="pixCopy" type="button">📋 Copiar código Pix</button>
+      <div id="pixStatus">⏳ Aguardando o pagamento...</div>
+      <div id="pixCountdown"></div>
+      <button id="pixNew" type="button">Gerar novo código Pix</button>
+    </div>
+    <div id="pixSuccess">
+      <div class="big">🎉</div>
+      <h3>Pagamento confirmado! Pro liberado 🎉</h3>
+      <p class="pix-inst">Todos os 22 jogos estão liberados para você. Boas lives! 👑</p>
+      <button id="pixEnter" type="button">Entrar e jogar 👑</button>
+    </div>
+  </div>
   <button id="proTrial" type="button">🥠 Testar por 2 minutos<small>Grátis, uma vez — só o Mestre do Biscoito da Sorte</small></button>
   <button id="proClose" type="button">Agora não</button>
-  <p class="pro-demo-note" id="proPayNote">Pagamento seguro via Mercado Pago (Pix ou cartão). O Pro libera assim que o pagamento for confirmado.</p>
+  <p class="pro-demo-note" id="proPayNote">◆ Pix direto aqui na plataforma, sem sair da tela. 💳 Cartão abre o Mercado Pago e renova sozinho todo mês. O Pro libera assim que o pagamento for confirmado.</p>
 </div></div>
 <section class="hero" id="hero">
  <div class="hero-art" aria-hidden="true">
@@ -5257,7 +5302,7 @@ function updateProUI(){const active=isPro();document.body.classList.toggle('pro-
   if(active)$('proTopText').textContent=accountUser.admin?'👑 Administradora — tudo liberado':'👑 PRO ativo'+(accountUser.pro_ate?' até '+new Date(accountUser.pro_ate).toLocaleDateString('pt-BR'):'');
   if(active&&typeof wsConnect==='function')wsConnect();}
 window.setAccountUser=u=>{accountUser=u||null;updateProUI();};
-function openProPlan(g,notice){pendingProGame=g;
+function openProPlan(g,notice){pendingProGame=g;resetPixUI();
   $('proTrial').classList.toggle('on',g===genio&&!trialUsedServer&&!trialActive&&!isPro());
   const n=$('proNotice');n.textContent=notice||'';n.classList.toggle('on',!!notice);
   const logged=!!accountUser;
@@ -5265,7 +5310,7 @@ function openProPlan(g,notice){pendingProGame=g;
   $('proSubscribe').textContent=logged?'Assinar agora 👑':'Criar conta e assinar 👑';
   if(paymentActive===false)$('proPayNote').textContent='⏳ O pagamento online está em ativação. Você já pode criar sua conta aqui — o Pro libera assim que o pagamento estiver no ar (ou a administradora liberar manualmente). Nenhum valor é cobrado agora.';
   $('proGate').classList.add('on');$('proGate').scrollTop=0;}
-function closeProPlan(){$('proGate').classList.remove('on');}
+function closeProPlan(){stopPixTimers();$('proGate').classList.remove('on');}
 function fmtTrial(ms){const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
 function stopTrialTimer(){clearInterval(trialTimerId);trialTimerId=null;trialActive=false;trialPending=false;$('trialTimer').classList.remove('on');}
 function endTrial(){stopTrialTimer();trialUsedServer=true;
@@ -5290,6 +5335,65 @@ $('proTrial').onclick=async()=>{if(isPro())return;
     const n=$('proNotice');n.textContent=e.message;n.classList.add('on');}
   btn.disabled=false;};
 let trialPendingEndsAt=0;
+/* ===== Pix direto na plataforma (QR/copia-e-cola + acompanhamento) ===== */
+let pixPaymentId=null,pixPollId=null,pixCountId=null,pixExpiresAt=0,pixCodeText='';
+function stopPixTimers(){clearInterval(pixPollId);clearInterval(pixCountId);pixPollId=null;pixCountId=null;}
+function resetPixUI(){stopPixTimers();pixPaymentId=null;pixCodeText='';
+  $('pixBox').classList.remove('on');$('pixPay').style.display='block';$('pixSuccess').classList.remove('on');
+  $('pixNew').classList.remove('on');$('pixFallback').classList.remove('on');
+  $('proSubscribe').style.display='';document.querySelector('.pro-pay').style.display='';}
+function pixExpiredUI(msg){stopPixTimers();
+  $('pixStatus').textContent=msg||'⌛ Esse código Pix expirou. Gera um novo para pagar.';
+  $('pixCountdown').textContent='';$('pixNew').classList.add('on');}
+function showPix(pix){pixPaymentId=pix.paymentId;pixCodeText=pix.qrCode||'';
+  pixExpiresAt=pix.expiresAt?new Date(pix.expiresAt).getTime():Date.now()+30*60*1000;
+  $('pixQr').src=pix.qrCodeBase64?('data:image/png;base64,'+pix.qrCodeBase64):'';
+  $('pixQr').style.display=pix.qrCodeBase64?'':'none';
+  $('pixCode').textContent=pixCodeText;
+  $('pixCopy').textContent='📋 Copiar código Pix';
+  $('pixStatus').textContent='⏳ Aguardando o pagamento... pode pagar, eu fico de olho aqui.';
+  $('pixNew').classList.remove('on');$('pixFallback').classList.remove('on');
+  $('pixSuccess').classList.remove('on');$('pixPay').style.display='block';
+  $('pixBox').classList.add('on');
+  $('proSubscribe').style.display='none';document.querySelector('.pro-pay').style.display='none';
+  document.querySelector('.pro-signup').style.display='none';
+  $('proGate').scrollTop=0;
+  stopPixTimers();
+  const tick=()=>{const left=pixExpiresAt-Date.now();
+    if(left<=0){pixExpiredUI();return;}
+    $('pixCountdown').textContent='⌛ Código válido por mais '+fmtTrial(left);};
+  tick();pixCountId=setInterval(tick,1000);
+  const poll=async()=>{if(!pixPaymentId)return;
+    try{const d=await apiJSON('/api/checkout/pix/'+encodeURIComponent(pixPaymentId));
+      if(d.status==='approved'||d.pro){
+        stopPixTimers();
+        if(d.user){window.setAccountUser(d.user);window.dispatchEvent(new CustomEvent('interlive-account-changed'));}
+        else{try{const me=await apiJSON('/api/me');window.setAccountUser(me.user);}catch(e){}}
+        $('pixPay').style.display='none';$('pixSuccess').classList.add('on');$('proGate').scrollTop=0;
+        return;}
+      if(['cancelled','rejected','expired'].includes(d.status))
+        pixExpiredUI('❌ Esse Pix não foi concluído ('+d.status+'). Gera um novo código para tentar de novo.');
+    }catch(e){/* rede oscilou: continua tentando no próximo ciclo */}};
+  pixPollId=setInterval(poll,4000);poll();}
+$('pixCopy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(pixCodeText);}
+  catch(e){const ta=document.createElement('textarea');ta.value=pixCodeText;document.body.appendChild(ta);
+    ta.select();try{document.execCommand('copy');}catch(_){}ta.remove();}
+  $('pixCopy').textContent='✅ Código copiado! Cola no app do banco';};
+$('pixNew').onclick=async()=>{const b=$('pixNew');b.disabled=true;b.textContent='Gerando... ⏳';
+  try{const d=await apiJSON('/api/checkout',{method:'POST',body:JSON.stringify({metodo:'Pix'})});
+    if(d.pix)showPix(d.pix);else throw new Error('Não consegui gerar um novo Pix.');}
+  catch(e){if(e.code==='pix_direct_failed'){$('pixFallback').classList.add('on');}
+    $('pixStatus').textContent='⚠️ '+e.message;}
+  b.disabled=false;b.textContent='Gerar novo código Pix';};
+$('pixEnter').onclick=()=>{resetPixUI();closeProPlan();
+  $('status').textContent='👑 Pro ativo! Todos os jogos liberados. Escolhe um e boa live! 🎉';};
+$('pixFallback').onclick=async()=>{const b=$('pixFallback');b.disabled=true;b.textContent='Abrindo o Mercado Pago... ⏳';
+  try{const d=await apiJSON('/api/checkout',{method:'POST',body:JSON.stringify({metodo:'PixPro'})});
+    if(d.init_point){location.href=d.init_point;return;}
+    throw new Error('Não consegui abrir o pagamento. Tenta de novo.');}
+  catch(e){$('proError').textContent=e.message;$('proError').classList.add('on');
+    b.disabled=false;b.textContent='◆ Pagar Pix pela tela do Mercado Pago';}};
 function chooseProPay(method){proPayMethod=method;$('proPix').classList.toggle('on',method==='Pix');$('proCard').classList.toggle('on',method==='Cartão');}
 $('proPix').onclick=()=>chooseProPay('Pix');
 $('proCard').onclick=()=>chooseProPay('Cartão');
@@ -5313,12 +5417,14 @@ $('proSubscribe').onclick=async()=>{
     }
     if(isPro()){closeProPlan();$('status').textContent='👑 Você já tem o Pro ativo! Jogos liberados!';return;}
     const d=await apiJSON('/api/checkout',{method:'POST',body:JSON.stringify({metodo:proPayMethod})});
+    if(d.pix){showPix(d.pix);return;}
     if(d.init_point){$('status').textContent='Redirecionando para o pagamento seguro... 💳';location.href=d.init_point;return;}
     throw new Error('Não consegui iniciar o pagamento. Tenta de novo.');
   }catch(e){
     if(e.code==='payment_not_configured'){
       paymentActive=false;openProPlan(pendingProGame,'✅ Conta criada! O pagamento online ainda está em ativação, então o Pro ainda não foi liberado e nenhum valor foi cobrado. Assim que o pagamento estiver no ar, é só entrar e assinar — ou falar com a administradora. 💞');
-    }else fail(e.message);
+    }else if(e.code==='pix_direct_failed'){fail(e.message);$('pixFallback').classList.add('on');}
+    else fail(e.message);
   }finally{btn.disabled=false;btn.textContent=oldTxt;}};
 updateProUI();
 apiJSON('/api/plan').then(d=>{paymentActive=!!d.pagamentoAtivo;}).catch(()=>{});
