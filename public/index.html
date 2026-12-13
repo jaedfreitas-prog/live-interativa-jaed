@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#070818">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -31,6 +30,13 @@ body.in-game #viewers{display:block;position:fixed;top:calc(env(safe-area-inset-
 #test.on{background:#fe2c55;color:#fff}
 #test.on{background:#ffd166;color:#4a3200}
 #status{text-align:center;font-size:12.5px;padding:2px 10px;min-height:17px;color:#ffd7e2}
+/* Topo (logo, @+Conectar, Testar/Tutorial, "Escolhe um jogo") só na página inicial:
+   ao abrir qualquer jogo some tudo e fica só o jogo; volta ao tocar em Menu. */
+body.in-game header{padding:0}
+body.in-game header .brand,body.in-game header .sub,body.in-game #bar,body.in-game #testbar,body.in-game #status{display:none!important}
+body.in-game #game{padding-top:calc(env(safe-area-inset-top,0px) + 10px)}
+body.in-game #ghead{padding-right:74px} /* reserva espaço p/ selinho de online não cobrir título/botões */
+body.genie-full #ghead{padding-right:0}
 #menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
 .card{background:linear-gradient(160deg,rgba(124,58,237,.20),rgba(37,244,238,.06));border:1.5px solid rgba(148,120,255,.38);border-radius:18px;padding:16px 10px;text-align:center;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.35)}
 .card.featured{grid-column:1/-1;padding:20px 12px;background:linear-gradient(120deg,rgba(127,29,29,.75),rgba(180,83,9,.55) 55%,rgba(124,58,237,.55));border:2px solid rgba(251,191,36,.75);box-shadow:0 0 22px rgba(245,158,11,.35)}
@@ -47,9 +53,7 @@ body.in-game #viewers{display:block;position:fixed;top:calc(env(safe-area-inset-
 #say{text-align:center;font-size:16px;font-weight:700;min-height:44px;padding:4px 8px}
 #rank{background:rgba(0,0,0,.45);margin:6px 0 2px;border-radius:14px;padding:8px 12px;font-size:13.5px}
 #rank b{color:#ffd166}
-#brandFooter{margin-top:auto;text-align:center;padding:18px 12px calc(env(safe-area-inset-bottom,0px) + 20px);font-size:14px;font-weight:800;letter-spacing:1.6px;background:linear-gradient(90deg,#25f4ee,#a78bfa 50%,#fe2c55);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px rgba(124,58,237,.55));opacity:.9}
-body.in-game #brandFooter{display:none}
-#feed{height:74px;overflow:hidden;padding:4px 12px 10px;font-size:13px;opacity:.95}
+body.in-game #feed{height:74px;overflow:hidden;padding:4px 12px 10px;font-size:13px;opacity:.95}
 #feed div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:1px 0}
 .big{font-size:52px;font-weight:800}
 .grid{display:grid;gap:8px;width:100%}
@@ -62,8 +66,32 @@ body.in-game #brandFooter{display:none}
 .ttt{aspect-ratio:1;background:rgba(255,255,255,.12);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:800;position:relative}
 .ttt small{position:absolute;top:4px;left:8px;font-size:13px;color:#25f4ee}
 .ttt .votes{position:absolute;bottom:4px;right:8px;font-size:12px;color:#ffd166}
-#word{font-size:34px;letter-spacing:4px;font-weight:800;text-align:center;word-break:break-all}
-#wheel{font-size:64px;transition:transform 1.2s cubic-bezier(.2,.8,.3,1)}
+/* ===== Jogo das Palavras: painel de plaquinhas ===== */
+.word-wrap{width:100%;max-width:460px;display:flex;flex-direction:column;align-items:center;gap:12px;padding:4px 2px}
+.word-top{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.cat-pill{background:rgba(37,244,238,.14);border:1.5px solid rgba(37,244,238,.65);color:#a5f3fc;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:800;box-shadow:0 0 14px rgba(37,244,238,.35)}
+.cat-pill b{color:#fff;text-transform:uppercase;letter-spacing:.6px}
+.value-pill{display:flex;align-items:center;gap:8px;background:linear-gradient(90deg,#7b2ff7,#fe2c55);border:2px solid #ffd166;border-radius:999px;padding:6px 16px 6px 8px;font-size:19px;font-weight:900;color:#fff;box-shadow:0 0 18px rgba(254,44,85,.55),0 4px 14px rgba(0,0,0,.4)}
+.value-pill b{color:#ffd166}
+#miniWheel{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;font-size:24px;line-height:1;filter:drop-shadow(0 0 6px rgba(255,209,102,.8))}
+#miniWheel.spinning{animation:miniSpin 1.2s cubic-bezier(.2,.8,.3,1)}
+@keyframes miniSpin{from{transform:rotate(0)}to{transform:rotate(1080deg)}}
+.value-pill.pop{animation:valuePop .55s ease}
+@keyframes valuePop{0%{transform:scale(1)}40%{transform:scale(1.14)}100%{transform:scale(1)}}
+.word-panel{width:100%;background:linear-gradient(180deg,#122a7a,#0a1748 60%,#071038);border:3px solid #25f4ee;border-radius:20px;padding:20px 12px 18px;box-shadow:0 0 26px rgba(37,244,238,.45),inset 0 0 34px rgba(0,0,0,.55),0 12px 28px rgba(0,0,0,.45);position:relative}
+.word-panel:before{content:"";position:absolute;inset:6px;border:1.5px dashed rgba(255,209,102,.55);border-radius:15px;pointer-events:none}
+.word-row{display:flex;justify-content:center;gap:5px;margin:5px 0;perspective:600px}
+.plaque{flex:1 1 0;max-width:48px;min-width:0;aspect-ratio:.74;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:clamp(17px,6.2vw,30px);text-transform:uppercase;position:relative;transform-style:preserve-3d}
+.plaque.hidden{background:linear-gradient(160deg,#2f6bff,#173a9e 55%,#0d2470);border:2px solid #7dd3fc;color:rgba(191,219,254,.85);box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -8px 14px rgba(0,0,0,.45),0 4px 8px rgba(0,0,0,.45);text-shadow:0 0 10px rgba(125,211,252,.9)}
+.plaque.hidden:after{content:"★";font-size:.62em}
+.plaque.shown{background:linear-gradient(180deg,#ffffff,#dbeafe 70%,#bfdbfe);border:2px solid #ffd166;color:#122a7a;box-shadow:inset 0 2px 0 #fff,inset 0 -8px 12px rgba(37,99,235,.25),0 4px 10px rgba(0,0,0,.45),0 0 12px rgba(255,209,102,.45);text-shadow:none}
+.plaque.flip{animation:plaqueFlip .7s cubic-bezier(.3,.7,.3,1) both}
+@keyframes plaqueFlip{0%{transform:rotateY(90deg) scale(1.12);filter:brightness(1.7)}55%{transform:rotateY(-14deg) scale(1.06)}100%{transform:rotateY(0) scale(1);filter:brightness(1)}}
+.used-row{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;align-items:center;font-size:12.5px;opacity:.95}
+.used-row .lbl{font-weight:800;color:#c4b5fd;margin-right:2px}
+.used-chip{min-width:24px;text-align:center;padding:3px 6px;border-radius:8px;font-weight:900;font-size:13px;border:1.5px solid}
+.used-chip.ok{background:rgba(46,230,168,.18);border-color:#2ee6a8;color:#6ee7b7}
+.used-chip.no{background:rgba(254,44,85,.16);border-color:rgba(254,44,85,.7);color:#fda4af;text-decoration:line-through}
 .team{flex:1;display:flex;flex-direction:column;align-items:center;padding:6px;border-radius:16px}
 .avatars{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:4px}
 .avatars img{width:34px;height:34px;border-radius:50%;border:2px solid #fff;object-fit:cover}
@@ -184,7 +212,7 @@ body.in-game #brandFooter{display:none}
 body.genie-full{overflow:hidden}
 body.genie-full header .brand,body.genie-full header .sub,body.genie-full #bar,
 body.genie-full #testbar,body.genie-full #status,body.genie-full #rank,body.genie-full #feed,
-body.genie-full #gtitle,body.genie-full #how,body.genie-full #say,body.genie-full #brandFooter{display:none!important}
+body.genie-full #gtitle,body.genie-full #how,body.genie-full #say{display:none!important}
 body.genie-full header{padding:0}
 body.genie-full #viewers{top:calc(env(safe-area-inset-top,0px) + 10px);right:10px;left:auto;transform:none;z-index:35}
 #makeWish{display:none}
@@ -292,23 +320,181 @@ body.in-game #accountBar{display:none!important}
 .pill.admin{background:rgba(255,209,102,.2);color:#ffd166;border:1px solid rgba(255,209,102,.65)}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#555}
 .dot.on{background:#2ee66b;box-shadow:0 0 8px #2ee66b}
-.admin-actions{display:flex;gap:8px;margin-top:11px}
+.admin-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
 .admin-actions button{flex:1;padding:10px 6px;border:0;border-radius:11px;font-size:13.5px;font-weight:800;cursor:pointer}
 .btn-block{background:rgba(254,44,85,.85);color:#fff}
 .btn-unblock{background:#25f4ee;color:#062a2a}
 .btn-del{background:rgba(255,255,255,.13);color:#ffb3c2}
 .admin-empty{text-align:center;opacity:.75;padding:26px 10px;font-size:14.5px}
+
+/* ===== card destaque do Mestre ===== */
+#authGate{display:none}#authGate.open{display:block}
+#topActions{display:flex;justify-content:flex-end;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 0;max-width:760px;margin:0 auto}
+#openLogin{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:800;cursor:pointer;backdrop-filter:blur(6px)}
+body.in-game #topActions{display:none!important}
+#authClose{display:block;margin:0 0 10px auto;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer}
+.auth-title{font-size:22px;font-weight:900;text-align:center;margin:2px 0 4px}
+.auth-sub{text-align:center;opacity:.82;font-size:14px;line-height:1.45;margin:0 0 8px}
+.pro-signup{text-align:left;margin:16px 0 4px;padding:16px;border-radius:18px;background:rgba(0,0,0,.32);border:1px solid rgba(253,224,71,.45)}
+.pro-signup h3{margin:0 0 4px;font-size:19px;color:#fff}
+.pro-signup p{margin:0 0 8px;font-size:13.5px;line-height:1.45;opacity:.88}
+.pro-signup label{display:block;font-size:12.5px;font-weight:800;opacity:.9;margin:11px 2px 5px}
+.pro-signup input{width:100%;box-sizing:border-box;padding:13px;border-radius:13px;border:1.5px solid rgba(253,224,71,.55);background:rgba(0,0,0,.38);color:#fff;font-size:16px;outline:none}
+.pro-signup input::placeholder{color:rgba(255,255,255,.45)}
+.pro-warn{font-size:12.5px;line-height:1.45;background:rgba(37,244,238,.10);border:1px solid rgba(37,244,238,.35);border-radius:12px;padding:10px 12px;margin-top:12px}
+#proError{display:none;margin-top:12px;padding:11px 12px;border-radius:12px;background:rgba(254,44,85,.22);border:1px solid rgba(254,44,85,.7);color:#ffe4e6;font-weight:800;line-height:1.4}
+#proError.on{display:block}
+.card.featured{position:relative;overflow:hidden;padding:0;border:2px solid rgba(245,196,81,.85);border-radius:24px;
+ background:
+  radial-gradient(ellipse 90% 55% at 50% -12%,rgba(253,224,71,.34),transparent 60%),
+  radial-gradient(ellipse 60% 70% at 0% 88%,rgba(254,44,85,.28),transparent 62%),
+  radial-gradient(ellipse 60% 70% at 100% 82%,rgba(37,244,238,.16),transparent 62%),
+  radial-gradient(ellipse 75% 60% at 50% 118%,rgba(168,85,247,.38),transparent 65%),
+  linear-gradient(150deg,#1b0b3d 0%,#2a0a4a 42%,#3b0a3f 72%,#2a0a2e 100%);
+ box-shadow:0 0 0 1px rgba(255,255,255,.10) inset,0 14px 38px rgba(10,4,36,.65),0 0 30px rgba(168,85,247,.38),0 0 22px rgba(245,196,81,.28);
+ animation:mestrePulse 2.6s ease-in-out infinite}
+.card.featured::before{content:'';position:absolute;inset:0 0 auto 0;height:4px;z-index:6;
+ background:linear-gradient(90deg,#25f4ee,#a855f7 38%,#fe2c55 68%,#f5c451);opacity:.95}
+@keyframes mestrePulse{0%,100%{box-shadow:0 0 0 1px rgba(255,255,255,.10) inset,0 14px 34px rgba(10,4,36,.6),0 0 22px rgba(168,85,247,.32),0 0 16px rgba(245,196,81,.22)}50%{box-shadow:0 0 0 1px rgba(255,255,255,.14) inset,0 16px 42px rgba(10,4,36,.68),0 0 40px rgba(168,85,247,.52),0 0 34px rgba(245,196,81,.45)}}
+.card.featured::after{content:'';position:absolute;top:-60%;bottom:-60%;left:-30%;width:34%;transform:rotate(18deg);
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);animation:mestreShine 3.4s ease-in-out infinite;pointer-events:none}
+@keyframes mestreShine{0%,55%{left:-35%}85%,100%{left:115%}}
+.mestre-badge{position:absolute;top:12px;left:-4px;z-index:5;background:linear-gradient(90deg,#ffe9a8,#f5c451 55%,#e8930c);color:#2a1503;
+ font-size:12.5px;font-weight:900;letter-spacing:1.2px;padding:6px 14px 6px 16px;border-radius:0 999px 999px 0;
+ box-shadow:0 4px 14px rgba(0,0,0,.45),0 0 16px rgba(253,224,71,.8);animation:mestreBadge 2.2s ease-in-out infinite}
+@keyframes mestreBadge{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.mestre-art{position:relative;height:196px;overflow:hidden;
+ background:radial-gradient(circle at 50% 34%,rgba(253,224,71,.30),transparent 55%),radial-gradient(circle at 18% 20%,rgba(254,44,85,.20),transparent 48%),radial-gradient(circle at 84% 18%,rgba(37,244,238,.14),transparent 48%),radial-gradient(circle at 50% 118%,rgba(8,2,26,.72),transparent 64%)}
+.mestre-art .m-master{position:absolute;left:50%;bottom:-20px;width:152px;transform:translateX(-88%);filter:drop-shadow(0 8px 14px rgba(0,0,0,.55));animation:mestreFloat 3.2s ease-in-out infinite}
+.mestre-art .m-master svg,.mestre-art .m-cookie svg{width:100%;height:auto;display:block}
+@keyframes mestreFloat{0%,100%{transform:translateX(-88%) translateY(0)}50%{transform:translateX(-88%) translateY(-7px)}}
+.mestre-art .m-cookie{position:absolute;right:2%;bottom:10px;width:54%;max-width:250px;filter:drop-shadow(0 10px 16px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(251,191,36,.65));animation:mestreCookie 2.6s ease-in-out infinite}
+@keyframes mestreCookie{0%,100%{transform:translateY(0) rotate(-1deg) scale(1)}50%{transform:translateY(-6px) rotate(1.2deg) scale(1.03)}}
+.m-lantern{position:absolute;top:0;width:40px;height:50px;border-radius:50%;z-index:3;pointer-events:none;
+ background:radial-gradient(circle at 50% 38%,#ffe4e6,#f43f5e 48%,#881337 100%);border:2px solid rgba(245,196,81,.9);
+ box-shadow:0 0 18px rgba(244,63,94,.65),inset 0 0 12px rgba(253,224,71,.7);transform-origin:50% -34px;animation:lanternSway 3.8s ease-in-out infinite}
+.m-lantern::before{content:'';position:absolute;left:50%;top:-36px;width:2px;height:34px;background:rgba(253,230,138,.85);transform:translateX(-50%)}
+.m-lantern::after{content:'';position:absolute;left:50%;bottom:-20px;width:5px;height:18px;border-radius:3px;background:linear-gradient(#fde68a,#f59e0b);transform:translateX(-50%);box-shadow:0 0 8px rgba(245,158,11,.9)}
+.m-lantern span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-weight:800;font-size:19px;color:#fde68a;text-shadow:0 0 8px rgba(253,224,71,.95)}
+.m-lantern.ml1{left:14px;top:34px}.m-lantern.ml2{right:14px;top:34px;animation-delay:-1.9s}
+.m-lantern.ml3{left:64px;top:22px;width:28px;height:36px;opacity:.9;animation-delay:-.9s}
+.m-lantern.ml4{right:64px;top:22px;width:28px;height:36px;opacity:.9;animation-delay:-2.8s}
+.m-lantern.ml3 span,.m-lantern.ml4 span{font-size:14px}
+.m-spark{position:absolute;z-index:4;color:#fde047;text-shadow:0 0 10px #f59e0b,0 0 20px rgba(253,224,71,.9);animation:mestreSpark 1.8s ease-in-out infinite;pointer-events:none}
+@keyframes mestreSpark{0%,100%{opacity:.25;transform:scale(.7) rotate(0deg)}50%{opacity:1;transform:scale(1.25) rotate(25deg)}}
+.mestre-txt{position:relative;z-index:4;padding:12px 14px 16px;background:linear-gradient(180deg,rgba(27,11,61,.18),rgba(10,4,36,.78));border-top:1px solid rgba(245,196,81,.28);backdrop-filter:blur(3px)}
+.card.featured .mestre-txt b{font-size:24px;line-height:1.12;margin:0 0 4px;
+ background:linear-gradient(90deg,#ffffff,#fff3c4 30%,#f5c451 62%,#ffe9a8);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 2px 8px rgba(0,0,0,.65)) drop-shadow(0 0 12px rgba(245,158,11,.55))}
+.card.featured .mestre-txt span{font-size:14.5px;font-weight:700;opacity:1;color:#f5efff;text-shadow:0 1px 8px rgba(8,2,26,.85)}
+.mestre-cta{display:inline-block;margin-top:10px;background:linear-gradient(90deg,#ffe9a8,#f5c451 55%,#e8930c);color:#2a1503;font-weight:900;font-size:13.5px;
+ padding:8px 18px;border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.45),0 0 18px rgba(253,224,71,.75)}
+
+
+/* ===== ícones neon modernos dos jogos ===== */
+.card:not(.featured){position:relative;overflow:hidden;background:linear-gradient(165deg,rgba(124,58,237,.28),rgba(14,10,44,.72) 58%,rgba(37,244,238,.10));border:1.5px solid rgba(167,139,250,.5);box-shadow:0 6px 22px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.14)}
+.card:not(.featured)::before{content:'';position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,#25f4ee,#a855f7,#fe2c55);opacity:.9}
+.card .ico{height:68px;display:flex;align-items:center;justify-content:center;margin-bottom:2px}
+.card .ico svg{width:66px;height:66px;display:block;filter:drop-shadow(0 0 10px rgba(168,85,247,.65)) drop-shadow(0 5px 8px rgba(0,0,0,.45))}
+.gtitle-ico{display:inline-flex;vertical-align:-7px;margin-right:7px}
+.gtitle-ico svg{width:30px;height:30px;filter:drop-shadow(0 0 7px rgba(168,85,247,.8))}
+
+/* ===== informações no topo (comentários da live cobrem embaixo) =====
+   Instruções, mensagem, ranking e palco ocupam a metade superior;
+   a parte de baixo fica livre para os comentários do TikTok. */
+body.in-game #game{justify-content:flex-start}
+body.in-game #how{margin:6px 0 5px;padding:7px 9px;font-size:12px}
+body.in-game #say{min-height:0;padding:7px 10px;margin:0 0 5px;background:rgba(0,0,0,.45);border-radius:12px;font-size:15px}
+body.in-game #say:empty{display:none}
+body.in-game #rank{margin:0 0 7px;padding:7px 11px;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.in-game #feed{display:none!important} /* comentários já aparecem na própria live, embaixo */
+body.in-game #stage{flex:none;justify-content:flex-start;min-height:0;width:100%;padding-bottom:34dvh}
+body.in-game .big{font-size:42px;line-height:1.05}
+body.in-game .avatars{max-height:76px;overflow:hidden}
+body.in-game .shell{font-size:42px;padding:10px 0}
+body.in-game .grid{max-width:420px;margin:0 auto}
+body.in-game .mem{aspect-ratio:.88;font-size:25px}
+body.in-game .ttt{font-size:38px}
+body.in-game .opt{padding:8px 11px;margin:4px 0;font-size:13.5px}
+body.in-game .word-wrap{gap:9px}
+body.in-game .word-panel{padding:15px 10px 13px}
+body.in-game .plaque{max-width:44px}
+/* Mestre: título, sorte/fala e contador no topo; personagem sobe e embaixo fica livre */
+body.genie-full #stage{padding-bottom:0}
+body.genie-full #genieWrap{top:25dvh;width:min(52vw,27dvh,300px)}
+body.genie-full #lampWrap{width:min(60vw,28dvh,360px);bottom:31dvh}
+body.genie-full .smoke{bottom:48dvh}
+body.genie-full .lamp-scene .moon{top:calc(env(safe-area-inset-top,0px) + 86px)}
+body.genie-full .lantern{top:15dvh}
+body.genie-full .lantern.l3,body.genie-full .lantern.l4{top:12dvh}
+body.genie-full #wish{top:calc(env(safe-area-inset-top,0px) + 104px);bottom:auto}
+body.genie-full #genieSay{top:calc(env(safe-area-inset-top,0px) + 104px);bottom:auto}
+body.genie-full #genieSay::after{top:auto;bottom:-9px;border-bottom-color:transparent;border-top-color:#d4a017}
+body.genie-full #wishCount{top:calc(env(safe-area-inset-top,0px) + 76px);bottom:auto;font-size:12.5px;padding:4px 12px}
+body.demo-on.genie-full #wishCount{bottom:auto}
+
+/* ===== PRO: fitinhas e plano ===== */
+.card{isolation:isolate}
+.pro-ribbon{position:absolute;top:18px;right:-38px;z-index:8;width:128px;transform:rotate(38deg);text-align:center;
+ background:linear-gradient(90deg,#92400e,#f59e0b 28%,#fde047 50%,#f59e0b 72%,#92400e);color:#451a03;
+ font-size:13px;font-weight:1000;letter-spacing:2.5px;padding:6px 0;box-shadow:0 5px 16px rgba(0,0,0,.5),0 0 18px rgba(253,224,71,.75);
+ border-top:1px solid rgba(255,255,255,.75);border-bottom:1px solid rgba(120,53,15,.65);pointer-events:none}
+.card.featured .pro-ribbon{top:24px;right:-34px;width:142px;font-size:15px;padding:7px 0}
+.pro-lock{position:absolute;right:10px;bottom:10px;z-index:8;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+ background:rgba(0,0,0,.58);border:1px solid rgba(253,224,71,.75);box-shadow:0 0 14px rgba(245,158,11,.55);font-size:15px;pointer-events:none}
+body.pro-active .pro-lock{display:none}
+#proTop{display:none;align-items:center;justify-content:center;gap:10px;margin:2px 14px 10px;padding:9px 12px;border-radius:999px;
+ background:linear-gradient(90deg,rgba(146,64,14,.72),rgba(245,158,11,.34),rgba(253,224,71,.22));border:1.5px solid rgba(253,224,71,.8);
+ color:#fff7cc;font-weight:1000;box-shadow:0 0 22px rgba(245,158,11,.45);position:relative;z-index:20}
+#proTop.on{display:flex}
+body.in-game #proTop{display:none!important}
+#proGate{position:fixed;inset:0;z-index:120;display:none;overflow:auto;padding:22px 16px calc(42px + env(safe-area-inset-bottom,0px));
+ background:radial-gradient(circle at 50% -10%,rgba(253,224,71,.38),transparent 48%),radial-gradient(circle at 0 100%,rgba(254,44,85,.35),transparent 45%),rgba(5,3,24,.96);backdrop-filter:blur(8px)}
+#proGate.on{display:block}
+.pro-plan{max-width:520px;margin:0 auto;position:relative;overflow:hidden;border:2px solid rgba(253,224,71,.85);border-radius:28px;padding:28px 20px 22px;
+ background:linear-gradient(165deg,rgba(124,58,237,.42),rgba(14,10,44,.94) 55%,rgba(146,64,14,.5));box-shadow:0 24px 70px rgba(0,0,0,.65),0 0 42px rgba(245,158,11,.38);text-align:center}
+.pro-plan::before{content:'PRO';position:absolute;top:24px;right:-42px;width:150px;transform:rotate(38deg);padding:7px 0;
+ background:linear-gradient(90deg,#92400e,#fde047,#f59e0b);color:#451a03;font-weight:1000;letter-spacing:3px;box-shadow:0 5px 16px rgba(0,0,0,.45)}
+.pro-crown{font-size:58px;line-height:1;filter:drop-shadow(0 0 18px rgba(253,224,71,.9))}
+.pro-plan h2{margin:8px 0 4px;font-size:34px;line-height:1.05;background:linear-gradient(90deg,#fff7cc,#fde047,#f59e0b,#fe2c55);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pro-plan .pro-sub{margin:0 auto 16px;max-width:390px;line-height:1.45;color:#f5f0ff}
+.pro-price{font-size:44px;font-weight:1000;color:#fff;line-height:1}.pro-price small{font-size:17px;color:#fde68a}
+.pro-example{margin:7px 0 18px;color:#fde68a;font-size:13px;font-weight:800}
+.pro-benefits{text-align:left;display:grid;gap:10px;margin:18px 0;padding:16px;border-radius:18px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.16)}
+.pro-benefits div{line-height:1.35}.pro-benefits b{color:#fde047}
+.pro-pay{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.pro-pay button{border:2px solid rgba(255,255,255,.28);background:rgba(255,255,255,.09);color:#fff;border-radius:16px;padding:15px 8px;font-size:17px;font-weight:1000;cursor:pointer}
+.pro-pay button.on{border-color:#fde047;background:linear-gradient(135deg,rgba(253,224,71,.34),rgba(254,44,85,.28));box-shadow:0 0 20px rgba(245,158,11,.5)}
+#proSubscribe{width:100%;border:0;border-radius:18px;padding:17px 12px;font-size:20px;font-weight:1000;color:#451a03;cursor:pointer;
+ background:linear-gradient(90deg,#fde047,#f59e0b,#fe2c55);box-shadow:0 12px 32px rgba(254,44,85,.42),0 0 26px rgba(253,224,71,.55)}
+#proSubscribe:disabled{opacity:.72;cursor:wait}
+#proClose{margin-top:12px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;padding:10px 18px;font-weight:850;cursor:pointer}
+.pro-demo-note{margin:14px 4px 0;font-size:12.5px;line-height:1.45;opacity:.82}
+#proTrial{display:none;width:100%;margin-top:12px;border:2px solid rgba(37,244,238,.8);border-radius:18px;padding:15px 12px;
+ background:linear-gradient(90deg,rgba(37,244,238,.22),rgba(124,58,237,.35));color:#ccfffb;font-size:18px;font-weight:1000;cursor:pointer;
+ box-shadow:0 0 22px rgba(37,244,238,.35)}
+#proTrial.on{display:block}
+#proTrial small{display:block;margin-top:3px;font-size:12.5px;font-weight:800;opacity:.88}
+#proNotice{display:none;margin:0 0 14px;padding:12px;border-radius:14px;background:rgba(254,44,85,.2);
+ border:1px solid rgba(254,44,85,.65);color:#ffe4e6;font-weight:900;line-height:1.4}
+#proNotice.on{display:block}
+#trialTimer{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);z-index:70;display:none;
+ padding:5px 12px;border-radius:999px;background:rgba(0,0,0,.52);border:1px solid rgba(37,244,238,.65);color:#ccfffb;
+ font-size:12px;font-weight:900;letter-spacing:.4px;pointer-events:none;backdrop-filter:blur(6px)}
+#trialTimer.on{display:block}
+#homeFooter{text-align:center;padding:18px 12px calc(20px + env(safe-area-inset-bottom,0px));color:rgba(255,255,255,.72);
+ font-size:14px;font-weight:800;letter-spacing:1.2px}
+body.in-game #homeFooter{display:none!important}
 </style></head><body>
-<div id="authGate"><div class="auth-in">
+<div id="authGate"><div class="auth-in"><button id="authClose" type="button">⬅ Voltar</button>
   <div class="auth-brand"><img src="/icons/icon-512.png" alt="Logo InterLive"><h1>InterLive</h1><p>Quem comanda é quem está assistindo ✨</p></div>
   <div class="auth-card">
-    <div class="auth-tabs"><button id="tabLogin" class="on">Entrar</button><button id="tabSignup">Criar conta</button></div>
-    <div id="fldName" style="display:none"><label>Seu nome</label><input id="authName" placeholder="Ex.: Maria Silva" autocomplete="name"></div>
+    <div class="auth-title">Já assinou? Entrar 👑</div><p class="auth-sub">Entre com a conta criada na assinatura do InterLive Pro.</p>
     <label>E-mail</label><input id="authEmail" type="email" placeholder="voce@email.com" autocomplete="email" autocapitalize="none">
     <label>Senha do InterLive</label><input id="authPass" type="password" placeholder="Sua senha do InterLive" autocomplete="current-password">
     <div style="font-size:12.5px;line-height:1.45;opacity:.85;background:rgba(37,244,238,.10);border:1px solid rgba(37,244,238,.35);border-radius:12px;padding:10px 12px;margin-top:12px">🔒 Esta é só a sua <b>conta do InterLive</b>. Não pedimos a senha do seu TikTok. O seu @ você digita só lá dentro da plataforma, na hora de conectar a live.</div>
     <div id="authError"></div><div id="authOk"></div>
-    <button id="authSubmit">Entrar 🚀</button>
+    <button id="authSubmit">Entrar 🚀</button><p class="auth-sub" style="margin-top:12px">Ainda não assinou? Volta para a vitrine, toca num jogo <b>PRO</b> e cria sua conta junto do pagamento. 💞</p>
   </div>
 </div></div>
 <div id="adminPanel"><div class="admin-in">
@@ -321,23 +507,57 @@ body.in-game #accountBar{display:none!important}
   <input id="adminSearch" placeholder="🔎 Buscar por nome ou e-mail..." autocomplete="off">
   <div id="adminList"></div>
 </div></div>
+<div id="topActions"><button id="openLogin" type="button">Entrar</button></div>
 <header><div class="brand"><img src="/icons/icon-512.png" alt="Logo InterLive"><h1>InterLive</h1></div><div class="sub">Quem comanda é quem está assistindo ✨</div><div id="viewers">👁️ —</div><div id="makeWish">Cada 🎁 é um desejo<div class="makeWishSub">✨ Faça um desejo ✨</div></div></header>
+
+<div id="trialTimer">⏱️ Teste grátis · 2:00</div>
+<div id="proTop"><span id="proTopText">👑 PRO ativo</span></div>
+<div id="proGate" role="dialog" aria-modal="true" aria-labelledby="proTitle"><div class="pro-plan">
+  <div class="pro-crown">👑</div><h2 id="proTitle">InterLive Pro</h2>
+  <div id="proNotice"></div>
+  <p class="pro-sub">Libere todos os jogos da plataforma e faça lives ainda mais interativas.</p>
+  <div class="pro-price">R$ 9,90<small>/mês</small></div>
+  <div class="pro-benefits">
+    <div>👑 <b>Todos os 9 jogos</b> liberados na plataforma</div>
+    <div>🥠 <b>Mestre do Biscoito da Sorte</b> com voz e desejos</div>
+    <div>🔤 <b>Jogo das Palavras</b>, Batalha de Times e muito mais</div>
+    <div>✨ Novos recursos Pro conforme a plataforma crescer</div>
+    <div>🚫 Cancele quando quiser, sem multa</div>
+  </div>
+  <div class="pro-signup">
+    <h3>Crie sua conta e assine ✨</h3>
+    <p>Seu cadastro é feito aqui, junto do pagamento — depois é só entrar com e-mail e senha.</p>
+    <label>Seu nome</label><input id="proName" placeholder="Ex.: Maria Silva" autocomplete="name">
+    <label>E-mail</label><input id="proEmail" type="email" placeholder="voce@email.com" autocomplete="email" autocapitalize="none">
+    <label>Senha do InterLive</label><input id="proPass" type="password" placeholder="Crie uma senha (mín. 6 caracteres)" autocomplete="new-password">
+    <div class="pro-warn">🔒 Esta é só a sua <b>conta do InterLive</b>. Não pedimos a senha do seu TikTok. O seu @ você digita só lá dentro da plataforma, na hora de conectar a live.</div>
+    <div id="proError"></div>
+  </div>
+  <div class="pro-pay" aria-label="Forma de pagamento">
+    <button id="proPix" type="button" class="on">◆ Pix</button>
+    <button id="proCard" type="button">💳 Cartão</button>
+  </div>
+  <button id="proSubscribe" type="button">Assinar agora</button>
+  <button id="proTrial" type="button">🥠 Testar por 2 minutos<small>Grátis, uma vez — só o Mestre do Biscoito da Sorte</small></button>
+  <button id="proClose" type="button">Agora não</button>
+  <p class="pro-demo-note" id="proPayNote">Pagamento seguro via Mercado Pago (Pix ou cartão). O Pro libera assim que o pagamento for confirmado.</p>
+</div></div>
 <div id="bar"><input id="user" placeholder="Seu @ do TikTok" autocomplete="off" autocapitalize="none"><button id="go">Conectar</button></div>
 <div id="testbar"><button id="test">🧪 Testar sem conectar</button><button id="tutorialBtn">📖 Tutorial de conectar</button></div>
 <div id="status">Escolhe um jogo 👇 (conecta pelo @, sem senha)</div>
 
 <div id="menu"></div>
+<footer id="homeFooter">@InterLive Ltda</footer>
 
 <div id="game">
   <div id="ghead"><button id="back">⬅ Menu</button><button id="testReply">🧪 Testar resposta</button><div id="gtitle"></div><div style="font-size:30px">🐱</div></div>
   <div id="how"></div>
-  <div id="stage"></div>
   <div id="say"></div>
   <div id="rank">🏆 <b>Ranking da live:</b> <span id="ranklist">ninguém pontuou ainda — manda presente ou comenta!</span></div>
+  <div id="stage"></div>
 </div>
 
 <div id="feed"></div>
-<footer id="brandFooter">By JaedFreitas</footer>
 <div id="win"></div>
 <div id="tutorial" role="dialog" aria-label="Tutorial de conectar"><div class="tut-in">
 <div class="tut-top"><button id="tutorialBack">⬅ Voltar</button><h2>📖 Tutorial de conectar</h2></div>
@@ -387,14 +607,28 @@ function feed(t){const d=document.createElement('div');d.textContent=t;$('feed')
 function say(t){$('say').textContent=t;}
 function win(t,ms=5000){const w=$('win');w.style.display='grid';w.textContent=t;setTimeout(()=>w.style.display='none',ms);}
 
+
+/* ===== Ícones neon modernos (cards) ===== */
+const _ig=(id,a,b)=>`<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const ICONS={
+batalha:`<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Batalha de Times"><defs>${_ig('ib1','#25f4ee','#2563eb')}${_ig('ib2','#fe2c55','#a855f7')}</defs><circle cx="48" cy="48" r="40" fill="rgba(124,58,237,.16)" stroke="rgba(167,139,250,.55)" stroke-width="2"/><path d="M26 14 L62 58 L54 66 L20 26 Z" fill="url(#ib1)"/><path d="M70 14 L34 58 L42 66 L76 26 Z" fill="url(#ib2)"/><path d="M18 62 L34 78 M78 62 L62 78" stroke="#fde68a" stroke-width="7" stroke-linecap="round"/><circle cx="17" cy="80" r="5" fill="#f59e0b"/><circle cx="79" cy="80" r="5" fill="#f59e0b"/><path d="M48 30 L51 40 L61 40 L53 46 L56 56 L48 50 L40 56 L43 46 L35 40 L45 40Z" fill="#fff7cc"/></svg>`,
+concha:`<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Desafio da Concha"><defs>${_ig('ic1','#f9a8d4','#fe2c55')}${_ig('ic2','#25f4ee','#7c3aed')}</defs><path d="M48 84 C18 70 10 44 22 26 C32 11 48 8 48 8 C48 8 64 11 74 26 C86 44 78 70 48 84Z" fill="url(#ic1)"/><path d="M48 84 L48 14 M48 84 L28 22 M48 84 L68 22 M48 84 L16 44 M48 84 L80 44" stroke="rgba(255,255,255,.65)" stroke-width="3" stroke-linecap="round"/><path d="M22 70 C34 80 62 80 74 70 C70 86 26 86 22 70Z" fill="url(#ic2)"/><circle cx="48" cy="62" r="11" fill="#fff" stroke="#fde68a" stroke-width="3"/><circle cx="44" cy="58" r="3.5" fill="#bae6fd"/></svg>`,
+palavras:`<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Jogo das Palavras"><defs>${_ig('ip1','#25f4ee','#a855f7')}${_ig('ip2','#fe2c55','#f59e0b')}</defs><circle cx="48" cy="50" r="36" fill="rgba(14,10,44,.65)" stroke="url(#ip1)" stroke-width="5"/><path d="M48 50 L48 16 A34 34 0 0 1 77 33Z" fill="#fe2c55"/><path d="M48 50 L77 67 A34 34 0 0 1 48 84Z" fill="#f59e0b"/><path d="M48 50 L19 67 A34 34 0 0 1 19 33Z" fill="#25f4ee"/><path d="M48 50 L19 33 A34 34 0 0 1 48 16Z" fill="#a855f7"/><circle cx="48" cy="50" r="17" fill="#fff" stroke="#fde68a" stroke-width="3"/><text x="48" y="59" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="900" fill="#7c3aed">A</text><path d="M48 2 L57 16 L39 16Z" fill="url(#ip2)"/></svg>`,
+memoria:`<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Jogo da Memória"><defs>${_ig('im1','#25f4ee','#2563eb')}${_ig('im2','#a855f7','#fe2c55')}</defs><rect x="14" y="22" width="42" height="58" rx="9" transform="rotate(-10 35 51)" fill="url(#im1)" stroke="rgba(255,255,255,.75)" stroke-width="2.5"/><rect x="42" y="16" width="42" height="58" rx="9" transform="rotate(9 63 45)" fill="url(#im2)" stroke="rgba(255,255,255,.85)" stroke-width="2.5"/><text x="63" y="58" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="900" fill="#fff">?</text><path d="M34 38 L37 47 L46 47 L39 53 L41 62 L34 56 L27 62 L29 53 L22 47 L31 47Z" fill="#fff7cc"/></svg>`,
+rangers:`<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Memória Power Rangers"><defs>${_ig('ir1','#fe2c55','#7c3aed')}${_ig('ir2','#fde047','#f59e0b')}</defs><path d="M48 6 C70 6 82 22 82 44 C82 68 66 84 48 90 C30 84 14 68 14 44 C14 22 26 6 48 6Z" fill="url(#ir1)" stroke="rgba(255,255,255,.7)" stroke-width="2.5"/><path d="M22 40 C34 30 62 30 74 40 C70 52 60 57 48 57 C36 57 26 52 22 40Z" fill="#111827"/><path d="M27 41 C37 34 59 34 69 41 C65 48 57 51 48 51 C39 51 31 48 27 41Z" fill="#25f4ee" opacity=".9"/><path d="M53 54 L38 78 L47 78 L43 90 L62 64 L52 64Z" fill="url(#ir2)" stroke="#fff7cc" stroke-width="1.6"/></svg>`,
+velha:`<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Jogo da Velha"><defs>${_ig('iv1','#25f4ee','#a855f7')}</defs><rect x="10" y="10" width="76" height="76" rx="16" fill="rgba(14,10,44,.7)" stroke="url(#iv1)" stroke-width="4"/><path d="M35 14 L35 82 M61 14 L61 82 M14 35 L82 35 M14 61 L82 61" stroke="rgba(167,139,250,.75)" stroke-width="4" stroke-linecap="round"/><path d="M19 19 L31 31 M31 19 L19 31" stroke="#fe2c55" stroke-width="6" stroke-linecap="round"/><circle cx="73" cy="73" r="8" fill="none" stroke="#25f4ee" stroke-width="6"/><path d="M65 19 L77 31 M77 19 L65 31" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/></svg>`,
+guardiao:`<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Guardião da Orla"><defs>${_ig('ig1','#25f4ee','#2563eb')}${_ig('ig2','#a855f7','#fe2c55')}</defs><path d="M48 5 L80 16 V44 C80 68 66 83 48 91 C30 83 16 68 16 44 V16Z" fill="url(#ig1)" stroke="rgba(255,255,255,.8)" stroke-width="3"/><path d="M48 13 L72 21 V44 C72 62 61 75 48 82 C35 75 24 62 24 44 V21Z" fill="rgba(14,10,44,.45)"/><path d="M24 58 C34 48 42 66 52 56 C60 48 66 56 72 52 V66 C60 76 34 76 24 66Z" fill="url(#ig2)"/><path d="M48 24 L51.5 34 L62 34 L53.5 40.5 L56.5 51 L48 44.5 L39.5 51 L42.5 40.5 L34 34 L44.5 34Z" fill="#fff7cc"/></svg>`,
+misterio:`<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mistério do Sumiço"><defs>${_ig('ix1','#a855f7','#fe2c55')}${_ig('ix2','#25f4ee','#2563eb')}</defs><circle cx="42" cy="42" r="29" fill="rgba(37,244,238,.14)" stroke="url(#ix1)" stroke-width="7"/><path d="M63 63 L86 86" stroke="url(#ix2)" stroke-width="11" stroke-linecap="round"/><text x="42" y="57" text-anchor="middle" font-family="Arial,sans-serif" font-size="40" font-weight="900" fill="#fff">?</text><path d="M24 28 C30 20 42 17 50 21" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="4" stroke-linecap="round"/></svg>`
+};
+
 /* ===== 1. Batalha de Times ===== */
-const batalha={ico:'⚔️',nome:'Batalha de Times A x B',desc:'Comenta A ou B, presente vira ponto',
+const batalha={ico:'⚔️',art:ICONS.batalha,nome:'Batalha de Times A x B',desc:'Comenta A ou B, presente vira ponto',
  how:'Comenta <b>A</b> ou <i>B</i> pra entrar no time • <b>Presente</b> = pontos pro seu time • 50 curtidas = +5 pro time que perde • Meta <b>500</b>',
  start(){this.s={A:0,B:0};this.team={};this.likes=0;this.render();say('Manda presente ou comenta A ou B!');},
  render(){$('stage').innerHTML=`<div style="display:flex;width:100%;gap:8px">
    <div class="team" style="background:rgba(37,244,238,.14)"><h3>💙 TIME A</h3><div class="big">${this.s.A}</div><div class="avatars" id="aa"></div></div>
    <div class="team" style="background:rgba(254,44,85,.14)"><h3>💗 TIME B</h3><div class="big">${this.s.B}</div><div class="avatars" id="ab"></div></div></div>
-   <div style="font-size:56px;margin-top:6px">🐱</div>`;
+   <div style="font-size:36px;margin-top:2px;line-height:1.1">🐱</div>`;
    for(const[u,t]of Object.entries(this.team)){const img=document.createElement('img');img.src=this.av?.[u]||'';img.onerror=()=>img.remove();$(t==='A'?'aa':'ab').appendChild(img);}},
  join(e,t){if(this.team[e.user]===t)return;this.team[e.user]=t;this.av=this.av||{};if(e.avatar)this.av[e.user]=e.avatar;this.render();feed(`${e.nickname||e.user} entrou no TIME ${t}!`);},
  pts(t,n,who,what){this.s[t]+=n;this.render();say(`${who} deu +${n} pro TIME ${t} (${what})!`);
@@ -409,7 +643,7 @@ const batalha={ico:'⚔️',nome:'Batalha de Times A x B',desc:'Comenta A ou B, 
  }};
 
 /* ===== 2. Desafio da Concha ===== */
-const concha={ico:'🐚',nome:'Desafio da Concha',desc:'Escolhe a concha 1-6, foge do caranguejo',
+const concha={ico:'🐚',art:ICONS.concha,nome:'Desafio da Concha',desc:'Escolhe a concha 1-6, foge do caranguejo',
  how:'Comenta um número de <b>1 a 6</b> pra abrir a concha • Achou pérola = <b>+10</b> • Caranguejo 🦀 = <b>−5</b> • <b>Presente</b> abre 2 conchas de uma vez!',
  start(){this.newRound();say('Qual concha você abre? Comenta 1 a 6!');},
  newRound(){this.crab=1+Math.floor(Math.random()*6);this.open={};this.render();},
@@ -426,24 +660,30 @@ const concha={ico:'🐚',nome:'Desafio da Concha',desc:'Escolhe a concha 1-6, fo
     livres.slice(0,2).forEach((n,i)=>setTimeout(()=>this.pick(e,n),i*700));}
  }};
 
-/* ===== 3. Roda a Roda Jequiti ===== */
+/* ===== 3. Jogo das Palavras ===== */
 const PALAVRAS=[['PRAIA','Lugar'],['GAEL','Personagem'],['MATELANDIA','Cidade'],['POKEMON','Desenho'],['CHURRASCO','Comida'],['FAMILIA','Amor'],['TIKTOK','Aplicativo'],['SORVETE','Sobremesa'],['VIAGEM','Sonho'],['GUARDA SOL','Praia'],['LAMPADA MAGICA','Objeto'],['BALNEARIO CAMBORIU','Cidade']];
-const roda={ico:'🎡',nome:'Roda a Roda Jequiti',desc:'Presente gira a roleta, chat chuta letras',
+const roda={ico:'🎡',art:ICONS.palavras,nome:'Jogo das Palavras',desc:'Presente gira a roleta, chat chuta letras',
  how:'<b>Presente</b> gira a roleta 🎡 • Comenta uma <b>letra</b> pra revelar • Acerto vale o valor da roleta • Chutar a <b>palavra inteira</b> = +200!',
- start(){const[pal,cat]=rnd(PALAVRAS);this.pal=pal;this.cat=cat;this.revealed=new Set([' ']);this.used=new Set();this.valor=100;this.render();say('Manda um presente pra girar a roleta!');},
- render(){$('stage').innerHTML=`<div id="wheel">🎡</div><div style="font-size:20px;font-weight:800;color:#ffd166">Vale R$ ${this.valor}</div>
-   <div style="opacity:.9;margin:6px 0">Categoria: <b>${this.cat}</b></div>
-   <div id="word">${[...this.pal].map(l=>this.revealed.has(l)?l:'_').join(' ')}</div>
-   <div style="margin-top:8px;font-size:13px;opacity:.85">Letras usadas: ${[...this.used].join(' ')||'—'}</div>`;},
- spin(e){const vals=[100,200,300,400,500,750,1000];this.valor=rnd(vals);
-   this.render();const w=$('wheel');w.style.transform=`rotate(${720+Math.random()*360}deg)`;
+ start(){const[pal,cat]=rnd(PALAVRAS);this.pal=pal;this.cat=cat;this.revealed=new Set([' ']);this.used=new Set();this.valor=100;this.flip=null;this.spinning=false;this.render();say('Manda um presente pra girar a roleta!');},
+ render(){const rows=this.pal.split(' ').map(word=>'<div class="word-row">'+[...word].map((l,i)=>{
+    const shown=this.revealed.has(l),flip=shown&&(this.flip===l||this.flip==='*');
+    return `<div class="plaque ${shown?'shown':'hidden'}${flip?' flip':''}"${flip?` style="animation-delay:${i*90}ms"`:''}>${shown?l:''}</div>`;}).join('')+'</div>').join('');
+   const used=[...this.used].map(l=>`<span class="used-chip ${this.revealed.has(l)?'ok':'no'}">${l}</span>`).join('');
+   $('stage').innerHTML=`<div class="word-wrap">
+   <div class="word-top"><span class="cat-pill">💡 Dica: <b>${this.cat}</b></span>
+   <span class="value-pill${this.spinning?' pop':''}"><span id="miniWheel" class="${this.spinning?'spinning':''}">🎡</span>Vale <b>R$ ${this.valor}</b></span></div>
+   <div class="word-panel">${rows}</div>
+   <div class="used-row"><span class="lbl">Letras usadas:</span>${used||'<span style="opacity:.7">nenhuma ainda — comenta uma letra!</span>'}</div></div>`;
+   this.flip=null;this.spinning=false;},
+ spin(e){const vals=[100,200,300,400,500,750,1000];this.valor=rnd(vals);this.spinning=true;
+   this.render();
    say(`🎡 ${e.nickname||e.user} girou a roleta: vale R$ ${this.valor}! Comenta uma letra!`);},
  guess(e,txt){
-   if(txt===this.pal){[...this.pal].forEach(l=>this.revealed.add(l));addPoints(e.user,e.nickname,200);this.render();
+   if(txt===this.pal){[...this.pal].forEach(l=>this.revealed.add(l));this.flip='*';addPoints(e.user,e.nickname,200);this.render();
      win(`🎉 ${e.nickname||e.user} acertou a palavra: ${this.pal}! +200`);setTimeout(()=>this.start(),5200);return;}
    if(txt.length!==1||this.used.has(txt))return;this.used.add(txt);
    const hits=[...this.pal].filter(l=>l===txt).length;
-   if(hits){this.revealed.add(txt);const p=this.valor*hits/10;addPoints(e.user,e.nickname,p);
+   if(hits){this.revealed.add(txt);this.flip=txt;const p=this.valor*hits/10;addPoints(e.user,e.nickname,p);
      say(`✅ ${e.nickname||e.user}: letra ${txt} aparece ${hits}x! +${p} pontos`);}
    else say(`❌ ${e.nickname||e.user}: não tem ${txt}... passou a vez!`);
    this.render();
@@ -454,8 +694,8 @@ const roda={ico:'🎡',nome:'Roda a Roda Jequiti',desc:'Presente gira a roleta, 
  }};
 
 /* ===== 4/5. Jogo da Memória (normal e Power Rangers) ===== */
-function memoriaGame(ico,nome,desc,pares){
- return {ico,nome,desc,
+function memoriaGame(ico,art,nome,desc,pares){
+ return {ico,art,nome,desc,
   how:'Comenta o <b>número da carta</b> pra virar • Achou o par = <b>+20</b> • <b>Presente</b> vira uma carta pra você',
   start(){this.cards=shuffle(pares.flatMap((p,i)=>[{...p,id:i},{...p,id:i}]));
     this.open=[];this.done=new Set();this.lock=false;this.render();say('Comenta um número pra virar a carta!');},
@@ -477,16 +717,16 @@ function memoriaGame(ico,nome,desc,pares){
      const livres=this.cards.map((_,i)=>i).filter(i=>!this.done.has(i)&&!this.open.includes(i));
      if(livres.length)this.flip(e,rnd(livres)+1);}
   }};}
-const memoria=memoriaGame('🧠','Jogo da Memória','Chat vota nas cartas e acha os pares',
+const memoria=memoriaGame('🧠',ICONS.memoria,'Jogo da Memória','Chat vota nas cartas e acha os pares',
  [{ico:'🐱',nome:'Gatinho'},{ico:'🍦',nome:'Sorvete'},{ico:'🏖️',nome:'Praia'},{ico:'🌈',nome:'Arco-íris'},
   {ico:'🦋',nome:'Borboleta'},{ico:'🌻',nome:'Girassol'},{ico:'🎈',nome:'Balão'},{ico:'🧁',nome:'Cupcake'}]);
-const rangers=memoriaGame('⚡','Memória Power Rangers','Pares dos Rangers e suas sagas',
+const rangers=memoriaGame('⚡',ICONS.rangers,'Memória Power Rangers','Pares dos Rangers e suas sagas',
  [{ico:'🔴',nome:'Vermelho · Mighty Morphin'},{ico:'🟡',nome:'Dourado · Zeo'},{ico:'🔵',nome:'Azul · Turbo'},
   {ico:'⚪',nome:'Prata · No Espaço'},{ico:'🟢',nome:'Verde · Galáxia Perdida'},{ico:'🟠',nome:'Titânio · O Resgate'},
   {ico:'🟣',nome:'Quantum · Força do Tempo'},{ico:'🐺',nome:'Lobo Lunar · Força Animal'}]);
 
 /* ===== 6. Jogo da Velha ===== */
-const velha={ico:'❌',nome:'Jogo da Velha',desc:'Chat vota na casa 1-9, X contra O',
+const velha={ico:'❌',art:ICONS.velha,nome:'Jogo da Velha',desc:'Chat vota na casa 1-9, X contra O',
  how:'Comenta o <b>número da casa (1-9)</b> • A casa mais votada em 10s é jogada • ❌ e ⭕ alternam • <b>Presente</b> = 3 votos',
  start(){this.board=Array(9).fill('');this.turn='X';this.votes={};this.timer=10;this.render();say('Vez do ❌ — comenta a casa 1 a 9!');
    clearInterval(this.int);this.int=setInterval(()=>{this.timer--;
@@ -512,14 +752,14 @@ const velha={ico:'❌',nome:'Jogo da Velha',desc:'Chat vota na casa 1-9, X contr
  }};
 
 /* ===== 7. Guardião da Orla ===== */
-const guardiao={ico:'🛡️',nome:'Guardião da Orla',desc:'Presentes dão poderes, chat coleta conchas',
+const guardiao={ico:'🛡️',art:ICONS.guardiao,nome:'Guardião da Orla',desc:'Presentes dão poderes, chat coleta conchas',
  how:'Comenta <b>pega</b> pra coletar concha 🐚 (+5) • 🌹 Rosa=escudo • ❤️ Coração=vida • 🍦 Sorvete=gelo • ⛱️ Guarda-sol=proteção • 👑 Coroa=chuva de conchas • 🚀 Foguete=explosão',
  start(){this.hearts=3;this.score=0;this.shield=false;this.frozen=0;this.render();say('As conchas estão caindo! Comenta "pega"!');
    clearInterval(this.int);this.int=setInterval(()=>this.drop(),2600);this.drop();},
  stop(){clearInterval(this.int);},
- render(){$('stage').innerHTML=`<div style="font-size:30px">${'❤️'.repeat(Math.max(0,this.hearts))}${this.shield?' 🛡️':''}${this.frozen>0?' ❄️':''}</div>
-   <div class="big">${this.score}</div><div>conchas coletadas</div><div style="font-size:84px">🐱🛡️</div>
-   <div style="font-size:34px">🌊 🐚 🦀 🌊</div>`;},
+ render(){$('stage').innerHTML=`<div style="font-size:24px">${'❤️'.repeat(Math.max(0,this.hearts))}${this.shield?' 🛡️':''}${this.frozen>0?' ❄️':''}</div>
+   <div class="big">${this.score}</div><div>conchas coletadas</div><div style="font-size:56px;line-height:1.1">🐱🛡️</div>
+   <div style="font-size:26px">🌊 🐚 🦀 🌊</div>`;},
  drop(){if(this.frozen>0){this.frozen--;return;}
    const crab=Math.random()<.3;const el=document.createElement('div');el.className='fall';
    el.textContent=crab?'🦀':'🐚';el.style.left=(8+Math.random()*80)+'%';el.style.top='0';
@@ -545,7 +785,7 @@ const guardiao={ico:'🛡️',nome:'Guardião da Orla',desc:'Presentes dão pode
  }};
 
 /* ===== 8. Mistério do Sumiço ===== */
-const misterio={ico:'🔎',nome:'Mistério do Sumiço',desc:'Chat vota nas pistas e descobre o culpado',
+const misterio={ico:'🔎',art:ICONS.misterio,nome:'Mistério do Sumiço',desc:'Chat vota nas pistas e descobre o culpado',
  how:'Comenta o <b>número da pista</b> pra investigar • Depois vota no <b>suspeito</b> • Acertar o culpado = <b>+100</b> • <b>Presente</b> revela uma pista',
  start(){this.clues=[
    '📱 Última mensagem da Marina: 21:15, incompleta...',
@@ -672,36 +912,41 @@ const GENIE_SVG=`<svg viewBox="0 0 240 300" xmlns="http://www.w3.org/2000/svg" r
 </g></svg>`;
 const LAMP_SVG=`<svg viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Biscoito da sorte gigante">
 <defs>
-<linearGradient id="cookieG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde0a3"/><stop offset=".38" stop-color="#f2b95e"/><stop offset=".75" stop-color="#d98a2b"/><stop offset="1" stop-color="#a85d12"/></linearGradient>
-<linearGradient id="cookieSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c97a1e"/><stop offset=".5" stop-color="#f6c26b"/><stop offset="1" stop-color="#b96a14"/></linearGradient>
-<radialGradient id="cookieGlow" cx=".5" cy=".35" r=".72"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset=".5" stop-color="#fde68a" stop-opacity=".32"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></radialGradient>
+<linearGradient id="cookieL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0c2"/><stop offset=".5" stop-color="#f2b95e"/><stop offset="1" stop-color="#c97a1e"/></linearGradient>
+<linearGradient id="cookieR" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9b8"/><stop offset=".5" stop-color="#eda94a"/><stop offset="1" stop-color="#a85d12"/></linearGradient>
+<radialGradient id="cookieGlow" cx=".5" cy=".22" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".65"/><stop offset=".5" stop-color="#fde68a" stop-opacity=".22"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></radialGradient>
 </defs>
-<ellipse cx="150" cy="154" rx="112" ry="12" fill="#000" opacity=".45"/>
-<!-- faixinha de papel da sorte saindo do biscoito -->
-<g transform="rotate(9 158 44)">
-<path d="M146 52 L170 52 L174 4 L150 0Z" fill="#fffdf4" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 3"/>
-<path d="M152 40 L168 40 M153 30 L169 30 M154 20 L170 20" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/>
-<text x="161" y="14" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="800" fill="#dc2626">福</text>
+<ellipse cx="150" cy="156" rx="108" ry="11" fill="#000" opacity=".45"/>
+<!-- papelzinho da sorte saindo da dobra central -->
+<g transform="rotate(9 156 62)">
+<path d="M142 72 L170 68 L178 6 L150 0Z" fill="#fffdf4" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="5 3"/>
+<path d="M150 56 L169 53 M152 45 L171 42 M154 34 L173 31" stroke="#f87171" stroke-width="2.6" stroke-linecap="round"/>
+<text x="163" y="22" text-anchor="middle" font-family="Georgia,serif" font-size="12" font-weight="800" fill="#dc2626">福</text>
 </g>
 <!-- prato vermelho com borda dourada -->
-<ellipse cx="150" cy="140" rx="120" ry="20" fill="#7f1d1d"/>
-<ellipse cx="150" cy="136" rx="120" ry="20" fill="#b91c1c" stroke="#f5b921" stroke-width="3.5"/>
-<ellipse cx="150" cy="134" rx="96" ry="14" fill="#991b1b"/>
-<!-- biscoito da sorte gigante dobrado -->
-<path d="M150 52 C132 30 96 24 72 42 C48 60 50 98 76 116 C100 132 134 124 150 100 C166 124 200 132 224 116 C250 98 252 60 228 42 C204 24 168 30 150 52Z" fill="url(#cookieG)" stroke="#8a4d0d" stroke-width="3"/>
-<path d="M150 52 C132 30 96 24 72 42 C48 60 50 98 76 116 C100 132 134 124 150 100 C166 124 200 132 224 116 C250 98 252 60 228 42 C204 24 168 30 150 52Z" fill="url(#cookieGlow)"/>
-<!-- dobra central e sombras -->
-<path d="M150 52 C142 68 142 84 150 100 C158 84 158 68 150 52Z" fill="#b96a14" opacity=".75"/>
-<path d="M76 52 C92 70 112 82 134 88 M224 52 C208 70 188 82 166 88" fill="none" stroke="#a85d12" stroke-width="3.4" stroke-linecap="round" opacity=".55"/>
-<path d="M66 92 C84 108 112 114 136 106 M234 92 C216 108 188 114 164 106" fill="none" stroke="#8a4d0d" stroke-width="3" stroke-linecap="round" opacity=".45"/>
-<ellipse cx="98" cy="58" rx="30" ry="13" fill="#fff" opacity=".4" transform="rotate(-16 98 58)"/>
-<ellipse cx="202" cy="58" rx="30" ry="13" fill="#fff" opacity=".32" transform="rotate(16 202 58)"/>
-<g fill="#a85d12" opacity=".6"><circle cx="92" cy="82" r="2.6"/><circle cx="116" cy="66" r="2.2"/><circle cx="186" cy="66" r="2.2"/><circle cx="208" cy="82" r="2.6"/><circle cx="104" cy="102" r="2"/><circle cx="196" cy="102" r="2"/></g>
-<!-- medalhão da sorte no biscoito -->
-<circle cx="150" cy="82" r="17" fill="#dc2626" stroke="#fde68a" stroke-width="3"/>
-<text x="150" y="89" text-anchor="middle" font-family="Georgia,serif" font-size="17" font-weight="800" fill="#fde68a">福</text>
+<ellipse cx="150" cy="145" rx="118" ry="19" fill="#7f1d1d"/>
+<ellipse cx="150" cy="141" rx="118" ry="19" fill="#b91c1c" stroke="#f5b921" stroke-width="3.5"/>
+<ellipse cx="150" cy="139" rx="94" ry="13" fill="#991b1b"/>
+<!-- biscoito da sorte clássico dobrado: duas pontas para cima, vinco no meio -->
+<path d="M34 28 C74 32 124 42 150 66 C176 42 226 32 266 28 C262 86 216 128 150 136 C84 128 38 86 34 28Z" fill="url(#cookieL)" stroke="#7c4308" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M150 66 C176 42 226 32 266 28 C262 86 216 128 150 136Z" fill="url(#cookieR)"/>
+<path d="M34 28 C74 32 124 42 150 66 C176 42 226 32 266 28 C262 86 216 128 150 136 C84 128 38 86 34 28Z" fill="url(#cookieGlow)"/>
+<!-- dobra interna: abas que se encontram no centro -->
+<path d="M52 44 C88 48 126 58 147 76 C120 78 82 68 58 56Z" fill="#d98a2b" opacity=".55"/>
+<path d="M248 44 C212 48 174 58 153 76 C180 78 218 68 242 56Z" fill="#b96a14" opacity=".55"/>
+<!-- vinco central fundo -->
+<path d="M150 64 C144 84 144 108 150 134 C156 108 156 84 150 64Z" fill="#8a4d0d"/>
+<path d="M150 66 C147 88 147 110 150 132" fill="none" stroke="#5f3205" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M152 66 C155 88 155 110 151 132" fill="none" stroke="#f7cd82" stroke-width="2" stroke-linecap="round" opacity=".75"/>
+<!-- curvas da massa dobrada -->
+<path d="M48 66 C76 92 112 106 140 110 M252 66 C224 92 188 106 160 110" fill="none" stroke="#a85d12" stroke-width="3.2" stroke-linecap="round" opacity=".5"/>
+<!-- brilho suave -->
+<ellipse cx="96" cy="58" rx="30" ry="11" fill="#fff" opacity=".3" transform="rotate(-14 96 58)"/>
+<ellipse cx="204" cy="58" rx="30" ry="11" fill="#fff" opacity=".24" transform="rotate(14 204 58)"/>
+<!-- pontinhos tostados -->
+<g fill="#8a4d0d" opacity=".5"><circle cx="82" cy="86" r="2.7"/><circle cx="112" cy="70" r="2.2"/><circle cx="188" cy="70" r="2.2"/><circle cx="218" cy="86" r="2.7"/><circle cx="100" cy="108" r="2"/><circle cx="200" cy="108" r="2"/></g>
 <!-- brilhos dourados -->
-<g fill="#fde68a"><path d="M44 34 L47 43 L56 46 L47 49 L44 58 L41 49 L32 46 L41 43Z"/><path d="M256 30 L258.5 37.5 L266 40 L258.5 42.5 L256 50 L253.5 42.5 L246 40 L253.5 37.5Z"/><path d="M238 104 L240 110 L246 112 L240 114 L238 120 L236 114 L230 112 L236 110Z"/></g>
+<g fill="#fde68a"><path d="M22 12 L25 21 L34 24 L25 27 L22 36 L19 27 L10 24 L19 21Z"/><path d="M278 8 L280.5 15.5 L288 18 L280.5 20.5 L278 28 L275.5 20.5 L268 18 L275.5 15.5Z"/></g>
 </svg>`;
 const genio={ico:'🥠',nome:'Mestre do Biscoito da Sorte',desc:'Cada presente abre um biscoito da sorte',fullscreen:true,
  how:'<b>Presente</b> = o Mestre abre um biscoito da sorte no seu nome 🥠 • Presente maior = sorte mais rara • Comenta <b>desejo</b> pra pedir a sua',
@@ -948,15 +1193,105 @@ function stopMusic(){musicStarted=false;
 /* ===== Menu e navegação ===== */
 const GAMES=[genio,batalha,concha,roda,memoria,rangers,velha,guardiao,misterio];
 let current=null;
-$('menu').innerHTML=GAMES.map((g,i)=>`<div class="card${g===genio?' featured':''}" data-i="${i}"><div class="ico">${g.ico}</div><b>${g.nome}</b><span>${g.desc}</span></div>`).join('');
-document.querySelectorAll('.card').forEach(c=>c.onclick=()=>{const g=GAMES[+c.dataset.i];
+const cardSvg=(svg,p)=>svg.replace(/id="([^"]+)"/g,'id="'+p+'$1"').replace(/url\(#([^)]+)\)/g,'url(#'+p+'$1)');
+const PRO_GAMES=new Set(GAMES);
+const proBadge=g=>'<div class="pro-ribbon">PRO</div><div class="pro-lock">🔒</div>';
+$('menu').innerHTML=GAMES.map((g,i)=>g===genio
+ ?`<div class="card featured" data-i="${i}">${proBadge(g)}<div class="mestre-badge">⭐ DESTAQUE</div><div class="mestre-art"><div class="m-lantern ml1"><span>福</span></div><div class="m-lantern ml2"><span>福</span></div><div class="m-lantern ml3"><span>福</span></div><div class="m-lantern ml4"><span>福</span></div><span class="m-spark" style="left:38%;top:16px;font-size:20px">✦</span><span class="m-spark" style="right:30%;top:44px;font-size:15px;animation-delay:-.6s">✦</span><span class="m-spark" style="left:24%;bottom:26px;font-size:14px;animation-delay:-1.1s">✦</span><div class="m-master">${cardSvg(GENIE_SVG,'card-')}</div><div class="m-cookie">${cardSvg(LAMP_SVG,'cardc-')}</div></div><div class="mestre-txt"><b>${g.nome}</b><span>${g.desc}</span><div class="mestre-cta">🥠 Toque para jogar</div></div></div>`
+ :`<div class="card" data-i="${i}">${proBadge(g)}<div class="ico">${g.art||g.ico}</div><b>${g.nome}</b><span>${g.desc}</span></div>`).join('');
+/* ===== PRO: conta real no servidor + teste do Mestre controlado no servidor ===== */
+const GAME_IDS=['genio','batalha','concha','roda','memoria','rangers','velha','guardiao','misterio'];
+const gameId=g=>GAME_IDS[GAMES.indexOf(g)]||'';
+let accountUser=null,pendingProGame=null,proPayMethod='Pix';
+let trialActive=false,trialPending=false,trialTimerId=null,trialEndsAt=0,trialUsedServer=false,paymentActive=null;
+const isPro=()=>!!(accountUser&&(accountUser.admin||accountUser.pro)&&accountUser.status!=='bloqueado');
+async function apiJSON(url,opts){const r=await fetch(url,{headers:{'Content-Type':'application/json'},...opts});
+  let data={};try{data=await r.json();}catch(e){}
+  if(!r.ok){const e=new Error(data.error||'Erro no servidor. Tenta de novo.');e.code=data.code;e.status=r.status;throw e;}
+  return data;}
+function updateProUI(){const active=isPro();document.body.classList.toggle('pro-active',active);
+  $('proTop').classList.toggle('on',active);
+  if(active)$('proTopText').textContent=accountUser.admin?'👑 Administradora — tudo liberado':'👑 PRO ativo'+(accountUser.pro_ate?' até '+new Date(accountUser.pro_ate).toLocaleDateString('pt-BR'):'');
+  if(active&&typeof wsConnect==='function')wsConnect();}
+window.setAccountUser=u=>{accountUser=u||null;updateProUI();};
+function openProPlan(g,notice){pendingProGame=g;
+  $('proTrial').classList.toggle('on',g===genio&&!trialUsedServer&&!trialActive&&!isPro());
+  const n=$('proNotice');n.textContent=notice||'';n.classList.toggle('on',!!notice);
+  const logged=!!accountUser;
+  document.querySelector('.pro-signup').style.display=logged?'none':'block';
+  $('proSubscribe').textContent=logged?'Assinar agora 👑':'Criar conta e assinar 👑';
+  if(paymentActive===false)$('proPayNote').textContent='⏳ O pagamento online está em ativação. Você já pode criar sua conta aqui — o Pro libera assim que o pagamento estiver no ar (ou a administradora liberar manualmente). Nenhum valor é cobrado agora.';
+  $('proGate').classList.add('on');$('proGate').scrollTop=0;}
+function closeProPlan(){$('proGate').classList.remove('on');}
+function fmtTrial(ms){const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function stopTrialTimer(){clearInterval(trialTimerId);trialTimerId=null;trialActive=false;trialPending=false;$('trialTimer').classList.remove('on');}
+function endTrial(){stopTrialTimer();trialUsedServer=true;
+  if(current&&current.stop)current.stop();current=null;
+  document.body.classList.remove('genie-full','in-game');
+  $('game').style.display='none';$('menu').style.display='grid';say('');
+  openProPlan(genio,'⏰ Seu teste grátis de 2 minutos terminou! Assine o InterLive Pro para continuar jogando.');}
+function startTrialCountdown(endsAt){trialActive=true;trialPending=false;trialEndsAt=endsAt;
+  const badge=$('trialTimer');badge.classList.add('on');
+  const tick=()=>{const left=trialEndsAt-Date.now();badge.textContent='⏱️ Teste grátis · '+fmtTrial(left);
+    if(left<=0)endTrial();};
+  tick();clearInterval(trialTimerId);trialTimerId=setInterval(tick,250);
+  if(typeof wsConnect==='function')wsConnect();}
+$('proTrial').onclick=async()=>{if(isPro())return;
+  const btn=$('proTrial');btn.disabled=true;
+  try{const d=await apiJSON('/api/trial/start',{method:'POST',body:'{}'});
+    trialUsedServer=true;closeProPlan();trialPending=true;
+    $('status').textContent='🥠 Teste grátis do Mestre liberado por 2 minutos!';
+    if(!audioUnlocked){$('enterGate').style.display='flex';trialPendingEndsAt=d.expiraEm;}
+    else{openGame(genio);startTrialCountdown(d.expiraEm);}
+  }catch(e){trialUsedServer=true;$('proTrial').classList.remove('on');
+    const n=$('proNotice');n.textContent=e.message;n.classList.add('on');}
+  btn.disabled=false;};
+let trialPendingEndsAt=0;
+function chooseProPay(method){proPayMethod=method;$('proPix').classList.toggle('on',method==='Pix');$('proCard').classList.toggle('on',method==='Cartão');}
+$('proPix').onclick=()=>chooseProPay('Pix');
+$('proCard').onclick=()=>chooseProPay('Cartão');
+$('proClose').onclick=closeProPlan;
+$('proSubscribe').onclick=async()=>{
+  const err=$('proError');const fail=t=>{err.textContent=t;err.classList.add('on');};
+  err.classList.remove('on');
+  const btn=$('proSubscribe');btn.disabled=true;const oldTxt=btn.textContent;btn.textContent='Aguarda... ⏳';
+  try{
+    if(!accountUser){
+      const nome=$('proName').value.trim(),email=$('proEmail').value.trim().toLowerCase(),senha=$('proPass').value;
+      if(nome.length<2)throw new Error('Digita seu nome para criar a conta.');
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))throw new Error('Digita um e-mail válido, ex.: voce@email.com');
+      if(senha.length<6)throw new Error('A senha do InterLive precisa ter pelo menos 6 caracteres.');
+      try{const d=await apiJSON('/api/register',{method:'POST',body:JSON.stringify({nome,email,senha})});
+        window.setAccountUser(d.user);window.dispatchEvent(new CustomEvent('interlive-account-changed'));}
+      catch(e){if(e.status!==409)throw e;
+        const d=await apiJSON('/api/login',{method:'POST',body:JSON.stringify({email,senha})});
+        window.setAccountUser(d.user);window.dispatchEvent(new CustomEvent('interlive-account-changed'));}
+      $('proPass').value='';
+    }
+    if(isPro()){closeProPlan();$('status').textContent='👑 Você já tem o Pro ativo! Jogos liberados!';return;}
+    const d=await apiJSON('/api/checkout',{method:'POST',body:JSON.stringify({metodo:proPayMethod})});
+    if(d.init_point){$('status').textContent='Redirecionando para o pagamento seguro... 💳';location.href=d.init_point;return;}
+    throw new Error('Não consegui iniciar o pagamento. Tenta de novo.');
+  }catch(e){
+    if(e.code==='payment_not_configured'){
+      paymentActive=false;openProPlan(pendingProGame,'✅ Conta criada! O pagamento online ainda está em ativação, então o Pro ainda não foi liberado e nenhum valor foi cobrado. Assim que o pagamento estiver no ar, é só entrar e assinar — ou falar com a administradora. 💞');
+    }else fail(e.message);
+  }finally{btn.disabled=false;btn.textContent=oldTxt;}};
+updateProUI();
+apiJSON('/api/plan').then(d=>{paymentActive=!!d.pagamentoAtivo;}).catch(()=>{});
+apiJSON('/api/trial/status').then(d=>{trialUsedServer=!!d.usado;
+  if(d.ativo&&d.expiraEm>Date.now()){trialActive=true;trialEndsAt=d.expiraEm;}}).catch(()=>{});
+document.querySelectorAll('.card').forEach(c=>c.onclick=async()=>{const g=GAMES[+c.dataset.i];
+  if(!isPro()&&!(g===genio&&trialActive)){openProPlan(g);return;}
+  try{await apiJSON('/api/access',{method:'POST',body:JSON.stringify({game:gameId(g)})});}
+  catch(e){openProPlan(g,e.message);return;}
   if(g===genio&&!audioUnlocked){$('enterGate').style.display='flex';return;}
   openGame(g);});
 function openGame(g){if(current&&current.stop)current.stop();current=g;
   document.body.classList.add('in-game');
   document.body.classList.toggle('genie-full',!!g.fullscreen);
   $('menu').style.display='none';$('game').style.display='flex';
-  $('gtitle').textContent=g.ico+' '+g.nome;$('how').innerHTML=g.how;g.start();}
+  $('gtitle').innerHTML=(g.art?'<span class="gtitle-ico">'+g.art+'</span>':g.ico+' ')+g.nome;$('how').innerHTML=g.how;g.start();}
 $('back').onclick=()=>{$('enterGate').style.display='none';if(current&&current.stop)current.stop();current=null;
   document.body.classList.remove('genie-full','in-game');
   $('game').style.display='none';$('menu').style.display='grid';say('');};
@@ -974,14 +1309,14 @@ function handle(e){
   else if(e.type==='gift')addPoints(e.user,e.nickname,e.coins);
 }
 let ws;
-function wsConnect(){try{ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host);
+function wsConnect(){if(ws&&(ws.readyState===0||ws.readyState===1))return;if(!isPro()&&!trialActive)return;try{ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host);
   ws.onmessage=m=>handle(JSON.parse(m.data));
-  ws.onclose=()=>setTimeout(wsConnect,3000);}catch(err){}}
+  ws.onclose=()=>{ws=null;setTimeout(wsConnect,3000);};}catch(err){}}
 wsConnect();
 $('go').onclick=async()=>{const u=$('user').value.trim();if(!u)return;
   $('status').textContent='Conectando em @'+u+'...';
-  try{await fetch('/connect?user='+encodeURIComponent(u));}
-  catch(err){$('status').textContent='Servidor da plataforma não alcançado — usa o modo demonstração ou publica o servidor.';}};
+  try{const r=await fetch('/connect?user='+encodeURIComponent(u)+'&game='+encodeURIComponent(current?gameId(current):(trialActive?'genio':'')));const d=await r.json().catch(()=>({}));if(!r.ok)$('status').textContent=d.error||'Não consegui conectar.';}
+  catch(err){$('status').textContent='Servidor da plataforma não alcançado — tenta de novo em instantes.';}};
 
 /* ===== Modo teste/demonstração: público simulado jogando ===== */
 let demoTimers=[];
@@ -992,7 +1327,7 @@ function startDemo(){
   $('test').textContent='⏹️ Parar o teste';$('test').classList.add('on');
   const names=['Marina','Pedro','Ana','Lucas','Bia','Rafa','Gabi','Thiago','Lari','Enzo'];
   const gifts=[['Rosa',1],['Coração',5],['Sorvete',10],['Guarda-sol',20],['Coroa',100],['Foguete',500]];
-  const chats=['A','B','1','2','3','4','5','6','7','8','9','E','A','O','pega','desejo','PRAIA','16','12','3','oi mestre!','boa noite mestre','você concede meu desejo?','kkkk','que lindo!','quero viajar','mestre, vou ficar rica?','amei a live','oi Jaed!','qual é o seu poder?','sou de Matelândia!','estou triste hoje','quero um amor de verdade','manda prosperidade pra mim','oi mestre, tudo bem?'];
+  const chats=['A','B','1','2','3','4','5','6','7','8','9','E','A','O','I','R','S','T','M','P','L','C','pega','desejo','PRAIA','16','12','3','oi mestre!','boa noite mestre','você concede meu desejo?','kkkk','que lindo!','quero viajar','mestre, vou ficar rica?','amei a live','oi Jaed!','qual é o seu poder?','sou de Matelândia!','estou triste hoje','quero um amor de verdade','manda prosperidade pra mim','oi mestre, tudo bem?'];
   let fakeViewers=40+Math.floor(Math.random()*80);
   handle({type:'viewers',count:fakeViewers});
   demoTimers.push(setInterval(()=>{fakeViewers=Math.max(5,fakeViewers+Math.floor(Math.random()*21)-8);
@@ -1035,7 +1370,8 @@ document.addEventListener('click',()=>{ /* rede de segurança, só click (gesto 
   if(!audioUnlocked&&current===genio)unlockAudio();
   else{if(audioCtx)audioCtx.resume();try{speechSynthesis.resume();}catch(e){}}
 });
-$('enterBtn').onclick=()=>{$('enterGate').style.display='none';openGame(genio);unlockAudio();};
+$('enterBtn').onclick=()=>{$('enterGate').style.display='none';openGame(genio);unlockAudio();
+  if(trialPending&&!isPro())startTrialCountdown(trialPendingEndsAt||Date.now()+120000);};
 /* Botão de teste: alterna comentário e presente/desejo, na hora, sem esperar o demo */
 let testTurn=0;const testGifts=[['Rosa',1],['Sorvete',10],['Coroa',100]];
 const testChats=['oi mestre, que lindo!','mestre, vou ficar rica?','kkkk amei a live','boa noite mestre!'];
@@ -1083,64 +1419,58 @@ if('serviceWorker' in navigator){
 })();
 </script>
 <script>
-/* ===== Cadastro/login + admin InterLive (contas de verdade no servidor) ===== */
+/* ===== Vitrine aberta + login/admin reais (servidor) ===== */
 (function(){
-let mode='login', current=null, adminUsers=[];
 const $id=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-async function api(path,opts){
- const r=await fetch(path,{headers:{'Content-Type':'application/json'},...opts});
- let data={};try{data=await r.json();}catch(e){}
- if(!r.ok)throw new Error(data.error||'Erro no servidor. Tenta de novo.');
- return data;
-}
+let current=null,adminUsers=[];
 const bar=document.createElement('div');bar.id='accountBar';
 bar.innerHTML='<div class="who" id="whoAmI"></div><button id="adminBtn">👑 Admin</button><button id="logoutBtn">Sair</button>';
 document.querySelector('header').after(bar);
-function setMode(m){mode=m;$id('tabLogin').classList.toggle('on',m==='login');$id('tabSignup').classList.toggle('on',m==='signup');
- $id('fldName').style.display=m==='signup'?'block':'none';
- $id('authPass').autocomplete=m==='signup'?'new-password':'current-password';
- $id('authSubmit').textContent=m==='signup'?'Criar minha conta ✨':'Entrar 🚀';showErr('');}
+async function api(url,opts){const r=await fetch(url,{headers:{'Content-Type':'application/json'},...opts});
+ let data={};try{data=await r.json();}catch(e){}
+ if(!r.ok)throw new Error(data.error||'Erro no servidor. Tenta de novo.');
+ return data;}
 function showErr(t){const e=$id('authError');e.textContent=t;e.style.display=t?'block':'none';if(t)$id('authOk').style.display='none';}
-function showOk(t){const e=$id('authOk');e.textContent=t;e.style.display=t?'block':'none';if(t)$id('authError').style.display='none';}
-$id('tabLogin').onclick=()=>setMode('login');
-$id('tabSignup').onclick=()=>setMode('signup');
-function enterPlatform(u){
- current=u;
- $id('authGate').style.display='none';bar.style.display='flex';
- $id('whoAmI').innerHTML='Olá, <b>'+esc((u.nome||'').split(' ')[0])+'</b> 👋';
- $id('adminBtn').style.display=u.admin?'block':'none';
- const inp=$id('user');if(inp)inp.value='';
- const st=$id('status');if(st)st.textContent='Bem-vinda ao InterLive, '+(u.nome||'').split(' ')[0]+'! Digita seu @ do TikTok aqui em cima para conectar a live 👇';
+function openLogin(){$id('authGate').classList.add('open');showErr('');window.scrollTo(0,0);}
+function closeLogin(){$id('authGate').classList.remove('open');}
+$id('openLogin').onclick=openLogin;
+$id('authClose').onclick=closeLogin;
+function refreshBar(){
+ if(current){
+  bar.style.display='flex';$id('openLogin').style.display='none';
+  $id('whoAmI').innerHTML='Olá, <b>'+esc((current.nome||'').split(' ')[0])+'</b> 👋'+(current.admin?' 👑 administradora':current.pro?' · 👑 PRO':' · sem Pro ainda');
+  $id('adminBtn').style.display=current.admin?'block':'none';
+ }else{
+  bar.style.display='none';$id('openLogin').style.display='block';
+ }
+ if(window.setAccountUser)setAccountUser(current);
+}
+function enterPlatform(u,msg){
+ current=u;closeLogin();refreshBar();
+ const st=$id('status');if(st)st.textContent=msg||('Bem-vinda de volta, '+(u.nome||'').split(' ')[0]+'! 👑');
  window.scrollTo(0,0);
 }
-async function doAuth(){
- const email=$id('authEmail').value.trim().toLowerCase(), pass=$id('authPass').value;
+async function doLogin(){
+ const email=$id('authEmail').value.trim().toLowerCase(),pass=$id('authPass').value;
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return showErr('Digita um e-mail válido, ex.: voce@email.com');
- if(pass.length<6)return showErr('A senha do InterLive precisa ter pelo menos 6 caracteres.');
+ if(!pass)return showErr('Digita sua senha do InterLive.');
  const btn=$id('authSubmit');btn.disabled=true;btn.textContent='Aguarda... ⏳';showErr('');
- try{
-  let data;
-  if(mode==='signup'){
-   const nome=$id('authName').value.trim();
-   if(nome.length<2){btn.disabled=false;setMode(mode);return showErr('Digita seu nome.');}
-   data=await api('/api/register',{method:'POST',body:JSON.stringify({nome,email,senha:pass})});
-  }else{
-   data=await api('/api/login',{method:'POST',body:JSON.stringify({email,senha:pass})});
-  }
-  $id('authPass').value='';
-  enterPlatform(data.user);
- }catch(e){showErr(e.message);}
- btn.disabled=false;setMode(mode);
+ try{const d=await api('/api/login',{method:'POST',body:JSON.stringify({email,senha:pass})});
+  $id('authPass').value='';enterPlatform(d.user);}
+ catch(e){showErr(e.message);}
+ finally{btn.disabled=false;btn.textContent='Entrar 🚀';}
 }
-$id('authSubmit').onclick=doAuth;
-['authName','authEmail','authPass'].forEach(i=>$id(i).addEventListener('keydown',e=>{if(e.key==='Enter')doAuth();}));
+$id('authSubmit').onclick=doLogin;
+['authEmail','authPass'].forEach(i=>$id(i).addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();}));
 $id('logoutBtn').onclick=async()=>{
  try{await api('/api/logout',{method:'POST',body:'{}'});}catch(e){}
- current=null;bar.style.display='none';$id('adminPanel').style.display='none';
- $id('authPass').value='';setMode('login');showOk('Você saiu. Até logo! 👋');
- $id('authGate').style.display='block';window.scrollTo(0,0);};
-/* ===== Admin ===== */
+ current=null;$id('adminPanel').style.display='none';$id('authPass').value='';
+ refreshBar();
+ const st=$id('status');if(st)st.textContent='Você saiu. A vitrine continua aberta — toca num jogo PRO para assinar ou testa o Mestre grátis 🥠';
+ window.scrollTo(0,0);
+};
+/* ===== Admin real ===== */
 function fmtDate(d){try{return new Date(d).toLocaleDateString('pt-BR');}catch(e){return d||'';}}
 function renderAdmin(){
  const q=$id('adminSearch').value.trim().toLowerCase();
@@ -1151,9 +1481,12 @@ function renderAdmin(){
  $id('adminList').innerHTML=list.length?list.map(u=>`
   <div class="admin-user">
    <div class="nm"><span class="dot ${u.online&&u.status==='ativo'?'on':''}"></span>${esc(u.nome)}
-    ${u.admin?'<span class="pill admin">👑 ADMIN</span>':''}<span class="pill ${u.status}">${u.status.toUpperCase()}</span></div>
-   <div class="meta">✉️ ${esc(u.email)}<br>📅 cadastro em ${esc(fmtDate(u.criado_em))}${u.online&&u.status==='ativo'?' · 🟢 online agora':''}</div>
+    ${u.admin?'<span class="pill admin">👑 ADMIN</span>':u.pro?'<span class="pill admin">👑 PRO</span>':'<span class="pill bloqueado">SEM PRO</span>'}<span class="pill ${u.status}">${u.status.toUpperCase()}</span></div>
+   <div class="meta">✉️ ${esc(u.email)}<br>📅 cadastro em ${esc(fmtDate(u.criado_em))}${u.pro&&u.pro_ate&&!u.admin?'<br>👑 Pro até '+esc(fmtDate(u.pro_ate)):''}${u.online&&u.status==='ativo'?' · 🟢 online agora':''}</div>
    ${u.admin?'':'<div class="admin-actions">'+
+     (u.pro
+       ?'<button class="btn-block" data-act="pro-off" data-id="'+u.id+'">👑 Remover Pro</button>'
+       :'<button class="btn-unblock" data-act="pro-on" data-id="'+u.id+'">👑 Liberar Pro 30 dias</button>')+
      (u.status==='ativo'
        ?'<button class="btn-block" data-act="block" data-id="'+u.id+'">🚫 Bloquear</button>'
        :'<button class="btn-unblock" data-act="unblock" data-id="'+u.id+'">✅ Ativar</button>')+
@@ -1165,24 +1498,23 @@ function renderAdmin(){
    b.disabled=true;
    try{
      if(b.dataset.act==='del')await api('/api/admin/users/'+u.id,{method:'DELETE'});
+     else if(b.dataset.act==='pro-on')await api('/api/admin/users/'+u.id+'/pro',{method:'POST',body:JSON.stringify({dias:30})});
+     else if(b.dataset.act==='pro-off')await api('/api/admin/users/'+u.id+'/pro',{method:'DELETE'});
      else await api('/api/admin/users/'+u.id+'/'+b.dataset.act,{method:'POST',body:'{}'});
      await loadAdmin();
    }catch(e){alert(e.message);b.disabled=false;}
  });
 }
-async function loadAdmin(){
- const data=await api('/api/admin/users');
- adminUsers=data.users||[];renderAdmin();
-}
+async function loadAdmin(){const d=await api('/api/admin/users');adminUsers=d.users;renderAdmin();}
 $id('adminBtn').onclick=async()=>{if(!current||!current.admin)return;
  $id('adminPanel').style.display='block';window.scrollTo(0,0);
- $id('adminList').innerHTML='<div class="admin-empty">Carregando... ⏳</div>';
- try{await loadAdmin();}catch(e){$id('adminList').innerHTML='<div class="admin-empty">'+esc(e.message)+'</div>';}};
+ try{await loadAdmin();}catch(e){alert(e.message);}};
 $id('adminBack').onclick=()=>{$id('adminPanel').style.display='none';};
 $id('adminSearch').addEventListener('input',renderAdmin);
-// sessão salva (cookie) — se já estiver logada, entra direto
-setMode('login');
-api('/api/me').then(d=>enterPlatform(d.user)).catch(()=>{});
+window.addEventListener('interlive-account-changed',async()=>{
+ try{const d=await api('/api/me');current=d.user;}catch(e){current=null;}
+ refreshBar();});
+(async()=>{try{const d=await api('/api/me');current=d.user;}catch(e){current=null;}refreshBar();})();
 })();
 </script>
 </body></html>
