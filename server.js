@@ -254,6 +254,7 @@ const SESSION_MS = 30 * 24 * 60 * 60 * 1000;
 let sql = null;
 const memUsers = new Map(); let memNextId = 1;
 const memTrials = [];
+const memProcessedPayments = new Set(); // paymentIds do MP já convertidos em Pro (dev)
 const lastSeen = new Map(); // userId -> timestamp (online no painel admin)
 let dbReady = false;
 
@@ -272,6 +273,10 @@ async function initDB() {
     await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS pro BOOLEAN NOT NULL DEFAULT FALSE`;
     await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS pro_ate TIMESTAMPTZ`;
     await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS mp_ref TEXT`;
+    await sql`CREATE TABLE IF NOT EXISTS mp_payments (
+      payment_id TEXT PRIMARY KEY,
+      user_id INTEGER NOT NULL,
+      criado_em TIMESTAMPTZ NOT NULL DEFAULT now())`;
     await sql`CREATE TABLE IF NOT EXISTS trials (
       id SERIAL PRIMARY KEY,
       token_hash TEXT UNIQUE NOT NULL,
@@ -385,6 +390,73 @@ async function mpFetch(pathname, opts = {}) {
   let data = {}; try { data = await r.json(); } catch {}
   if (!r.ok) throw new Error(data.message || `Mercado Pago respondeu ${r.status}`);
   return data;
+}
+// Libera 30 dias de Pro por um pagamento aprovado — IDEMPOTENTE: o mesmo
+// paymentId nunca soma duas vezes, venha do webhook, do polling ou dos dois
+// ao mesmo tempo (o registro em mp_payments é a trava).
+async function claimPayment(paymentId, uid) {
+  if (sql) {
+    const r = await sql`INSERT INTO mp_payments (payment_id, user_id) VALUES (${String(paymentId)}, ${uid})
+      ON CONFLICT (payment_id) DO NOTHING RETURNING payment_id`;
+    return r.length > 0;
+  }
+  const key = String(paymentId);
+  if (memProcessedPayments.has(key)) return false;
+  memProcessedPayments.add(key);
+  return true;
+}
+async function grantProForApprovedPayment(pay) {
+  const uid = Number(pay && pay.external_reference);
+  if (!uid || !pay.id || pay.status !== 'approved' || Number(pay.transaction_amount) < PRO_PRICE - 0.01)
+    return { granted: false, uid: uid || null };
+  if (!(await claimPayment(pay.id, uid))) return { granted: false, duplicate: true, uid };
+  const u = await findUserById(uid);
+  const base = u && u.pro_ate && new Date(u.pro_ate) > new Date() ? new Date(u.pro_ate) : new Date();
+  const proAte = new Date(base.getTime() + 30 * 24 * 3600 * 1000).toISOString();
+  await setUserPro(uid, proAte, String(pay.id));
+  console.log('[mp] Pro liberado (pagamento aprovado) para usuário', uid);
+  return { granted: true, uid, proAte };
+}
+// Validade do Pix: 30 min, formato ISO com fuso de Brasília (exigência do MP).
+function pixExpirationISO(ms = 30 * 60 * 1000) {
+  const d = new Date(Date.now() + ms - 3 * 3600 * 1000);
+  return d.toISOString().replace(/\.\d{3}Z$/, '-03:00');
+}
+// Pix DIRETO: gera QR/copia-e-cola sem sair da plataforma (API de Pagamentos).
+async function createPixPayment(me, base) {
+  const partes = String(me.nome || '').trim().split(/\s+/).filter(Boolean);
+  const payer = { email: me.email };
+  if (partes[0]) payer.first_name = partes[0].slice(0, 50);
+  if (partes.length > 1) payer.last_name = partes.slice(1).join(' ').slice(0, 50);
+  const expiresAt = pixExpirationISO();
+  const pay = await mpFetch('/v1/payments', {
+    method: 'POST',
+    headers: { 'X-Idempotency-Key': crypto.randomUUID() },
+    body: JSON.stringify({
+      transaction_amount: PRO_PRICE,
+      description: 'InterLive Pro — 1 mês',
+      payment_method_id: 'pix',
+      payer,
+      external_reference: String(me.id),
+      notification_url: base + '/api/webhooks/mercadopago',
+      date_of_expiration: expiresAt,
+    }),
+  });
+  const td = (pay.point_of_interaction && pay.point_of_interaction.transaction_data) || {};
+  if (!pay.id || !td.qr_code) {
+    const e = new Error('O Mercado Pago não devolveu o código Pix.');
+    e.code = 'pix_unavailable';
+    throw e;
+  }
+  return {
+    paymentId: String(pay.id),
+    status: pay.status || 'pending',
+    qrCode: td.qr_code,
+    qrCodeBase64: td.qr_code_base64 || '',
+    ticketUrl: td.ticket_url || '',
+    expiresAt: pay.date_of_expiration || expiresAt,
+    valor: PRO_PRICE,
+  };
 }
 function hashPassword(senha) {
   const salt = crypto.randomBytes(16);
@@ -532,7 +604,21 @@ async function handleAuthAPI(req, res, pathname) {
       const base = (process.env.PUBLIC_URL || `https://${req.headers.host}`).replace(/\/$/, '');
       try {
         if (metodo === 'Pix') {
-          // Pix: pagamento de 1 mês (renova pagando de novo); webhook libera 30 dias.
+          // Pix DIRETO na plataforma: QR/copia-e-cola aqui mesmo, sem redirect.
+          // Webhook e/ou polling liberam 30 dias (idempotente).
+          try {
+            const pix = await createPixPayment(me, base);
+            return sendJSON(res, 200, { metodo: 'Pix', pix });
+          } catch (e) {
+            console.error('[mp] Pix direto falhou:', e.message);
+            return sendJSON(res, 502, {
+              error: 'Não consegui gerar o Pix aqui na plataforma agora. Você pode pagar o Pix pela tela do Mercado Pago, sem perder sua conta.',
+              code: 'pix_direct_failed', fallback: 'PixPro',
+            });
+          }
+        }
+        if (metodo === 'PixPro') {
+          // Alternativa antiga: Pix pela tela do Mercado Pago (Checkout Pro).
           const pref = await mpFetch('/checkout/preferences', { method: 'POST', body: JSON.stringify({
             items: [{ title: 'InterLive Pro — 1 mês', quantity: 1, unit_price: PRO_PRICE, currency_id: 'BRL' }],
             payer: { email: me.email },
@@ -558,6 +644,28 @@ async function handleAuthAPI(req, res, pathname) {
         return sendJSON(res, 502, { error: 'Não consegui iniciar o pagamento no Mercado Pago. Tenta de novo em instantes.' });
       }
     }
+    const pixStatusMatch = /^\/api\/checkout\/pix\/(\d+)$/.exec(pathname);
+    if (req.method === 'GET' && pixStatusMatch) {
+      const me = await currentUserFromReq(req);
+      if (!me) return sendJSON(res, 401, { error: 'Não logado.' });
+      if (!MP_TOKEN()) return sendJSON(res, 503, { error: 'O pagamento online ainda está em ativação.', code: 'payment_not_configured' });
+      try {
+        const pay = await mpFetch('/v1/payments/' + encodeURIComponent(pixStatusMatch[1]));
+        if (Number(pay.external_reference) !== Number(me.id))
+          return sendJSON(res, 404, { error: 'Pagamento não encontrado.' });
+        if (pay.status === 'approved') await grantProForApprovedPayment(pay);
+        const fresh = await findUserById(me.id);
+        return sendJSON(res, 200, {
+          status: pay.status || 'pending',
+          pro: isProUser(fresh),
+          proAte: fresh && fresh.pro_ate ? new Date(fresh.pro_ate).toISOString() : null,
+          user: fresh ? publicUser(fresh) : null,
+        });
+      } catch (e) {
+        console.error('[mp] status Pix falhou:', e.message);
+        return sendJSON(res, 502, { error: 'Não consegui conferir o pagamento agora. Tenta de novo em instantes.' });
+      }
+    }
     if (req.method === 'POST' && pathname === '/api/webhooks/mercadopago') {
       // Dormente sem token: confirma o recebimento e não mexe em nada.
       if (!MP_TOKEN()) return sendJSON(res, 200, { ok: true, ignored: true });
@@ -580,13 +688,7 @@ async function handleAuthAPI(req, res, pathname) {
         // Nunca confiar só no aviso: busca o recurso no Mercado Pago.
         if (type === 'payment' && dataId) {
           const pay = await mpFetch('/v1/payments/' + encodeURIComponent(dataId));
-          const uid = Number(pay.external_reference);
-          if (uid && pay.status === 'approved' && Number(pay.transaction_amount) >= PRO_PRICE - 0.01) {
-            const u = await findUserById(uid);
-            const base = u && u.pro_ate && new Date(u.pro_ate) > new Date() ? new Date(u.pro_ate) : new Date();
-            await setUserPro(uid, new Date(base.getTime() + 30 * 24 * 3600 * 1000).toISOString(), String(pay.id));
-            console.log('[mp] Pro liberado (Pix/pagamento) para usuário', uid);
-          }
+          await grantProForApprovedPayment(pay); // idempotente (mp_payments)
         } else if ((type === 'subscription_preapproval' || type === 'preapproval') && dataId) {
           const pre = await mpFetch('/preapproval/' + encodeURIComponent(dataId));
           const uid = Number(pre.external_reference);
