@@ -341,21 +341,6 @@ async function setUserPro(id, proAte, mpRef) {
   if (sql) { await sql`UPDATE users SET pro = ${!!proAte}, pro_ate = ${proAte}, mp_ref = COALESCE(${mpRef || null}, mp_ref) WHERE id = ${id}`; return; }
   const u = memUsers.get(Number(id)); if (u) { u.pro = !!proAte; u.pro_ate = proAte; if (mpRef) u.mp_ref = mpRef; }
 }
-// Prévia dos jogos: público simulado no navegador, sem conta. A voz (/tts)
-// é liberada na prévia com limite por IP; conectar no TikTok (/connect),
-// WebSocket de eventos reais e /api/access continuam só para Pro/admin.
-function clientIp(req) {
-  const fwd = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
-  return fwd || req.socket.remoteAddress || '';
-}
-const ttsPreviewHits = new Map(); // ip -> {n, reset}
-function ttsPreviewAllowed(req) {
-  const ip = clientIp(req), now = Date.now();
-  let h = ttsPreviewHits.get(ip);
-  if (!h || now > h.reset) { h = { n: 0, reset: now + 10 * 60 * 1000 }; ttsPreviewHits.set(ip, h); }
-  if (ttsPreviewHits.size > 5000) ttsPreviewHits.clear();
-  return ++h.n <= 40; // 40 falas a cada 10 min por IP fora do Pro
-}
 // Mercado Pago (dormente sem MERCADOPAGO_ACCESS_TOKEN)
 const MP_TOKEN = () => (process.env.MERCADOPAGO_ACCESS_TOKEN || '').trim();
 const PRO_PRICE = 9.90;
@@ -545,7 +530,7 @@ async function handleAuthAPI(req, res, pathname) {
       return sendJSON(res, 200, { preco: PRO_PRICE, pagamentoAtivo: !!MP_TOKEN() });
     }
     if (pathname === '/api/trial/status' || pathname === '/api/trial/start') {
-      return sendJSON(res, 410, { error: 'O teste de 2 minutos acabou. Veja a prévia dos jogos no botão 👀 Prévia de cada jogo, ou assine o InterLive Pro. 👑', code: 'trial_removed' });
+      return sendJSON(res, 410, { error: 'O teste de 2 minutos acabou. Assine o InterLive Pro para liberar todos os jogos. 👑', code: 'trial_removed' });
     }
     if (req.method === 'POST' && pathname === '/api/access') {
       const { game } = await readJSONBody(req);
@@ -712,11 +697,10 @@ const server = http.createServer(async (req, res) => {
   const pathname0 = new URL(req.url, 'http://x').pathname;
   if (pathname0.startsWith('/api/')) { handleAuthAPI(req, res, pathname0); return; }
   if (req.url.startsWith('/tts') || req.url.startsWith('/connect')) {
-    // Conectar no TikTok: só Pro/admin. Voz: Pro livre; prévia com limite por IP.
+    // Conectar no TikTok e voz (/tts): só Pro/admin, sem exceção pública.
     const me = dbReady ? await currentUserFromReq(req).catch(() => null) : null;
     if (!isProUser(me)) {
-      if (req.url.startsWith('/connect')) { sendJSON(res, 403, { error: 'Este jogo é do InterLive Pro. Assine por R$ 9,90/mês para liberar todos os jogos. 👑', code: 'pro_required' }); return; }
-      if (!ttsPreviewAllowed(req)) { sendJSON(res, 429, { error: 'Prévia: limite de voz atingido por agora. Assine o InterLive Pro para usar sem limite. 👑', code: 'preview_tts_limit' }); return; }
+      sendJSON(res, 403, { error: 'Este jogo é do InterLive Pro. Assine por R$ 9,90/mês para liberar todos os jogos. 👑', code: 'pro_required' }); return;
     }
   }
   if (req.url.startsWith('/tts')) { handleTTS(req, res); return; }
