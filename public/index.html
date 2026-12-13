@@ -162,7 +162,7 @@ h1{font-size:21px}.sub{opacity:.85;font-size:12.5px}
 .g-eye{transform-origin:center;transform-box:fill-box;animation:blink 4.6s infinite}
 @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
 /* ===== Entrada (destrava áudio no iOS) + Gênio em tela cheia ===== */
-#enterGate{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+#enterGate{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;
  background:radial-gradient(ellipse at 50% 30%,#7f1d2d,#1c0409 75%);text-align:center;padding:24px}
 #enterGate .lamp{font-size:84px;animation:genieFloat 3s ease-in-out infinite}
 #enterGate h2{font-size:27px}#enterGate p{opacity:.88;font-size:15px;line-height:1.5;max-width:320px}
@@ -817,12 +817,14 @@ function stopMusic(){musicStarted=false;
 const GAMES=[batalha,concha,roda,memoria,rangers,velha,guardiao,misterio,genio];
 let current=null;
 $('menu').innerHTML=GAMES.map((g,i)=>`<div class="card" data-i="${i}"><div class="ico">${g.ico}</div><b>${g.nome}</b><span>${g.desc}</span></div>`).join('');
-document.querySelectorAll('.card').forEach(c=>c.onclick=()=>openGame(GAMES[+c.dataset.i]));
+document.querySelectorAll('.card').forEach(c=>c.onclick=()=>{const g=GAMES[+c.dataset.i];
+  if(g===genio&&!audioUnlocked){$('enterGate').style.display='flex';return;}
+  openGame(g);});
 function openGame(g){if(current&&current.stop)current.stop();current=g;
   document.body.classList.toggle('genie-full',!!g.fullscreen);
   $('menu').style.display='none';$('game').style.display='flex';
   $('gtitle').textContent=g.ico+' '+g.nome;$('how').innerHTML=g.how;g.start();}
-$('back').onclick=()=>{if(current&&current.stop)current.stop();current=null;
+$('back').onclick=()=>{$('enterGate').style.display='none';if(current&&current.stop)current.stop();current=null;
   document.body.classList.remove('genie-full');
   $('game').style.display='none';$('menu').style.display='grid';say('');};
 
@@ -896,8 +898,8 @@ function unlockAudio(){
   speakItem({text:saudacao,priority:true}); /* voz Antonio, disparada no toque */
   if(demoWanted)startDemo();
 }
-document.addEventListener('click',()=>{ /* rede de segurança, só click (gesto válido) */
-  if(!audioUnlocked)unlockAudio();
+document.addEventListener('click',()=>{ /* rede de segurança, só click (gesto válido) e só dentro do jogo do Mestre */
+  if(!audioUnlocked&&current===genio)unlockAudio();
   else{if(audioCtx)audioCtx.resume();try{speechSynthesis.resume();}catch(e){}}
 });
 $('enterBtn').onclick=()=>{$('enterGate').style.display='none';openGame(genio);unlockAudio();};
@@ -929,5 +931,6 @@ function sendDemoComment(){
 $('demoSend').onclick=sendDemoComment;
 $('demoInput').addEventListener('keydown',ev=>{if(ev.key==='Enter')sendDemoComment();});
 renderRank();
+if(demoWanted)startDemo(); /* demo também começa no menu */
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}
 </script></body></html>
