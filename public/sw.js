@@ -1,8 +1,8 @@
-// Service worker da Live Interativa da Jaed (PWA)
-// Rede primeiro: atualização da plataforma nunca fica travada no cache.
-// Cache só como reserva (página e ícones). /tts e WebSocket nunca são cacheados.
-const CACHE = 'live-jaed-v1';
-const ASSETS = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png'];
+// Service worker do InterLive (PWA)
+// Rede primeiro de verdade: index/navegação nunca vem de cache velho.
+// Cache só guarda ícones (reserva offline). /tts e WebSocket nunca são cacheados.
+const CACHE = 'interlive-v2';
+const ASSETS = ['/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -20,6 +20,12 @@ self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   // Nunca interceptar: voz do Mestre, conexão TikTok e qualquer coisa fora do GET
   if (e.request.method !== 'GET' || url.pathname.startsWith('/tts') || url.pathname.startsWith('/connect')) return;
+  const isPage = e.request.mode === 'navigate' || url.pathname === '/' || url.pathname.endsWith('.html') || url.pathname.endsWith('sw.js') || url.pathname.endsWith('.webmanifest');
+  if (isPage) {
+    // Página, SW e manifest: sempre da rede, sem cache (nunca servir versão velha)
+    e.respondWith(fetch(e.request, { cache: 'no-store' }));
+    return;
+  }
   e.respondWith(
     fetch(e.request)
       .then(res => {
@@ -29,6 +35,6 @@ self.addEventListener('fetch', e => {
         }
         return res;
       })
-      .catch(() => caches.match(e.request).then(hit => hit || caches.match('/')))
+      .catch(() => caches.match(e.request))
   );
 });

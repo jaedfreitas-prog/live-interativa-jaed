@@ -932,5 +932,11 @@ $('demoSend').onclick=sendDemoComment;
 $('demoInput').addEventListener('keydown',ev=>{if(ev.key==='Enter')sendDemoComment();});
 renderRank();
 if(demoWanted)startDemo(); /* demo também começa no menu */
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}
+if('serviceWorker' in navigator){
+  // Se um service worker novo assumir, recarrega uma vez para pegar a versão nova
+  let recarregou=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(recarregou)return;recarregou=true;location.reload();});
+  window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'})
+    .then(reg=>reg.update()).catch(()=>{}));
+}
 </script></body></html>
