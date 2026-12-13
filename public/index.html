@@ -249,7 +249,78 @@ body.demo-on.genie-full #demoComment{display:flex;gap:8px;position:fixed;left:10
 #tutorialClose{width:100%;padding:15px;border:0;border-radius:14px;font-weight:900;font-size:17px;color:#fff;cursor:pointer;
  background:linear-gradient(90deg,#7c3aed,#db2777);box-shadow:0 0 18px rgba(219,39,119,.5)}
 #tutorialBack{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:10px 14px;font-weight:800;font-size:15px;cursor:pointer;flex:none}
+/* ===== Cadastro/login/admin InterLive ===== */
+#authGate{position:fixed;inset:0;z-index:80;overflow:auto;background:radial-gradient(ellipse at 85% -5%,rgba(254,44,85,.30),transparent 45%),radial-gradient(ellipse at 8% 12%,rgba(37,244,238,.18),transparent 42%),linear-gradient(180deg,#070818,#10113a 55%,#24104d);padding:calc(env(safe-area-inset-top,0px) + 26px) 18px 70px}
+.auth-in{max-width:430px;margin:0 auto}
+.auth-brand{text-align:center;margin-bottom:18px}
+.auth-brand img{width:92px;height:92px;border-radius:24px;box-shadow:0 0 30px rgba(124,58,237,.8),0 0 12px rgba(37,244,238,.6)}
+.auth-brand h1{font-size:44px;font-weight:900;margin-top:10px;background:linear-gradient(90deg,#25f4ee,#7c3aed 48%,#fe2c55);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(124,58,237,.65))}
+.auth-brand p{opacity:.75;font-size:13px;margin-top:4px}
+.auth-card{background:rgba(255,255,255,.07);border:1.5px solid rgba(148,120,255,.4);border-radius:20px;padding:16px;box-shadow:0 10px 34px rgba(0,0,0,.45)}
+.auth-tabs{display:flex;gap:8px;margin-bottom:14px}
+.auth-tabs button{flex:1;padding:12px;border:0;border-radius:13px;font-size:15.5px;font-weight:800;background:rgba(255,255,255,.10);color:#fff;cursor:pointer}
+.auth-tabs button.on{background:linear-gradient(90deg,#7c3aed,#fe2c55);box-shadow:0 0 16px rgba(254,44,85,.45)}
+.auth-card label{display:block;font-size:12.5px;font-weight:700;opacity:.85;margin:11px 2px 5px}
+.auth-card input{width:100%;padding:13px;border-radius:13px;border:1.5px solid rgba(124,58,237,.55);background:rgba(0,0,0,.35);color:#fff;font-size:16px;outline:none}
+.auth-card input::placeholder{color:rgba(255,255,255,.45)}
+#authSubmit{width:100%;margin-top:18px;padding:15px;border:0;border-radius:15px;background:linear-gradient(90deg,#25f4ee,#7c3aed 55%,#fe2c55);color:#fff;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 0 20px rgba(124,58,237,.55)}
+#authError{display:none;margin-top:12px;background:rgba(254,44,85,.18);border:1px solid rgba(254,44,85,.6);color:#ffd7e2;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.4}
+#authOk{display:none;margin-top:12px;background:rgba(37,244,238,.14);border:1px solid rgba(37,244,238,.55);color:#c9fffc;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.4}
+#accountBar{display:none;align-items:center;gap:8px;padding:8px 12px 0}
+#accountBar .who{flex:1;min-width:0;font-size:13px;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#accountBar .who b{color:#25f4ee}
+#accountBar button{border:0;border-radius:11px;padding:9px 13px;font-size:13.5px;font-weight:800;cursor:pointer}
+#adminBtn{background:linear-gradient(90deg,#f59e0b,#fe2c55);color:#fff;display:none}
+#logoutBtn{background:rgba(255,255,255,.14);color:#fff}
+body.in-game #accountBar{display:none!important}
+#adminPanel{position:fixed;inset:0;z-index:85;overflow:auto;background:radial-gradient(ellipse at 85% -5%,rgba(254,44,85,.26),transparent 45%),linear-gradient(180deg,#070818,#10113a 55%,#24104d);padding:calc(env(safe-area-inset-top,0px) + 16px) 14px 70px;display:none}
+.admin-in{max-width:560px;margin:0 auto}
+.admin-top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.admin-top button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:11px;padding:10px 13px;font-size:14.5px;font-weight:800;cursor:pointer}
+.admin-top h2{font-size:23px;font-weight:900;background:linear-gradient(90deg,#ffd166,#fe2c55);-webkit-background-clip:text;background-clip:text;color:transparent}
+.admin-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-bottom:14px}
+.admin-stat{background:rgba(255,255,255,.07);border:1.5px solid rgba(148,120,255,.38);border-radius:16px;padding:13px 6px;text-align:center}
+.admin-stat .n{font-size:27px;font-weight:900;color:#25f4ee}
+.admin-stat .l{font-size:11px;opacity:.8;margin-top:2px;line-height:1.3}
+#adminSearch{width:100%;padding:13px;border-radius:13px;border:1.5px solid rgba(124,58,237,.55);background:rgba(0,0,0,.35);color:#fff;font-size:16px;outline:none;margin-bottom:12px}
+.admin-user{background:rgba(255,255,255,.07);border:1.5px solid rgba(148,120,255,.35);border-radius:16px;padding:13px 14px;margin-bottom:10px}
+.admin-user .nm{font-size:16px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.admin-user .meta{font-size:12.5px;opacity:.82;line-height:1.55;margin-top:3px;word-break:break-all}
+.pill{font-size:10.5px;font-weight:900;border-radius:999px;padding:3px 9px;letter-spacing:.4px}
+.pill.ativo{background:rgba(37,244,238,.2);color:#25f4ee;border:1px solid rgba(37,244,238,.6)}
+.pill.bloqueado{background:rgba(254,44,85,.2);color:#fe8fab;border:1px solid rgba(254,44,85,.65)}
+.pill.admin{background:rgba(255,209,102,.2);color:#ffd166;border:1px solid rgba(255,209,102,.65)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#555}
+.dot.on{background:#2ee66b;box-shadow:0 0 8px #2ee66b}
+.admin-actions{display:flex;gap:8px;margin-top:11px}
+.admin-actions button{flex:1;padding:10px 6px;border:0;border-radius:11px;font-size:13.5px;font-weight:800;cursor:pointer}
+.btn-block{background:rgba(254,44,85,.85);color:#fff}
+.btn-unblock{background:#25f4ee;color:#062a2a}
+.btn-del{background:rgba(255,255,255,.13);color:#ffb3c2}
+.admin-empty{text-align:center;opacity:.75;padding:26px 10px;font-size:14.5px}
 </style></head><body>
+<div id="authGate"><div class="auth-in">
+  <div class="auth-brand"><img src="/icons/icon-512.png" alt="Logo InterLive"><h1>InterLive</h1><p>Quem comanda é quem está assistindo ✨</p></div>
+  <div class="auth-card">
+    <div class="auth-tabs"><button id="tabLogin" class="on">Entrar</button><button id="tabSignup">Criar conta</button></div>
+    <div id="fldName" style="display:none"><label>Seu nome</label><input id="authName" placeholder="Ex.: Maria Silva" autocomplete="name"></div>
+    <label>E-mail</label><input id="authEmail" type="email" placeholder="voce@email.com" autocomplete="email" autocapitalize="none">
+    <label>Senha do InterLive</label><input id="authPass" type="password" placeholder="Sua senha do InterLive" autocomplete="current-password">
+    <div style="font-size:12.5px;line-height:1.45;opacity:.85;background:rgba(37,244,238,.10);border:1px solid rgba(37,244,238,.35);border-radius:12px;padding:10px 12px;margin-top:12px">🔒 Esta é só a sua <b>conta do InterLive</b>. Não pedimos a senha do seu TikTok. O seu @ você digita só lá dentro da plataforma, na hora de conectar a live.</div>
+    <div id="authError"></div><div id="authOk"></div>
+    <button id="authSubmit">Entrar 🚀</button>
+  </div>
+</div></div>
+<div id="adminPanel"><div class="admin-in">
+  <div class="admin-top"><button id="adminBack">⬅ Voltar</button><h2>👑 Área Admin</h2></div>
+  <div class="admin-stats">
+    <div class="admin-stat"><div class="n" id="statTotal">0</div><div class="l">cadastrados</div></div>
+    <div class="admin-stat"><div class="n" id="statOnline">0</div><div class="l">online agora</div></div>
+    <div class="admin-stat"><div class="n" id="statBlocked">0</div><div class="l">bloqueados</div></div>
+  </div>
+  <input id="adminSearch" placeholder="🔎 Buscar por nome ou e-mail..." autocomplete="off">
+  <div id="adminList"></div>
+</div></div>
 <header><div class="brand"><img src="/icons/icon-512.png" alt="Logo InterLive"><h1>InterLive</h1></div><div class="sub">Quem comanda é quem está assistindo ✨</div><div id="viewers">👁️ —</div><div id="makeWish">Cada 🎁 é um desejo<div class="makeWishSub">✨ Faça um desejo ✨</div></div></header>
 <div id="bar"><input id="user" placeholder="Seu @ do TikTok" autocomplete="off" autocapitalize="none"><button id="go">Conectar</button></div>
 <div id="testbar"><button id="test">🧪 Testar sem conectar</button><button id="tutorialBtn">📖 Tutorial de conectar</button></div>
@@ -1010,4 +1081,108 @@ if('serviceWorker' in navigator){
  var c=document.getElementById('tutorialClose');if(c)c.addEventListener('click',fechar);
  var v=document.getElementById('tutorialBack');if(v)v.addEventListener('click',fechar);
 })();
-</script></body></html>
+</script>
+<script>
+/* ===== Cadastro/login + admin InterLive (contas de verdade no servidor) ===== */
+(function(){
+let mode='login', current=null, adminUsers=[];
+const $id=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(path,opts){
+ const r=await fetch(path,{headers:{'Content-Type':'application/json'},...opts});
+ let data={};try{data=await r.json();}catch(e){}
+ if(!r.ok)throw new Error(data.error||'Erro no servidor. Tenta de novo.');
+ return data;
+}
+const bar=document.createElement('div');bar.id='accountBar';
+bar.innerHTML='<div class="who" id="whoAmI"></div><button id="adminBtn">👑 Admin</button><button id="logoutBtn">Sair</button>';
+document.querySelector('header').after(bar);
+function setMode(m){mode=m;$id('tabLogin').classList.toggle('on',m==='login');$id('tabSignup').classList.toggle('on',m==='signup');
+ $id('fldName').style.display=m==='signup'?'block':'none';
+ $id('authPass').autocomplete=m==='signup'?'new-password':'current-password';
+ $id('authSubmit').textContent=m==='signup'?'Criar minha conta ✨':'Entrar 🚀';showErr('');}
+function showErr(t){const e=$id('authError');e.textContent=t;e.style.display=t?'block':'none';if(t)$id('authOk').style.display='none';}
+function showOk(t){const e=$id('authOk');e.textContent=t;e.style.display=t?'block':'none';if(t)$id('authError').style.display='none';}
+$id('tabLogin').onclick=()=>setMode('login');
+$id('tabSignup').onclick=()=>setMode('signup');
+function enterPlatform(u){
+ current=u;
+ $id('authGate').style.display='none';bar.style.display='flex';
+ $id('whoAmI').innerHTML='Olá, <b>'+esc((u.nome||'').split(' ')[0])+'</b> 👋';
+ $id('adminBtn').style.display=u.admin?'block':'none';
+ const inp=$id('user');if(inp)inp.value='';
+ const st=$id('status');if(st)st.textContent='Bem-vinda ao InterLive, '+(u.nome||'').split(' ')[0]+'! Digita seu @ do TikTok aqui em cima para conectar a live 👇';
+ window.scrollTo(0,0);
+}
+async function doAuth(){
+ const email=$id('authEmail').value.trim().toLowerCase(), pass=$id('authPass').value;
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return showErr('Digita um e-mail válido, ex.: voce@email.com');
+ if(pass.length<6)return showErr('A senha do InterLive precisa ter pelo menos 6 caracteres.');
+ const btn=$id('authSubmit');btn.disabled=true;btn.textContent='Aguarda... ⏳';showErr('');
+ try{
+  let data;
+  if(mode==='signup'){
+   const nome=$id('authName').value.trim();
+   if(nome.length<2){btn.disabled=false;setMode(mode);return showErr('Digita seu nome.');}
+   data=await api('/api/register',{method:'POST',body:JSON.stringify({nome,email,senha:pass})});
+  }else{
+   data=await api('/api/login',{method:'POST',body:JSON.stringify({email,senha:pass})});
+  }
+  $id('authPass').value='';
+  enterPlatform(data.user);
+ }catch(e){showErr(e.message);}
+ btn.disabled=false;setMode(mode);
+}
+$id('authSubmit').onclick=doAuth;
+['authName','authEmail','authPass'].forEach(i=>$id(i).addEventListener('keydown',e=>{if(e.key==='Enter')doAuth();}));
+$id('logoutBtn').onclick=async()=>{
+ try{await api('/api/logout',{method:'POST',body:'{}'});}catch(e){}
+ current=null;bar.style.display='none';$id('adminPanel').style.display='none';
+ $id('authPass').value='';setMode('login');showOk('Você saiu. Até logo! 👋');
+ $id('authGate').style.display='block';window.scrollTo(0,0);};
+/* ===== Admin ===== */
+function fmtDate(d){try{return new Date(d).toLocaleDateString('pt-BR');}catch(e){return d||'';}}
+function renderAdmin(){
+ const q=$id('adminSearch').value.trim().toLowerCase();
+ $id('statTotal').textContent=adminUsers.length;
+ $id('statOnline').textContent=adminUsers.filter(u=>u.online&&u.status==='ativo').length;
+ $id('statBlocked').textContent=adminUsers.filter(u=>u.status==='bloqueado').length;
+ const list=adminUsers.filter(u=>!q||(u.nome+' '+u.email).toLowerCase().includes(q));
+ $id('adminList').innerHTML=list.length?list.map(u=>`
+  <div class="admin-user">
+   <div class="nm"><span class="dot ${u.online&&u.status==='ativo'?'on':''}"></span>${esc(u.nome)}
+    ${u.admin?'<span class="pill admin">👑 ADMIN</span>':''}<span class="pill ${u.status}">${u.status.toUpperCase()}</span></div>
+   <div class="meta">✉️ ${esc(u.email)}<br>📅 cadastro em ${esc(fmtDate(u.criado_em))}${u.online&&u.status==='ativo'?' · 🟢 online agora':''}</div>
+   ${u.admin?'':'<div class="admin-actions">'+
+     (u.status==='ativo'
+       ?'<button class="btn-block" data-act="block" data-id="'+u.id+'">🚫 Bloquear</button>'
+       :'<button class="btn-unblock" data-act="unblock" data-id="'+u.id+'">✅ Ativar</button>')+
+     '<button class="btn-del" data-act="del" data-id="'+u.id+'">🗑️ Apagar</button></div>'}
+  </div>`).join(''):'<div class="admin-empty">Nenhum usuário encontrado 🔎</div>';
+ $id('adminList').querySelectorAll('button[data-act]').forEach(b=>b.onclick=async()=>{
+   const u=adminUsers.find(x=>x.id===Number(b.dataset.id));if(!u)return;
+   if(b.dataset.act==='del'&&!confirm('Apagar a conta de '+u.nome+' ('+u.email+')? Isso não tem volta.'))return;
+   b.disabled=true;
+   try{
+     if(b.dataset.act==='del')await api('/api/admin/users/'+u.id,{method:'DELETE'});
+     else await api('/api/admin/users/'+u.id+'/'+b.dataset.act,{method:'POST',body:'{}'});
+     await loadAdmin();
+   }catch(e){alert(e.message);b.disabled=false;}
+ });
+}
+async function loadAdmin(){
+ const data=await api('/api/admin/users');
+ adminUsers=data.users||[];renderAdmin();
+}
+$id('adminBtn').onclick=async()=>{if(!current||!current.admin)return;
+ $id('adminPanel').style.display='block';window.scrollTo(0,0);
+ $id('adminList').innerHTML='<div class="admin-empty">Carregando... ⏳</div>';
+ try{await loadAdmin();}catch(e){$id('adminList').innerHTML='<div class="admin-empty">'+esc(e.message)+'</div>';}};
+$id('adminBack').onclick=()=>{$id('adminPanel').style.display='none';};
+$id('adminSearch').addEventListener('input',renderAdmin);
+// sessão salva (cookie) — se já estiver logada, entra direto
+setMode('login');
+api('/api/me').then(d=>enterPlatform(d.user)).catch(()=>{});
+})();
+</script>
+</body></html>
