@@ -435,6 +435,10 @@ body.demo-on.genie-full #wishCount{bottom:auto}
 
 /* ===== PRO: fitinhas e plano ===== */
 .card{isolation:isolate}
+.destaque-badge{position:absolute;top:10px;left:-4px;z-index:7;background:linear-gradient(90deg,#ff2e88,#fe2c55 55%,#f59e0b);color:#fff;
+ font-size:11px;font-weight:1000;letter-spacing:1px;padding:5px 12px 5px 14px;border-radius:0 999px 999px 0;pointer-events:none;
+ box-shadow:0 4px 14px rgba(0,0,0,.5),0 0 16px rgba(254,44,85,.85);animation:mestreBadge 2.2s ease-in-out infinite}
+.card.destaque{border:2px solid rgba(254,44,85,.8)!important;box-shadow:0 0 24px rgba(254,44,85,.45),0 0 14px rgba(245,158,11,.35),0 10px 24px rgba(0,0,0,.45)!important}
 .pro-ribbon{position:absolute;top:18px;right:-38px;z-index:8;width:128px;transform:rotate(38deg);text-align:center;
  background:linear-gradient(90deg,#92400e,#f59e0b 28%,#fde047 50%,#f59e0b 72%,#92400e);color:#451a03;
  font-size:13px;font-weight:1000;letter-spacing:2.5px;padding:6px 0;box-shadow:0 5px 16px rgba(0,0,0,.5),0 0 18px rgba(253,224,71,.75);
@@ -443,6 +447,21 @@ body.demo-on.genie-full #wishCount{bottom:auto}
 .pro-lock{position:absolute;right:10px;bottom:10px;z-index:8;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;
  background:rgba(0,0,0,.58);border:1px solid rgba(253,224,71,.75);box-shadow:0 0 14px rgba(245,158,11,.55);font-size:15px;pointer-events:none}
 body.pro-active .pro-lock{display:none}
+.card:not(.featured){padding-bottom:52px}
+.preview-btn{position:absolute;left:10px;bottom:10px;z-index:9;border:1.5px solid rgba(37,244,238,.75);cursor:pointer;
+ background:rgba(4,30,40,.82);color:#a5f3fc;font-size:12.5px;font-weight:1000;letter-spacing:.3px;
+ padding:7px 13px;border-radius:999px;box-shadow:0 0 14px rgba(37,244,238,.45)}
+.preview-btn:active{transform:scale(.96)}
+.preview-btn.inline{position:static;margin-left:8px;vertical-align:middle}
+#previewBar{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);z-index:95;display:none;flex-wrap:wrap;
+ align-items:center;gap:8px;padding:10px 12px;border-radius:20px;background:rgba(10,6,34,.94);
+ border:1.5px solid rgba(37,244,238,.7);box-shadow:0 0 26px rgba(37,244,238,.45),0 14px 34px rgba(0,0,0,.6);backdrop-filter:blur(8px)}
+body.preview-on #previewBar{display:flex}
+#previewBar .pv-selo{font-size:12px;font-weight:1000;color:#a5f3fc;line-height:1.25;flex:1;min-width:0}
+#previewBar button{border:0;cursor:pointer;font-weight:1000;border-radius:999px;padding:11px 14px;font-size:13.5px;white-space:nowrap}
+#previewAssinar{background:linear-gradient(90deg,#fde047,#f59e0b,#fe2c55);color:#451a03;box-shadow:0 0 18px rgba(245,158,11,.55)}
+#previewVoltar{background:rgba(255,255,255,.14);color:#fff}
+body.preview-on #demoComment{bottom:calc(env(safe-area-inset-bottom,0px) + 84px)}
 #proTop{display:none;align-items:center;justify-content:center;gap:10px;margin:2px 14px 10px;padding:9px 12px;border-radius:999px;
  background:linear-gradient(90deg,rgba(146,64,14,.72),rgba(245,158,11,.34),rgba(253,224,71,.22));border:1.5px solid rgba(253,224,71,.8);
  color:#fff7cc;font-weight:1000;box-shadow:0 0 22px rgba(245,158,11,.45);position:relative;z-index:20}
@@ -470,11 +489,6 @@ body.in-game #proTop{display:none!important}
 #proSubscribe:disabled{opacity:.72;cursor:wait}
 #proClose{margin-top:12px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;padding:10px 18px;font-weight:850;cursor:pointer}
 .pro-demo-note{margin:14px 4px 0;font-size:12.5px;line-height:1.45;opacity:.82}
-#proTrial{display:none;width:100%;margin-top:12px;border:2px solid rgba(37,244,238,.8);border-radius:18px;padding:15px 12px;
- background:linear-gradient(90deg,rgba(37,244,238,.22),rgba(124,58,237,.35));color:#ccfffb;font-size:18px;font-weight:1000;cursor:pointer;
- box-shadow:0 0 22px rgba(37,244,238,.35)}
-#proTrial.on{display:block}
-#proTrial small{display:block;margin-top:3px;font-size:12.5px;font-weight:800;opacity:.88}
 #proNotice{display:none;margin:0 0 14px;padding:12px;border-radius:14px;background:rgba(254,44,85,.2);
  border:1px solid rgba(254,44,85,.65);color:#ffe4e6;font-weight:900;line-height:1.4}
 #proNotice.on{display:block}
@@ -534,10 +548,6 @@ body.in-game #proTop{display:none!important}
 #pixBox .pix-inst{margin:10px auto 14px;max-width:400px;line-height:1.55;color:#f5f0ff;font-size:16px}
 #pixEnter{width:100%;margin-top:16px;border:0;border-radius:18px;padding:18px 12px;font-size:20px;font-weight:1000;color:#451a03;cursor:pointer;
  background:linear-gradient(90deg,#fde047,#f59e0b,#fe2c55);box-shadow:0 12px 32px rgba(254,44,85,.42)}
-#trialTimer{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);z-index:70;display:none;
- padding:5px 12px;border-radius:999px;background:rgba(0,0,0,.52);border:1px solid rgba(37,244,238,.65);color:#ccfffb;
- font-size:12px;font-weight:900;letter-spacing:.4px;pointer-events:none;backdrop-filter:blur(6px)}
-#trialTimer.on{display:block}
 #homeFooter{text-align:center;padding:18px 12px calc(20px + env(safe-area-inset-bottom,0px));color:rgba(255,255,255,.72);
  font-size:14px;font-weight:800;letter-spacing:1.2px}
 body.in-game #homeFooter{display:none!important}
@@ -1780,7 +1790,17 @@ body.in-game #bottomNav,body.genie-full #bottomNav{display:none!important}
  box-shadow:0 0 30px rgba(255,46,136,.8),0 12px 26px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center}
 #bottomNav .play span{background:linear-gradient(90deg,#22d3ee,#ff2e88);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900}
 .card{border-radius:24px;background:linear-gradient(165deg,rgba(124,58,237,.22),rgba(14,10,44,.85) 60%,rgba(254,44,85,.12));border:1.5px solid rgba(167,139,250,.42);box-shadow:0 0 18px rgba(124,58,237,.25),0 10px 24px rgba(0,0,0,.45)}
-body.in-game .hero,body.in-game .stats3,body.in-game .home-card,body.in-game .sec-title,body.in-game .ao-vivo-card{display:none!important}
+body.in-game .hero,body.in-game .stats3,body.in-game .home-card,body.in-game .sec-title,body.in-game .ao-vivo-card,body.in-game .destaques-row{display:none!important}
+.destaques-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 12px 2px}
+.destaque-chip{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;cursor:pointer;color:#fff;
+ padding:14px 12px 12px;border-radius:22px;border:2px solid rgba(254,44,85,.75);overflow:hidden;
+ background:linear-gradient(150deg,rgba(254,44,85,.32),rgba(60,16,80,.92) 58%,rgba(245,158,11,.28));
+ box-shadow:0 0 22px rgba(254,44,85,.42),0 10px 24px rgba(0,0,0,.45)}
+.destaque-chip .dc-ic{font-size:34px;line-height:1;filter:drop-shadow(0 0 10px rgba(255,46,136,.8))}
+.destaque-chip b{font-size:16.5px;line-height:1.2;display:block}
+.destaque-chip small{opacity:.85;font-size:12.5px;line-height:1.35;display:block}
+.destaque-chip .dc-tag{margin-top:4px;background:linear-gradient(90deg,#ff2e88,#f59e0b);color:#fff;font-size:10.5px;font-weight:1000;
+ letter-spacing:.8px;padding:4px 10px;border-radius:999px;box-shadow:0 0 14px rgba(254,44,85,.8)}
 /* ===== Fala com o Gael: praia + chat + ranking lateral ===== */
 .gael-wrap{width:100%;max-width:460px}
 .gael-scene{position:relative;width:100%;height:min(62dvh,560px);min-height:430px;border-radius:24px;overflow:hidden;
@@ -2114,7 +2134,6 @@ body.in-game .hero,body.in-game .stats3,body.in-game .home-card,body.in-game .se
 <div id="topActions"><button id="openLogin" type="button">Entrar</button></div>
 <header><div class="brand"><img src="/icons/icon-512.png" alt="Logo InterLive"><h1>InterLive</h1></div><div class="sub">Quem comanda é quem está assistindo ✨</div><div id="viewers">👁️ —</div><div id="makeWish">Cada 🎁 é um desejo<div class="makeWishSub">✨ Faça um desejo ✨</div></div></header>
 
-<div id="trialTimer">⏱️ Teste grátis · 2:00</div>
 <div id="proTop"><span id="proTopText">👑 PRO ativo</span></div>
 <div id="proGate" role="dialog" aria-modal="true" aria-labelledby="proTitle"><div class="pro-plan">
   <div class="pro-crown">👑</div><h2 id="proTitle">InterLive Pro</h2>
@@ -2177,7 +2196,7 @@ body.in-game .hero,body.in-game .stats3,body.in-game .home-card,body.in-game .se
     </div>
    </div>
   </div>
-  <button id="proTrial" type="button">🥠 Testar por 2 minutos<small>Grátis, uma vez — só o Mestre do Biscoito da Sorte</small></button>
+  <p class="pro-demo-note">👀 Quer ver antes? Volta pra vitrine e toca em <b>👀 Prévia</b> no ícone de qualquer jogo — veja a prévia dos jogos com público simulado, sem conta.</p>
   <button id="proClose" type="button">Agora não</button>
   <p class="pro-demo-note" id="proPayNote">◆ Pix direto aqui na plataforma, sem sair da tela. 💳 Cartão abre o Mercado Pago e renova sozinho todo mês. O Pro libera assim que o pagamento for confirmado.</p>
 </div></div>
@@ -2216,6 +2235,11 @@ body.in-game .hero,body.in-game .stats3,body.in-game .home-card,body.in-game .se
 
 <h2 class="sec-title">Ao vivo</h2>
 <div class="ao-vivo-card" id="aoVivoCard">📡 Nada por enquanto. Conecte sua live pelo @ aqui em cima, ou toque em <b>Testar sem conectar</b> pra ver o público simulado jogando.</div>
+<h2 class="sec-title">⭐ Destaques</h2>
+<div class="destaques-row">
+ <button class="destaque-chip" type="button" data-jogo="casamento"><span class="dc-ic">💒</span><span><b>Casamento da Barata</b><small>Quem entra vira formiguinha 🐜</small></span><span class="dc-tag">⭐ DESTAQUE</span></button>
+ <button class="destaque-chip" type="button" data-jogo="desenha"><span class="dc-ic">🎨</span><span><b>Adivinhe o Desenho</b><small>O chat adivinha traço a traço</small></span><span class="dc-tag">⭐ DESTAQUE</span></button>
+</div>
 <h2 class="sec-title">Jogos</h2>
 <div id="menu"></div>
 <footer id="homeFooter">@InterLive Ltda<br>
@@ -2274,6 +2298,7 @@ body.in-game .hero,body.in-game .stats3,body.in-game .home-card,body.in-game .se
 <div id="enterGate"><div class="lamp">🥠</div><h2>Mestre do Biscoito da Sorte</h2>
 <p>Toca em Entrar que o Mestre já te recebe falando, com a trilha de fundo tocando. 🎵</p>
 <button id="enterBtn">▶️ Entrar</button></div>
+<div id="previewBar"><div class="pv-selo">👀 PRÉVIA<br>público simulado</div><button id="previewAssinar" type="button">👑 Assinar Pro para usar na sua live</button><button id="previewVoltar" type="button">⬅ Voltar</button></div>
 <div id="demoComment"><input id="demoInput" placeholder="💬 Escreve um comentário pro Mestre..." autocomplete="off"><button id="demoSend">Enviar</button></div>
 
 <script>
@@ -6787,19 +6812,21 @@ function mestreAcao(e){
 }
 
 /* ===== Menu e navegação ===== */
-const GAMES=[genio,gael,casamento,batalha,concha,roda,memoria,rangers,velha,guardiao,misterio,taptap,cidades,quiz,torre,corrida,arena,chefao,desenha,stopgame,comilona,pista,roleta,bolinhas];
+const GAMES=[genio,gael,casamento,desenha,batalha,concha,roda,memoria,rangers,velha,guardiao,misterio,taptap,cidades,quiz,torre,corrida,arena,chefao,stopgame,comilona,pista,roleta,bolinhas];
 let current=null;
 const cardSvg=(svg,p)=>svg.replace(/id="([^"]+)"/g,'id="'+p+'$1"').replace(/url\(#([^)]+)\)/g,'url(#'+p+'$1)');
 const PRO_GAMES=new Set(GAMES);
 const proBadge=g=>'<div class="pro-ribbon">PRO</div><div class="pro-lock">🔒</div>';
+const DESTAQUE_GAMES=new Set([casamento,desenha]);
+const destaqueBadge=g=>DESTAQUE_GAMES.has(g)?'<div class="destaque-badge">⭐ DESTAQUE</div>':'';
 $('menu').innerHTML=GAMES.map((g,i)=>g===genio
- ?`<div class="card featured" data-i="${i}">${proBadge(g)}<div class="mestre-badge">⭐ DESTAQUE</div><div class="mestre-art"><div class="m-lantern ml1"><span>福</span></div><div class="m-lantern ml2"><span>福</span></div><div class="m-lantern ml3"><span>福</span></div><div class="m-lantern ml4"><span>福</span></div><span class="m-spark" style="left:38%;top:16px;font-size:20px">✦</span><span class="m-spark" style="right:30%;top:44px;font-size:15px;animation-delay:-.6s">✦</span><span class="m-spark" style="left:24%;bottom:26px;font-size:14px;animation-delay:-1.1s">✦</span><div class="m-master">${cardSvg(GENIE_SVG,'card-')}</div><div class="m-cookie">${cardSvg(LAMP_SVG,'cardc-')}</div></div><div class="mestre-txt"><b>${g.nome}</b><span>${g.desc}</span><div class="mestre-cta">🥠 Toque para jogar</div></div></div>`
- :`<div class="card" data-i="${i}">${proBadge(g)}<div class="ico">${g.art||g.ico}</div><b>${g.nome}</b><span>${g.desc}</span></div>`).join('');
-/* ===== PRO: conta real no servidor + teste do Mestre controlado no servidor ===== */
-const GAME_IDS=['genio','gael','casamento','batalha','concha','roda','memoria','rangers','velha','guardiao','misterio','taptap','cidades','quiz','torre','corrida','arena','chefao','desenha','stopgame','comilona','pista','roleta','bolinhas'];
+ ?`<div class="card featured" data-i="${i}">${proBadge(g)}<div class="mestre-badge">⭐ DESTAQUE</div><div class="mestre-art"><div class="m-lantern ml1"><span>福</span></div><div class="m-lantern ml2"><span>福</span></div><div class="m-lantern ml3"><span>福</span></div><div class="m-lantern ml4"><span>福</span></div><span class="m-spark" style="left:38%;top:16px;font-size:20px">✦</span><span class="m-spark" style="right:30%;top:44px;font-size:15px;animation-delay:-.6s">✦</span><span class="m-spark" style="left:24%;bottom:26px;font-size:14px;animation-delay:-1.1s">✦</span><div class="m-master">${cardSvg(GENIE_SVG,'card-')}</div><div class="m-cookie">${cardSvg(LAMP_SVG,'cardc-')}</div></div><div class="mestre-txt"><b>${g.nome}</b><span>${g.desc}</span><div class="mestre-cta">🥠 Toque para jogar</div><button class="preview-btn inline" type="button" data-preview="${i}" aria-label="Ver prévia do Mestre do Biscoito da Sorte">👀 Prévia</button></div></div>`
+ :`<div class="card${DESTAQUE_GAMES.has(g)?' destaque':''}" data-i="${i}">${proBadge(g)}${destaqueBadge(g)}<div class="ico">${g.art||g.ico}</div><b>${g.nome}</b><span>${g.desc}</span><button class="preview-btn" type="button" data-preview="${i}" aria-label="Ver prévia de ${g.nome}">👀 Prévia</button></div>`).join('');
+/* ===== PRO: conta real no servidor; prévia demo sem conta/pagamento ===== */
+const GAME_IDS=['genio','gael','casamento','desenha','batalha','concha','roda','memoria','rangers','velha','guardiao','misterio','taptap','cidades','quiz','torre','corrida','arena','chefao','stopgame','comilona','pista','roleta','bolinhas'];
 const gameId=g=>GAME_IDS[GAMES.indexOf(g)]||'';
 let accountUser=null,pendingProGame=null,proPayMethod='Pix';
-let trialActive=false,trialPending=false,trialTimerId=null,trialEndsAt=0,trialUsedServer=false,paymentActive=null;
+let paymentActive=null;
 const isPro=()=>!!(accountUser&&(accountUser.admin||accountUser.pro)&&accountUser.status!=='bloqueado');
 async function apiJSON(url,opts){const r=await fetch(url,{headers:{'Content-Type':'application/json'},...opts});
   let data={};try{data=await r.json();}catch(e){}
@@ -6811,7 +6838,6 @@ function updateProUI(){const active=isPro();document.body.classList.toggle('pro-
   if(active&&typeof wsConnect==='function')wsConnect();}
 window.setAccountUser=u=>{accountUser=u||null;updateProUI();};
 function openProPlan(g,notice){pendingProGame=g;resetPixUI();
-  $('proTrial').classList.toggle('on',g===genio&&!trialUsedServer&&!trialActive&&!isPro());
   const n=$('proNotice');n.textContent=notice||'';n.classList.toggle('on',!!notice);
   const logged=!!accountUser;
   document.querySelector('.pro-signup').style.display=logged?'none':'block';
@@ -6819,30 +6845,7 @@ function openProPlan(g,notice){pendingProGame=g;resetPixUI();
   if(paymentActive===false)$('proPayNote').textContent='⏳ O pagamento online está em ativação. Você já pode criar sua conta aqui — o Pro libera assim que o pagamento estiver no ar (ou a administradora liberar manualmente). Nenhum valor é cobrado agora.';
   $('proGate').classList.add('on');$('proGate').scrollTop=0;}
 function closeProPlan(){stopPixTimers();$('pixBox').classList.remove('on');$('proGate').classList.remove('on');}
-function fmtTrial(ms){const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
-function stopTrialTimer(){clearInterval(trialTimerId);trialTimerId=null;trialActive=false;trialPending=false;$('trialTimer').classList.remove('on');}
-function endTrial(){stopTrialTimer();trialUsedServer=true;
-  if(current&&current.stop)current.stop();current=null;
-  document.body.classList.remove('genie-full','in-game');
-  $('game').style.display='none';$('menu').style.display='grid';say('');
-  openProPlan(genio,'⏰ Seu teste grátis de 2 minutos terminou! Assine o InterLive Pro para continuar jogando.');}
-function startTrialCountdown(endsAt){trialActive=true;trialPending=false;trialEndsAt=endsAt;
-  const badge=$('trialTimer');badge.classList.add('on');
-  const tick=()=>{const left=trialEndsAt-Date.now();badge.textContent='⏱️ Teste grátis · '+fmtTrial(left);
-    if(left<=0)endTrial();};
-  tick();clearInterval(trialTimerId);trialTimerId=setInterval(tick,250);
-  if(typeof wsConnect==='function')wsConnect();}
-$('proTrial').onclick=async()=>{if(isPro())return;
-  const btn=$('proTrial');btn.disabled=true;
-  try{const d=await apiJSON('/api/trial/start',{method:'POST',body:'{}'});
-    trialUsedServer=true;closeProPlan();trialPending=true;
-    $('status').textContent='🥠 Teste grátis do Mestre liberado por 2 minutos!';
-    if(!audioUnlocked){$('enterGate').style.display='flex';trialPendingEndsAt=d.expiraEm;}
-    else{openGame(genio);startTrialCountdown(d.expiraEm);}
-  }catch(e){trialUsedServer=true;$('proTrial').classList.remove('on');
-    const n=$('proNotice');n.textContent=e.message;n.classList.add('on');}
-  btn.disabled=false;};
-let trialPendingEndsAt=0;
+function fmtRelogio(ms){const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
 /* ===== Pix direto na plataforma (QR/copia-e-cola + acompanhamento) ===== */
 let pixPaymentId=null,pixPollId=null,pixCountId=null,pixExpiresAt=0,pixCodeText='';
 function stopPixTimers(){clearInterval(pixPollId);clearInterval(pixCountId);pixPollId=null;pixCountId=null;}
@@ -6874,7 +6877,7 @@ function showPix(pix){pixPaymentId=pix.paymentId;pixCodeText=pix.qrCode||'';
   stopPixTimers();
   const tick=()=>{const left=pixExpiresAt-Date.now();
     if(left<=0){pixExpiredUI();return;}
-    $('pixCountdown').textContent='🕐 Tempo de validade: '+fmtTrial(left);};
+    $('pixCountdown').textContent='🕐 Tempo de validade: '+fmtRelogio(left);};
   tick();pixCountId=setInterval(tick,1000);
   const poll=async()=>{if(!pixPaymentId)return;
     try{const d=await apiJSON('/api/checkout/pix/'+encodeURIComponent(pixPaymentId));
@@ -6945,22 +6948,32 @@ $('proSubscribe').onclick=async()=>{
   }finally{btn.disabled=false;btn.textContent=oldTxt;}};
 updateProUI();
 apiJSON('/api/plan').then(d=>{paymentActive=!!d.pagamentoAtivo;}).catch(()=>{});
-apiJSON('/api/trial/status').then(d=>{trialUsedServer=!!d.usado;
-  if(d.ativo&&d.expiraEm>Date.now()){trialActive=true;trialEndsAt=d.expiraEm;}}).catch(()=>{});
 document.querySelectorAll('.card').forEach(c=>c.onclick=async()=>{const g=GAMES[+c.dataset.i];
-  if(!isPro()&&!(g===genio&&trialActive)){openProPlan(g);return;}
+  if(!isPro()){openProPlan(g);return;}
   try{await apiJSON('/api/access',{method:'POST',body:JSON.stringify({game:gameId(g)})});}
   catch(e){openProPlan(g,e.message);return;}
   if(g===genio&&!audioUnlocked){$('enterGate').style.display='flex';return;}
   openGame(g);});
+let previewMode=false,previewGame=null;
+function openPreview(g){previewMode=true;previewGame=g;closeProPlan();
+  document.body.classList.add('preview-on','demo-on');
+  if(g===genio){openGame(g);unlockAudio();}else{unlockAudio(true);openGame(g);}
+  startDemo();}
+function exitGame(){const wasPreview=previewMode;previewMode=false;previewGame=null;
+  if(wasPreview)stopDemo();
+  $('enterGate').style.display='none';if(current&&current.stop)current.stop();current=null;
+  if(typeof clearSpeechQueue==='function')clearSpeechQueue();
+  document.body.classList.remove('genie-full','in-game','preview-on');
+  $('game').style.display='none';$('menu').style.display='grid';say('');}
 function openGame(g){if(current&&current.stop)current.stop();current=g;
   document.body.classList.add('in-game');
   document.body.classList.toggle('genie-full',!!g.fullscreen);
   $('menu').style.display='none';$('game').style.display='flex';
   $('gtitle').innerHTML=(g.art?'<span class="gtitle-ico">'+g.art+'</span>':g.ico+' ')+g.nome;$('how').innerHTML=g.how;g.start();}
-$('back').onclick=()=>{$('enterGate').style.display='none';if(current&&current.stop)current.stop();current=null;
-  document.body.classList.remove('genie-full','in-game');
-  $('game').style.display='none';$('menu').style.display='grid';say('');};
+$('back').onclick=exitGame;
+document.querySelectorAll('.preview-btn').forEach(b=>b.onclick=e=>{e.stopPropagation();openPreview(GAMES[+b.dataset.preview]);});
+$('previewVoltar').onclick=exitGame;
+$('previewAssinar').onclick=()=>{const g=previewGame;exitGame();openProPlan(g);};
 
 /* ===== Eventos da live (WebSocket real) ===== */
 function handle(e){
@@ -6976,13 +6989,13 @@ function handle(e){
   else if(e.type==='gift')addPoints(e.user,e.nickname,e.coins);
 }
 let ws;
-function wsConnect(){if(ws&&(ws.readyState===0||ws.readyState===1))return;if(!isPro()&&!trialActive)return;try{ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host);
-  ws.onmessage=m=>handle(JSON.parse(m.data));
+function wsConnect(){if(ws&&(ws.readyState===0||ws.readyState===1))return;if(!isPro()||previewMode)return;try{ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host);
+  ws.onmessage=m=>{if(previewMode)return;handle(JSON.parse(m.data));};
   ws.onclose=()=>{ws=null;setTimeout(wsConnect,3000);};}catch(err){}}
 wsConnect();
-$('go').onclick=async()=>{const u=$('user').value.trim();if(!u)return;
+$('go').onclick=async()=>{if(previewMode)return;const u=$('user').value.trim();if(!u)return;
   $('status').textContent='Conectando em @'+u+'...';
-  try{const r=await fetch('/connect?user='+encodeURIComponent(u)+'&game='+encodeURIComponent(current?gameId(current):(trialActive?'genio':'')));const d=await r.json().catch(()=>({}));if(!r.ok)$('status').textContent=d.error||'Não consegui conectar.';}
+  try{const r=await fetch('/connect?user='+encodeURIComponent(u)+'&game='+encodeURIComponent(current?gameId(current):''));const d=await r.json().catch(()=>({}));if(!r.ok)$('status').textContent=d.error||'Não consegui conectar.';}
   catch(err){$('status').textContent='Servidor da plataforma não alcançado — tenta de novo em instantes.';}};
 
 /* ===== Modo teste/demonstração: público simulado jogando ===== */
@@ -7039,8 +7052,7 @@ document.addEventListener('click',()=>{ /* rede de segurança, só click (gesto 
   if(!audioUnlocked&&current===genio)unlockAudio();
   else{if(audioCtx)audioCtx.resume();try{speechSynthesis.resume();}catch(e){}}
 });
-$('enterBtn').onclick=()=>{$('enterGate').style.display='none';openGame(genio);unlockAudio();
-  if(trialPending&&!isPro())startTrialCountdown(trialPendingEndsAt||Date.now()+120000);};
+$('enterBtn').onclick=()=>{$('enterGate').style.display='none';openGame(genio);unlockAudio();};
 /* Botão de teste: alterna comentário e presente/desejo, na hora, sem esperar o demo */
 let testTurn=0;const testGifts=[['Rosa',1],['Sorvete',10],['Coroa',100]];
 const testChats=['oi mestre, que lindo!','mestre, vou ficar rica?','kkkk amei a live','boa noite mestre!'];
@@ -7136,7 +7148,7 @@ $id('logoutBtn').onclick=async()=>{
  try{await api('/api/logout',{method:'POST',body:'{}'});}catch(e){}
  current=null;$id('adminPanel').style.display='none';$id('authPass').value='';
  refreshBar();
- const st=$id('status');if(st)st.textContent='Você saiu. A vitrine continua aberta — toca num jogo PRO para assinar ou testa o Mestre grátis 🥠';
+ const st=$id('status');if(st)st.textContent='Você saiu. A vitrine continua aberta — toca num jogo PRO para assinar ou veja a prévia dos jogos no botão 👀 Prévia';
  window.scrollTo(0,0);
 };
 /* ===== Admin real ===== */
@@ -7220,6 +7232,12 @@ window.addEventListener('interlive-account-changed',async()=>{
    var login=$id('openLogin');if(login)login.click();};
  if($id('cardTutorial'))$id('cardTutorial').onclick=function(){var t=$id('tutorialBtn');if(t)t.click();};
  if($id('cardPro'))$id('cardPro').onclick=function(){abrirMestre();};
+ document.querySelectorAll('.destaque-chip').forEach(function(ch){ch.onclick=function(){
+   var alvo=ch.getAttribute('data-jogo')==='casamento'?'Casamento da Barata':'Adivinhe o Desenho';
+   var cards=document.querySelectorAll('#menu .card');
+   for(var i=0;i<cards.length;i++){var b=cards[i].querySelector('b');
+     if(b&&b.textContent.trim()===alvo){cards[i].click();return;}}
+   irJogos();};});
  var cm=$id('contactModal');
  if($id('contactBtn')&&cm)$id('contactBtn').onclick=function(){cm.classList.add('on');};
  if($id('contactClose')&&cm)$id('contactClose').onclick=function(){cm.classList.remove('on');};
