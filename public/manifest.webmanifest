@@ -1,0 +1,32 @@
+{
+  "background_color": "#070818",
+  "description": "Live interativa do TikTok da Jaed: a audiência comanda os jogos com comentários, presentes e curtidas.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "/icons/icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "/icons/icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "/icons/icon-512.png",
+      "type": "image/png"
+    }
+  ],
+  "lang": "pt-BR",
+  "name": "InterLive",
+  "orientation": "portrait",
+  "scope": "/",
+  "short_name": "InterLive",
+  "start_url": "/",
+  "theme_color": "#070818"
+}

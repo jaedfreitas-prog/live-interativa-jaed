@@ -1,7 +1,15 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mestre do Biscoito da Sorte | Live Interativa da Jaed</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#070818">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="InterLive">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<title>InterLive | Live da Jaed</title>
 <style>
 *{box-sizing:border-box;margin:0;font-family:-apple-system,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:linear-gradient(180deg,#1a1033,#3b1163 60%,#5b1450);color:#fff;min-height:100dvh;display:flex;flex-direction:column}
@@ -921,4 +929,5 @@ function sendDemoComment(){
 $('demoSend').onclick=sendDemoComment;
 $('demoInput').addEventListener('keydown',ev=>{if(ev.key==='Enter')sendDemoComment();});
 renderRank();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}
 </script></body></html>
