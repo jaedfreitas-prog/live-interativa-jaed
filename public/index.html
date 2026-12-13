@@ -395,10 +395,10 @@ body.in-game #topActions{display:none!important}
 /* ===== ícones neon modernos dos jogos ===== */
 .card:not(.featured){position:relative;overflow:hidden;background:linear-gradient(165deg,rgba(124,58,237,.28),rgba(14,10,44,.72) 58%,rgba(37,244,238,.10));border:1.5px solid rgba(167,139,250,.5);box-shadow:0 6px 22px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.14)}
 .card:not(.featured)::before{content:'';position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,#25f4ee,#a855f7,#fe2c55);opacity:.9}
-.card .ico{height:68px;display:flex;align-items:center;justify-content:center;margin-bottom:2px}
-.card .ico svg{width:66px;height:66px;display:block;filter:drop-shadow(0 0 10px rgba(168,85,247,.65)) drop-shadow(0 5px 8px rgba(0,0,0,.45))}
+.card .ico{height:78px;display:flex;align-items:center;justify-content:center;margin-bottom:2px}
+.card .ico svg{width:74px;height:74px;display:block;filter:drop-shadow(0 0 10px rgba(168,85,247,.65)) drop-shadow(0 5px 8px rgba(0,0,0,.45))}
 .gtitle-ico{display:inline-flex;vertical-align:-7px;margin-right:7px}
-.gtitle-ico svg{width:30px;height:30px;filter:drop-shadow(0 0 7px rgba(168,85,247,.8))}
+.gtitle-ico svg{width:32px;height:32px;filter:drop-shadow(0 0 7px rgba(168,85,247,.8))}
 
 /* ===== informações no topo (comentários da live cobrem embaixo) =====
    Instruções, mensagem, ranking e palco ocupam a metade superior;
@@ -1782,7 +1782,8 @@ body.in-game .hero,body.in-game .stats3,body.in-game .home-card,body.in-game .se
  padding:14px 12px 12px;border-radius:22px;border:2px solid rgba(254,44,85,.75);overflow:hidden;
  background:linear-gradient(150deg,rgba(254,44,85,.32),rgba(60,16,80,.92) 58%,rgba(245,158,11,.28));
  box-shadow:0 0 22px rgba(254,44,85,.42),0 10px 24px rgba(0,0,0,.45)}
-.destaque-chip .dc-ic{font-size:34px;line-height:1;filter:drop-shadow(0 0 10px rgba(255,46,136,.8))}
+.destaque-chip .dc-ic{line-height:0;filter:drop-shadow(0 0 12px rgba(255,46,136,.65))}
+.destaque-chip .dc-ic svg{width:58px;height:58px;display:block}
 .destaque-chip b{font-size:16.5px;line-height:1.2;display:block}
 .destaque-chip small{opacity:.85;font-size:12.5px;line-height:1.35;display:block}
 .destaque-chip .dc-tag{margin-top:4px;background:linear-gradient(90deg,#ff2e88,#f59e0b);color:#fff;font-size:10.5px;font-weight:1000;
@@ -1879,7 +1880,7 @@ body.in-game .hero,body.in-game .stats3,body.in-game .home-card,body.in-game .se
 .gael-heart{position:absolute;z-index:6;font-size:25px;pointer-events:none;animation:gaelHeart 1.7s ease-out forwards;text-shadow:0 4px 10px rgba(190,24,93,.5)}
 @keyframes gaelHeart{0%{opacity:0;transform:translateY(8px) scale(.6)}22%{opacity:1}100%{opacity:0;transform:translate(var(--hx),-118px) scale(1.25) rotate(14deg)}}
 @media(max-width:380px){.gael-rank{width:46%}.gael-comment{font-size:15px}#gaelWrap{left:60%;width:50vw}.gael-palm{width:104px}}
-/* ===== Casamento da Barata: pista, formiguinhas e noivos ===== */
+/* ===== Casamento da Formiga: pista, formiguinhas e noivos ===== */
 .wed-wrap{width:100%;max-width:460px}
 .wed-scene{position:relative;width:100%;height:min(64dvh,580px);min-height:470px;border-radius:24px;overflow:hidden;
  background:linear-gradient(180deg,#2b0a2e 0%,#57113d 34%,#7c1d4e 52%,#3b1030 100%);
@@ -2220,7 +2221,7 @@ body.in-game .hero,body.in-game .stats3,body.in-game .home-card,body.in-game .se
 
 <h2 class="sec-title">⭐ Destaques</h2>
 <div class="destaques-row">
- <button class="destaque-chip" type="button" data-jogo="casamento"><span class="dc-ic">💒</span><span><b>Casamento da Barata</b><small>Quem entra vira formiguinha 🐜</small></span><span class="dc-tag">⭐ DESTAQUE</span></button>
+ <button class="destaque-chip" type="button" data-jogo="casamento"><span class="dc-ic">💒</span><span><b>Casamento da Formiga</b><small>Quem entra vira formiguinha 🐜</small></span><span class="dc-tag">⭐ DESTAQUE</span></button>
  <button class="destaque-chip" type="button" data-jogo="desenha"><span class="dc-ic">🎨</span><span><b>Adivinhe o Desenho</b><small>O chat adivinha traço a traço</small></span><span class="dc-tag">⭐ DESTAQUE</span></button>
 </div>
 <h2 class="sec-title">Ao vivo</h2>
@@ -2270,7 +2271,7 @@ body.in-game .hero,body.in-game .stats3,body.in-game .home-card,body.in-game .se
 <div class="tut-card"><h3>🥠 2) No InterLive e no jogo</h3><ol>
 <li>Abre o <b>InterLive</b> uns minutos antes da live — assim o servidor já acorda. ⏰</li>
 <li>Digita seu <b>@ do TikTok</b> e toca em <b>Conectar</b>. É só o @, <b>sem senha</b>.</li>
-<li>Escolhe o <b>jogo</b> que você quer — os destaques Casamento da Barata 💒 e Adivinhe o Desenho 🎨 são os primeiros. ⭐</li>
+<li>Escolhe o <b>jogo</b> que você quer — os destaques Casamento da Formiga 💒 e Adivinhe o Desenho 🎨 são os primeiros. ⭐</li>
 <li>Toca em <b>Entrar</b> para a voz e a trilha começarem.</li>
 <li>Deixa a <b>tela do jogo aberta</b> durante a live, sem trocar de app.</li>
 <li>Pronto! <b>Comentários e presentes comandam sozinhos</b> — você não precisa tocar em nada.</li>
@@ -2302,18 +2303,222 @@ function say(t){$('say').textContent=t;}
 function win(t,ms=5000){const w=$('win');w.style.display='grid';w.textContent=t;setTimeout(()=>w.style.display='none',ms);}
 
 
-/* ===== Ícones neon modernos (cards) ===== */
-const _ig=(id,a,b)=>`<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
-const ICONS={
-batalha:`<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Batalha de Times"><defs>${_ig('ib1','#25f4ee','#2563eb')}${_ig('ib2','#fe2c55','#a855f7')}</defs><circle cx="48" cy="48" r="40" fill="rgba(124,58,237,.16)" stroke="rgba(167,139,250,.55)" stroke-width="2"/><path d="M26 14 L62 58 L54 66 L20 26 Z" fill="url(#ib1)"/><path d="M70 14 L34 58 L42 66 L76 26 Z" fill="url(#ib2)"/><path d="M18 62 L34 78 M78 62 L62 78" stroke="#fde68a" stroke-width="7" stroke-linecap="round"/><circle cx="17" cy="80" r="5" fill="#f59e0b"/><circle cx="79" cy="80" r="5" fill="#f59e0b"/><path d="M48 30 L51 40 L61 40 L53 46 L56 56 L48 50 L40 56 L43 46 L35 40 L45 40Z" fill="#fff7cc"/></svg>`,
-concha:`<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Desafio da Concha"><defs>${_ig('ic1','#f9a8d4','#fe2c55')}${_ig('ic2','#25f4ee','#7c3aed')}</defs><path d="M48 84 C18 70 10 44 22 26 C32 11 48 8 48 8 C48 8 64 11 74 26 C86 44 78 70 48 84Z" fill="url(#ic1)"/><path d="M48 84 L48 14 M48 84 L28 22 M48 84 L68 22 M48 84 L16 44 M48 84 L80 44" stroke="rgba(255,255,255,.65)" stroke-width="3" stroke-linecap="round"/><path d="M22 70 C34 80 62 80 74 70 C70 86 26 86 22 70Z" fill="url(#ic2)"/><circle cx="48" cy="62" r="11" fill="#fff" stroke="#fde68a" stroke-width="3"/><circle cx="44" cy="58" r="3.5" fill="#bae6fd"/></svg>`,
-palavras:`<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Jogo das Palavras"><defs>${_ig('ip1','#25f4ee','#a855f7')}${_ig('ip2','#fe2c55','#f59e0b')}</defs><circle cx="48" cy="50" r="36" fill="rgba(14,10,44,.65)" stroke="url(#ip1)" stroke-width="5"/><path d="M48 50 L48 16 A34 34 0 0 1 77 33Z" fill="#fe2c55"/><path d="M48 50 L77 67 A34 34 0 0 1 48 84Z" fill="#f59e0b"/><path d="M48 50 L19 67 A34 34 0 0 1 19 33Z" fill="#25f4ee"/><path d="M48 50 L19 33 A34 34 0 0 1 48 16Z" fill="#a855f7"/><circle cx="48" cy="50" r="17" fill="#fff" stroke="#fde68a" stroke-width="3"/><text x="48" y="59" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="900" fill="#7c3aed">A</text><path d="M48 2 L57 16 L39 16Z" fill="url(#ip2)"/></svg>`,
-memoria:`<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Jogo da Memória"><defs>${_ig('im1','#25f4ee','#2563eb')}${_ig('im2','#a855f7','#fe2c55')}</defs><rect x="14" y="22" width="42" height="58" rx="9" transform="rotate(-10 35 51)" fill="url(#im1)" stroke="rgba(255,255,255,.75)" stroke-width="2.5"/><rect x="42" y="16" width="42" height="58" rx="9" transform="rotate(9 63 45)" fill="url(#im2)" stroke="rgba(255,255,255,.85)" stroke-width="2.5"/><text x="63" y="58" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="900" fill="#fff">?</text><path d="M34 38 L37 47 L46 47 L39 53 L41 62 L34 56 L27 62 L29 53 L22 47 L31 47Z" fill="#fff7cc"/></svg>`,
-rangers:`<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Memória Power Rangers"><defs>${_ig('ir1','#fe2c55','#7c3aed')}${_ig('ir2','#fde047','#f59e0b')}</defs><path d="M48 6 C70 6 82 22 82 44 C82 68 66 84 48 90 C30 84 14 68 14 44 C14 22 26 6 48 6Z" fill="url(#ir1)" stroke="rgba(255,255,255,.7)" stroke-width="2.5"/><path d="M22 40 C34 30 62 30 74 40 C70 52 60 57 48 57 C36 57 26 52 22 40Z" fill="#111827"/><path d="M27 41 C37 34 59 34 69 41 C65 48 57 51 48 51 C39 51 31 48 27 41Z" fill="#25f4ee" opacity=".9"/><path d="M53 54 L38 78 L47 78 L43 90 L62 64 L52 64Z" fill="url(#ir2)" stroke="#fff7cc" stroke-width="1.6"/></svg>`,
-velha:`<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Jogo da Velha"><defs>${_ig('iv1','#25f4ee','#a855f7')}</defs><rect x="10" y="10" width="76" height="76" rx="16" fill="rgba(14,10,44,.7)" stroke="url(#iv1)" stroke-width="4"/><path d="M35 14 L35 82 M61 14 L61 82 M14 35 L82 35 M14 61 L82 61" stroke="rgba(167,139,250,.75)" stroke-width="4" stroke-linecap="round"/><path d="M19 19 L31 31 M31 19 L19 31" stroke="#fe2c55" stroke-width="6" stroke-linecap="round"/><circle cx="73" cy="73" r="8" fill="none" stroke="#25f4ee" stroke-width="6"/><path d="M65 19 L77 31 M77 19 L65 31" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/></svg>`,
-guardiao:`<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Guardião da Orla"><defs>${_ig('ig1','#25f4ee','#2563eb')}${_ig('ig2','#a855f7','#fe2c55')}</defs><path d="M48 5 L80 16 V44 C80 68 66 83 48 91 C30 83 16 68 16 44 V16Z" fill="url(#ig1)" stroke="rgba(255,255,255,.8)" stroke-width="3"/><path d="M48 13 L72 21 V44 C72 62 61 75 48 82 C35 75 24 62 24 44 V21Z" fill="rgba(14,10,44,.45)"/><path d="M24 58 C34 48 42 66 52 56 C60 48 66 56 72 52 V66 C60 76 34 76 24 66Z" fill="url(#ig2)"/><path d="M48 24 L51.5 34 L62 34 L53.5 40.5 L56.5 51 L48 44.5 L39.5 51 L42.5 40.5 L34 34 L44.5 34Z" fill="#fff7cc"/></svg>`,
-misterio:`<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mistério do Sumiço"><defs>${_ig('ix1','#a855f7','#fe2c55')}${_ig('ix2','#25f4ee','#2563eb')}</defs><circle cx="42" cy="42" r="29" fill="rgba(37,244,238,.14)" stroke="url(#ix1)" stroke-width="7"/><path d="M63 63 L86 86" stroke="url(#ix2)" stroke-width="11" stroke-linecap="round"/><text x="42" y="57" text-anchor="middle" font-family="Arial,sans-serif" font-size="40" font-weight="900" fill="#fff">?</text><path d="M24 28 C30 20 42 17 50 21" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="4" stroke-linecap="round"/></svg>`
+/*ICONES_PREMIUM_START*/
+/* ===== Ícones premium dos jogos: mini-cenas SVG próprias, estilo app mobile =====
+   Conjunto coerente: mesmo molde (quadrado arredondado, gradiente vibrante,
+   brilho de vidro, sombra no chão, faíscas), cor e cena próprias por jogo. */
+const _sp=(x,y,s,c)=>`<path d="M${x} ${y-s} L${x+s*.28} ${y-s*.28} L${x+s} ${y} L${x+s*.28} ${y+s*.28} L${x} ${y+s} L${x-s*.28} ${y+s*.28} L${x-s} ${y} L${x-s*.28} ${y-s*.28}Z" fill="${c||'#fff7cc'}"/>`;
+const _ht=(x,y,s,c)=>`<path d="M${x} ${y+s*.85} C${x-s*1.15} ${y+s*.1} ${x-s*.95} ${y-s*.95} ${x} ${y-s*.3} C${x+s*.95} ${y-s*.95} ${x+s*1.15} ${y+s*.1} ${x} ${y+s*.85}Z" fill="${c}"/>`;
+const gi=(k,a,b,scene,label)=>`<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}"><defs><linearGradient id="gi${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><linearGradient id="gi${k}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect x="4" y="4" width="88" height="88" rx="23" fill="url(#gi${k})"/><circle cx="82" cy="14" r="17" fill="#fff" opacity=".14"/><circle cx="10" cy="86" r="14" fill="#000" opacity=".13"/>${_sp(15,17,5)}${_sp(83,74,4,'#fff')} <ellipse cx="48" cy="83" rx="25" ry="5.5" fill="#000" opacity=".22"/>${scene}<rect x="4" y="4" width="88" height="88" rx="23" fill="url(#gi${k}g)"/><rect x="4" y="4" width="88" height="88" rx="23" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/></svg>`;
+const GAME_ART={
+casamento:gi('casamento','#ff7eb6','#a855f7',`
+ <path d="M22 84 V46 C22 28 34 18 48 18 C62 18 74 28 74 46 V84" fill="none" stroke="#ffe9a8" stroke-width="5" stroke-linecap="round"/>
+ <circle cx="22" cy="46" r="4" fill="#fff"/><circle cx="74" cy="46" r="4" fill="#fff"/><circle cx="48" cy="18" r="4.5" fill="#fff"/>
+ <path d="M48 30 C36 38 33 58 31 76 L65 76 C63 58 60 38 48 30Z" fill="#fff" opacity=".88"/>
+ <ellipse cx="48" cy="72" rx="15" ry="11" fill="#7c3f21"/><ellipse cx="48" cy="59" rx="9.5" ry="8" fill="#96552c"/>
+ <circle cx="48" cy="45" r="10" fill="#b06a35"/>
+ <path d="M42 37 C37 29 31 27 27 28 M54 37 C59 29 65 27 69 28" fill="none" stroke="#5b2d14" stroke-width="3" stroke-linecap="round"/>
+ <circle cx="27" cy="28" r="3" fill="#5b2d14"/><circle cx="69" cy="28" r="3" fill="#5b2d14"/>
+ <path d="M39 38 C42 31 54 31 57 38 L55 47 C51 43 45 43 41 47Z" fill="#fff"/>
+ <circle cx="44.5" cy="45" r="1.8" fill="#2b1608"/><circle cx="51.5" cy="45" r="1.8" fill="#2b1608"/>
+ <path d="M44 50 C46.5 52.5 49.5 52.5 52 50" fill="none" stroke="#2b1608" stroke-width="2" stroke-linecap="round"/>
+ <circle cx="40" cy="49" r="2.6" fill="#ffb3c8"/><circle cx="56" cy="49" r="2.6" fill="#ffb3c8"/>
+ ${_ht(74,30,7,'#fe2c55')}${_ht(20,64,5,'#ffd1e3')}
+ <circle cx="66" cy="78" r="6" fill="none" stroke="#fde047" stroke-width="3.5"/><circle cx="76" cy="78" r="6" fill="none" stroke="#fbbf24" stroke-width="3.5"/>`,'Casamento da Formiga'),
+desenha:gi('desenha','#38bdf8','#7c3aed',`
+ <rect x="17" y="14" width="54" height="62" rx="6" transform="rotate(-5 44 45)" fill="#fff"/>
+ <path d="M28 58 L28 42 L44 30 L60 42 L60 58Z M40 58 V48 H49 V58" fill="none" stroke="#334155" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+ <circle cx="59" cy="27" r="5" fill="none" stroke="#f59e0b" stroke-width="3"/>
+ <path d="M24 68 C34 63 46 70 58 65" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+ <g transform="rotate(38 68 58)"><rect x="62" y="30" width="11" height="38" rx="2" fill="#fbbf24"/><rect x="62" y="30" width="11" height="7" fill="#f472b6"/><path d="M62 68 L67.5 80 L73 68Z" fill="#fde68a"/><path d="M65.5 75 L67.5 80 L69.5 75Z" fill="#334155"/></g>
+ ${_sp(80,20,5)}`,'Adivinhe o Desenho'),
+genio:gi('genio','#f59e0b','#b91c1c',`
+ <path d="M18 22 h9 v18 l-4.5-4L18 40Z" fill="#dc2626"/><path d="M69 22 h9 v18 l-4.5-4L69 40Z" fill="#dc2626"/>
+ <circle cx="22.5" cy="18" r="4" fill="#fde047"/><circle cx="73.5" cy="18" r="4" fill="#fde047"/>
+ <rect x="38" y="52" width="22" height="26" rx="3" transform="rotate(7 49 65)" fill="#fff"/>
+ <path d="M43 60 h13 M43 66 h10" stroke="#fe2c55" stroke-width="2.6" stroke-linecap="round"/>
+ <path d="M48 34 C32 24 16 34 18 50 C20 65 36 72 48 62 C60 72 76 65 78 50 C80 34 64 24 48 34Z" fill="#e8a34c"/>
+ <path d="M48 34 C38 27 25 30 21 41 C28 36 40 38 48 46 C56 38 68 36 75 41 C71 30 58 27 48 34Z" fill="#f6c177"/>
+ <path d="M48 46 C42 55 42 62 48 68 C54 62 54 55 48 46Z" fill="#c47b2d"/>
+ <circle cx="33" cy="48" r="2.4" fill="#a85f1c"/><circle cx="64" cy="48" r="2.4" fill="#a85f1c"/>
+ ${_sp(48,20,6)}`,'Mestre do Biscoito da Sorte'),
+gael:gi('gael','#38bdf8','#2563eb',`
+ <circle cx="74" cy="20" r="9" fill="#fde047"/>
+ <ellipse cx="22" cy="82" rx="30" ry="9" fill="#fde68a"/><path d="M6 70 C20 62 34 72 48 66" fill="none" stroke="#7dd3fc" stroke-width="5" stroke-linecap="round"/>
+ <path d="M28 42 L24 24 L42 34 M62 34 L76 24 L70 44" fill="#8b93a7" stroke="#6b7280" stroke-width="2" stroke-linejoin="round"/>
+ <path d="M31 38 L29 29 L39 35 M60 35 L70 29 L67 40" fill="#f9a8d4"/>
+ <ellipse cx="49" cy="56" rx="27" ry="24" fill="#9aa3b5"/>
+ <ellipse cx="49" cy="63" rx="16" ry="12" fill="#c3cad6"/>
+ <circle cx="39" cy="54" r="3.4" fill="#1f2937"/><circle cx="59" cy="54" r="3.4" fill="#1f2937"/>
+ <circle cx="40.2" cy="52.8" r="1.2" fill="#fff"/><circle cx="60.2" cy="52.8" r="1.2" fill="#fff"/>
+ <path d="M46 61 h6 l-3 3.4Z" fill="#f472b6"/><path d="M49 64.5 C46 67.5 42.5 67 40.5 65 M49 64.5 C52 67.5 55.5 67 57.5 65" fill="none" stroke="#4b5563" stroke-width="2.2" stroke-linecap="round"/>
+ <path d="M20 58 h12 M22 64 l11-2 M78 58 H66 M76 64 l-11-2" stroke="#e5e7eb" stroke-width="2.2" stroke-linecap="round"/>
+ <path d="M58 14 h24 a7 7 0 0 1 7 7 v9 a7 7 0 0 1-7 7 H70 l-8 7 v-7 h-4 a7 7 0 0 1-7-7 v-9 a7 7 0 0 1 7-7Z" fill="#fff"/>
+ <circle cx="62" cy="25.5" r="2.6" fill="#fe2c55"/><circle cx="70" cy="25.5" r="2.6" fill="#f59e0b"/><circle cx="78" cy="25.5" r="2.6" fill="#25f4ee"/>`,'Fala com o Gael'),
+batalha:gi('batalha','#2563eb','#7c3aed',`
+ <path d="M26 16 L66 62 M70 16 L30 62" stroke="#e5e7eb" stroke-width="6" stroke-linecap="round"/>
+ <path d="M20 60 l10 10 M76 60 L66 70" stroke="#fbbf24" stroke-width="7" stroke-linecap="round"/>
+ <path d="M33 24 L49 29 V47 C49 60 42 69 33 74 C24 69 17 60 17 47 V29Z" fill="#0ea5e9" stroke="#bae6fd" stroke-width="3"/>
+ <path d="M63 24 L79 29 V47 C79 60 72 69 63 74 C54 69 47 60 47 47 V29Z" fill="#fe2c55" stroke="#fecdd3" stroke-width="3"/>
+ <text x="33" y="58" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="900" fill="#fff">A</text>
+ <text x="63" y="58" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="900" fill="#fff">B</text>
+ ${_sp(48,20,6)}`,'Batalha de Times A x B'),
+concha:gi('concha','#fb923c','#fe2c55',`
+ <circle cx="76" cy="20" r="9" fill="#fef08a"/>
+ <path d="M8 74 C24 64 38 76 52 68 C66 60 80 70 90 64 V92 H8Z" fill="#fde68a"/>
+ <path d="M8 66 C22 58 34 68 48 61 C62 54 76 63 90 56" fill="none" stroke="#7dd3fc" stroke-width="6" stroke-linecap="round"/>
+ <path d="M48 76 C28 66 20 48 28 34 C35 22 48 19 48 19 C48 19 61 22 68 34 C76 48 68 66 48 76Z" fill="#f9a8d4"/>
+ <path d="M48 76 V24 M48 76 L33 30 M48 76 L63 30 M48 76 L25 46 M48 76 L71 46" stroke="#fff" stroke-opacity=".75" stroke-width="3" stroke-linecap="round"/>
+ <path d="M30 66 C40 74 56 74 66 66 C62 79 34 79 30 66Z" fill="#f472b6"/>
+ <circle cx="48" cy="58" r="9" fill="#fff" stroke="#fde68a" stroke-width="3"/><circle cx="45" cy="55" r="3" fill="#bae6fd"/>
+ <path d="M76 76 l2.4 5 5.4.7-4 3.8 1 5.4-4.8-2.6-4.8 2.6 1-5.4-4-3.8 5.4-.7Z" fill="#fb923c"/>`,'Desafio da Concha'),
+roda:gi('roda','#a855f7','#2563eb',`
+ <g font-family="Arial,sans-serif" font-weight="900" text-anchor="middle">
+ <rect x="13" y="30" width="24" height="32" rx="6" transform="rotate(-9 25 46)" fill="#fff"/><text x="25" y="54" font-size="21" fill="#7c3aed" transform="rotate(-9 25 46)">A</text>
+ <rect x="36" y="22" width="26" height="34" rx="6" fill="#fde047"/><text x="49" y="48" font-size="23" fill="#92400e">B</text>
+ <rect x="60" y="30" width="24" height="32" rx="6" transform="rotate(9 72 46)" fill="#fff"/><text x="72" y="54" font-size="21" fill="#fe2c55" transform="rotate(9 72 46)">C</text></g>
+ <rect x="24" y="64" width="20" height="20" rx="5" transform="rotate(6 34 74)" fill="#25f4ee"/>
+ <rect x="52" y="64" width="20" height="20" rx="5" transform="rotate(-6 62 74)" fill="#f472b6"/>
+ <text x="34" y="80" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="900" fill="#083344">?</text>
+ <text x="62" y="80" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="900" fill="#500724">!</text>
+ ${_sp(48,13,5)}`,'Jogo das Palavras'),
+memoria:gi('memoria','#7c3aed','#db2777',`
+ <rect x="14" y="24" width="36" height="50" rx="8" transform="rotate(-10 32 49)" fill="#312e81" stroke="#c4b5fd" stroke-width="3"/>
+ <rect x="46" y="18" width="36" height="50" rx="8" transform="rotate(9 64 43)" fill="#fff" stroke="#fde68a" stroke-width="3"/>
+ ${_sp(32,49,11,'#fde047')}
+ ${_ht(64,43,12,'#fe2c55')}
+ <rect x="30" y="62" width="36" height="20" rx="7" transform="rotate(-3 48 72)" fill="#25f4ee"/>
+ <text x="48" y="77" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="900" fill="#083344">PAR!</text>`,'Jogo da Memória'),
+rangers:gi('rangers','#dc2626','#7c3aed',`
+ <path d="M48 10 C68 10 80 25 80 45 C80 66 66 80 48 86 C30 80 16 66 16 45 C16 25 28 10 48 10Z" fill="#e11d48"/>
+ <path d="M48 10 C58 10 68 15 74 24 L48 34 L22 24 C28 15 38 10 48 10Z" fill="#f43f5e"/>
+ <path d="M23 42 C35 33 61 33 73 42 C69 54 59 59 48 59 C37 59 27 54 23 42Z" fill="#111827"/>
+ <path d="M28 43 C38 36 58 36 68 43 C64 50 56 53 48 53 C40 53 32 50 28 43Z" fill="#22d3ee"/>
+ <path d="M55 58 L39 82 L48 82 L44 92 L63 66 L53 66Z" fill="#fde047" stroke="#fff7cc" stroke-width="1.6" stroke-linejoin="round"/>
+ <path d="M30 68 C38 74 58 74 66 68" fill="none" stroke="#fecdd3" stroke-width="3" stroke-linecap="round"/>`,'Memória Power Rangers'),
+velha:gi('velha','#0f766e','#2563eb',`
+ <rect x="15" y="15" width="66" height="66" rx="14" fill="#0b1026" stroke="#67e8f9" stroke-width="3.5"/>
+ <path d="M37 18 V78 M59 18 V78 M18 37 H78 M18 59 H78" stroke="#a78bfa" stroke-width="4" stroke-linecap="round"/>
+ <path d="M21 21 L33 33 M33 21 L21 33" stroke="#fe2c55" stroke-width="6.5" stroke-linecap="round"/>
+ <circle cx="70" cy="70" r="8" fill="none" stroke="#25f4ee" stroke-width="6"/>
+ <circle cx="48" cy="48" r="8" fill="none" stroke="#fde047" stroke-width="5.5"/>
+ <path d="M64 21 L76 33 M76 21 L64 33" stroke="#f472b6" stroke-width="5" stroke-linecap="round" opacity=".85"/>`,'Jogo da Velha'),
+guardiao:gi('guardiao','#0891b2','#1d4ed8',`
+ <circle cx="74" cy="21" r="9" fill="#fef08a"/>
+ <path d="M48 8 L78 18 V44 C78 66 65 80 48 88 C31 80 18 66 18 44 V18Z" fill="#0ea5e9" stroke="#bae6fd" stroke-width="3.5"/>
+ <path d="M48 16 L70 23 V44 C70 61 60 72 48 79 C36 72 26 61 26 44 V23Z" fill="#075985"/>
+ <path d="M26 58 C34 49 41 65 49 56 C57 47 64 60 70 54 V68 C58 77 38 77 26 68Z" fill="#22d3ee"/>
+ <path d="M26 66 C36 59 44 71 53 64 C60 59 65 64 70 61" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>
+ ${_sp(48,36,10,'#fde047')}`,'Guardião da Orla'),
+misterio:gi('misterio','#312e81','#7c3aed',`
+ <circle cx="78" cy="19" r="9" fill="#fef9c3"/><circle cx="74" cy="16" r="8" fill="#312e81" opacity=".55"/>
+ <ellipse cx="30" cy="76" rx="7" ry="10" transform="rotate(-18 30 76)" fill="#c4b5fd" opacity=".8"/>
+ <ellipse cx="48" cy="82" rx="6" ry="9" transform="rotate(14 48 82)" fill="#c4b5fd" opacity=".55"/>
+ <circle cx="43" cy="43" r="27" fill="#bae6fd" fill-opacity=".28" stroke="#fbbf24" stroke-width="7"/>
+ <path d="M62 62 L84 84" stroke="#92400e" stroke-width="11" stroke-linecap="round"/>
+ <path d="M62 62 L84 84" stroke="#d97706" stroke-width="6" stroke-linecap="round"/>
+ <text x="43" y="58" text-anchor="middle" font-family="Arial,sans-serif" font-size="38" font-weight="900" fill="#fff">?</text>
+ <path d="M27 31 C32 24 41 21 48 23" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`,'Mistério do Sumiço'),
+taptap:gi('taptap','#f59e0b','#fe2c55',`
+ <circle cx="48" cy="56" r="27" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3.5"/>
+ <circle cx="48" cy="56" r="19" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3.5"/>
+ ${_ht(48,58,17,'#fff')}
+ ${_ht(48,58,12.5,'#fe2c55')}
+ <path d="M28 34 L24 16 L40 27 L48 12 L56 27 L72 16 L68 34Z" fill="#fde047" stroke="#f59e0b" stroke-width="2.5" stroke-linejoin="round"/>
+ <rect x="27" y="33" width="42" height="8" rx="4" fill="#fbbf24"/>
+ <circle cx="48" cy="37" r="3" fill="#fe2c55"/><circle cx="35" cy="37" r="2.4" fill="#25f4ee"/><circle cx="61" cy="37" r="2.4" fill="#a855f7"/>
+ <path d="M70 66 C78 72 80 80 78 88 L66 84 C64 77 66 70 70 66Z" fill="#fcd9b8"/>`,'Rei do Tap-Tap'),
+cidades:gi('cidades','#0369a1','#7c3aed',`
+ <rect x="13" y="42" width="17" height="42" rx="3" fill="#1e3a8a"/><rect x="33" y="26" width="21" height="58" rx="3" fill="#312e81"/><rect x="57" y="36" width="16" height="48" rx="3" fill="#155e75"/><rect x="74" y="50" width="13" height="34" rx="3" fill="#1e3a8a"/>
+ <g fill="#fde68a"><rect x="17" y="48" width="4" height="5"/><rect x="24" y="58" width="4" height="5"/><rect x="17" y="68" width="4" height="5"/><rect x="38" y="33" width="4.5" height="5.5"/><rect x="46" y="33" width="4.5" height="5.5"/><rect x="38" y="45" width="4.5" height="5.5"/><rect x="46" y="56" width="4.5" height="5.5"/><rect x="38" y="67" width="4.5" height="5.5"/><rect x="61" y="43" width="4" height="5"/><rect x="61" y="55" width="4" height="5"/><rect x="78" y="57" width="4" height="5"/></g>
+ <path d="M68 12 C59 12 53 18 53 26 C53 37 68 48 68 48 C68 48 83 37 83 26 C83 18 77 12 68 12Z" fill="#fe2c55"/>
+ <circle cx="68" cy="26" r="6" fill="#fff"/>
+ <path d="M10 84 H88" stroke="#67e8f9" stroke-width="4" stroke-linecap="round"/>`,'Batalha das Cidades'),
+quiz:gi('quiz','#7c3aed','#db2777',`
+ <path d="M20 14 h56 a10 10 0 0 1 10 10 v30 a10 10 0 0 1-10 10 H46 L30 78 V64 H20 a10 10 0 0 1-10-10 V24 a10 10 0 0 1 10-10Z" fill="#fff"/>
+ <text x="48" y="56" text-anchor="middle" font-family="Arial,sans-serif" font-size="44" font-weight="900" fill="#f59e0b">?</text>
+ <g font-family="Arial,sans-serif" font-size="12" font-weight="900" text-anchor="middle">
+ <circle cx="24" cy="80" r="10" fill="#fe2c55"/><text x="24" y="84.5" fill="#fff">A</text>
+ <circle cx="48" cy="82" r="10" fill="#25f4ee"/><text x="48" y="86.5" fill="#083344">B</text>
+ <circle cx="72" cy="80" r="10" fill="#fde047"/><text x="72" y="84.5" fill="#713f12">C</text></g>`,'Quiz Show'),
+torre:gi('torre','#0ea5e9','#7c3aed',`
+ <circle cx="18" cy="24" r="8" fill="#fff" opacity=".9"/><circle cx="80" cy="34" r="6.5" fill="#fff" opacity=".8"/>
+ <path d="M48 12 V30" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+ <path d="M48 12 L66 17 L48 23Z" fill="#fe2c55"/>
+ <path d="M38 32 L34 22 L44 28 M52 28 L62 22 L58 32" fill="#8b93a7"/>
+ <ellipse cx="48" cy="36" rx="13" ry="11" fill="#9aa3b5"/>
+ <circle cx="43.5" cy="35" r="1.9" fill="#1f2937"/><circle cx="52.5" cy="35" r="1.9" fill="#1f2937"/>
+ <path d="M46 39.5 h4 l-2 2.2Z" fill="#f472b6"/>
+ <rect x="34" y="47" width="28" height="11" rx="3" fill="#f472b6"/><rect x="30" y="58" width="36" height="11" rx="3" fill="#fbbf24"/><rect x="26" y="69" width="44" height="12" rx="3" fill="#22d3ee"/>
+ <path d="M40 52.5 h16 M37 63.5 h22 M34 75 h28" stroke="#fff" stroke-opacity=".65" stroke-width="2.6" stroke-linecap="round"/>`,'Torre dos 1.000 Andares'),
+corrida:gi('corrida','#2563eb','#06b6d4',`
+ <path d="M20 88 L38 18 M48 88 V18 M76 88 L58 18" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>
+ <path d="M12 80 H84" stroke="#fde047" stroke-width="5" stroke-dasharray="8 6" stroke-linecap="round"/>
+ <circle cx="34" cy="42" r="14" fill="#fe2c55"/><circle cx="62" cy="30" r="12" fill="#fde047"/><circle cx="55" cy="62" r="15" fill="#a855f7"/>
+ <circle cx="29" cy="39" r="2.2" fill="#fff"/><circle cx="39" cy="39" r="2.2" fill="#fff"/><path d="M29 46 C32 49 36 49 39 46" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+ <circle cx="58" cy="27" r="2" fill="#713f12"/><circle cx="66" cy="27" r="2" fill="#713f12"/><path d="M58 33 C60 35.5 64 35.5 66 33" fill="none" stroke="#713f12" stroke-width="2.2" stroke-linecap="round"/>
+ <circle cx="50" cy="59" r="2.3" fill="#fff"/><circle cx="60" cy="59" r="2.3" fill="#fff"/><path d="M50 66 C53 69 57 69 60 66" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+ <circle cx="34" cy="36" r="4.5" fill="#fff" opacity=".45"/><circle cx="55" cy="55" r="5" fill="#fff" opacity=".4"/>`,'Corrida das Bolinhas'),
+arena:gi('arena','#7c2d12','#db2777',`
+ <path d="M14 84 V38 h7 V30 h7 v8 h7 v46Z" fill="#0ea5e9"/><path d="M61 84 V38 h7 V30 h7 v8 h7 v46Z" fill="#f43f5e"/>
+ <path d="M24.5 30 V16 M71.5 30 V16" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+ <path d="M24.5 16 L38 20 L24.5 25Z" fill="#25f4ee"/><path d="M71.5 16 L58 20 L71.5 25Z" fill="#fda4af"/>
+ <rect x="21" y="52" width="8" height="13" rx="4" fill="#082f49"/><rect x="67" y="52" width="8" height="13" rx="4" fill="#500724"/>
+ <path d="M48 26 L52 58 L48 66 L44 58Z" fill="#e5e7eb"/>
+ <path d="M38 62 H58" stroke="#fbbf24" stroke-width="6" stroke-linecap="round"/>
+ <path d="M48 65 V78" stroke="#92400e" stroke-width="6" stroke-linecap="round"/><circle cx="48" cy="81" r="4" fill="#fde047"/>
+ ${_sp(48,18,5)}`,'Arena das Torres'),
+chefao:gi('chefao','#065f46','#7c3aed',`
+ <path d="M28 30 C20 20 14 18 10 20 C15 27 18 34 20 40 M68 30 C76 20 82 18 86 20 C81 27 78 34 76 40" fill="#fde68a"/>
+ <ellipse cx="48" cy="52" rx="29" ry="27" fill="#22c55e"/>
+ <ellipse cx="48" cy="64" rx="18" ry="13" fill="#bbf7d0"/>
+ <path d="M28 38 L42 44 M68 38 L54 44" stroke="#14532d" stroke-width="5" stroke-linecap="round"/>
+ <circle cx="37" cy="48" r="4.6" fill="#fef08a"/><circle cx="59" cy="48" r="4.6" fill="#fef08a"/>
+ <circle cx="37" cy="48" r="2.2" fill="#7f1d1d"/><circle cx="59" cy="48" r="2.2" fill="#7f1d1d"/>
+ <circle cx="42" cy="61" r="2.4" fill="#166534"/><circle cx="54" cy="61" r="2.4" fill="#166534"/>
+ <path d="M34 70 C41 77 55 77 62 70 L58 79 L52 73 L48 80 L44 73 L38 79Z" fill="#fff"/>
+ <path d="M74 66 C82 70 84 78 80 86 C75 80 72 74 74 66Z" fill="#fb923c"/><path d="M22 66 C14 70 12 78 16 86 C21 80 24 74 22 66Z" fill="#fb923c"/>`,'Chefão da Live'),
+stopgame:gi('stopgame','#dc2626','#7c3aed',`
+ <path d="M32 13 H64 L83 32 V64 L64 83 H32 L13 64 V32Z" fill="#e11d48" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+ <text x="48" y="57" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="900" letter-spacing="1" fill="#fff">STOP</text>
+ <rect x="66" y="8" width="22" height="22" rx="6" transform="rotate(10 77 19)" fill="#fde047"/>
+ <text x="77" y="25" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="900" fill="#713f12" transform="rotate(10 77 19)">A</text>
+ <path d="M18 82 C30 76 40 84 52 79" fill="none" stroke="#67e8f9" stroke-width="4" stroke-linecap="round"/>`,'Stop! Ao Vivo'),
+comilona:gi('comilona','#059669','#0ea5e9',`
+ <circle cx="24" cy="30" r="6" fill="#fde047"/><circle cx="78" cy="26" r="5" fill="#f472b6"/><circle cx="84" cy="52" r="4" fill="#fff"/><circle cx="18" cy="62" r="4.5" fill="#fda4af"/>
+ <path d="M48 22 A27 27 0 1 0 48 76 A27 27 0 1 0 48 22 M48 49 L76 34 A27 27 0 0 1 76 64Z" fill="#22c55e" fill-rule="evenodd"/>
+ <circle cx="40" cy="36" r="4" fill="#052e16"/><circle cx="41.4" cy="34.6" r="1.4" fill="#fff"/>
+ <circle cx="72" cy="49" r="6.5" fill="#fe2c55"/><circle cx="70" cy="46.5" r="2" fill="#fff" opacity=".8"/>
+ <path d="M30 66 C36 71 44 72 50 69" fill="none" stroke="#bbf7d0" stroke-width="3.4" stroke-linecap="round"/>`,'Arena Comilona'),
+pista:gi('pista','#db2777','#7c3aed',`
+ <path d="M48 8 V20" stroke="#e5e7eb" stroke-width="3.5"/>
+ <circle cx="48" cy="38" r="19" fill="#c4b5fd"/>
+ <path d="M29 38 H67 M48 19 V57 M35 24 C42 32 42 44 35 52 M61 24 C54 32 54 44 61 52" fill="none" stroke="#7c3aed" stroke-width="2.6"/>
+ <circle cx="41" cy="31" r="3.4" fill="#fff"/><circle cx="56" cy="45" r="2.8" fill="#fde047"/><circle cx="40" cy="47" r="2.4" fill="#25f4ee"/>
+ <path d="M14 84 L28 64 H68 L82 84Z" fill="#312e81"/>
+ <path d="M28 64 L36 84 M48 64 V84 M68 64 L60 84 M20 74 H76" stroke="#f472b6" stroke-width="2.6"/>
+ <text x="18" y="42" font-family="Arial,sans-serif" font-size="19" font-weight="900" fill="#fde047">♪</text>
+ <text x="70" y="58" font-family="Arial,sans-serif" font-size="16" font-weight="900" fill="#25f4ee">♫</text>
+ <path d="M28 30 L20 58 M68 30 L76 58" stroke="#fde047" stroke-opacity=".65" stroke-width="4" stroke-linecap="round"/>`,'Pista Neon'),
+roleta:gi('roleta','#7c3aed','#db2777',`
+ <circle cx="48" cy="50" r="33" fill="#fff"/>
+ <path d="M48 50 L48 17 A33 33 0 0 1 76.6 33.5Z" fill="#fe2c55"/><path d="M48 50 L76.6 33.5 A33 33 0 0 1 76.6 66.5Z" fill="#f59e0b"/>
+ <path d="M48 50 L76.6 66.5 A33 33 0 0 1 48 83Z" fill="#22c55e"/><path d="M48 50 L48 83 A33 33 0 0 1 19.4 66.5Z" fill="#0ea5e9"/>
+ <path d="M48 50 L19.4 66.5 A33 33 0 0 1 19.4 33.5Z" fill="#a855f7"/><path d="M48 50 L19.4 33.5 A33 33 0 0 1 48 17Z" fill="#f472b6"/>
+ <circle cx="48" cy="50" r="33" fill="none" stroke="#fde68a" stroke-width="4"/>
+ <circle cx="48" cy="50" r="12" fill="#fff" stroke="#f59e0b" stroke-width="3"/>
+ ${_sp(48,50,7,'#f59e0b')}
+ <path d="M48 6 L57 19 H39Z" fill="#fde047" stroke="#f59e0b" stroke-width="2" stroke-linejoin="round"/>`,'Roleta de Desafios do Mestre'),
+bolinhas:gi('bolinhas','#2563eb','#db2777',`
+ <g fill="#e0f2fe"><circle cx="28" cy="34" r="3"/><circle cx="48" cy="34" r="3"/><circle cx="68" cy="34" r="3"/><circle cx="38" cy="47" r="3"/><circle cx="58" cy="47" r="3"/><circle cx="28" cy="60" r="3"/><circle cx="48" cy="60" r="3"/><circle cx="68" cy="60" r="3"/></g>
+ <circle cx="48" cy="18" r="9" fill="#fde047"/><circle cx="45" cy="15" r="2.8" fill="#fff"/>
+ <circle cx="36" cy="44" r="7.5" fill="#fe2c55"/><circle cx="62" cy="56" r="7.5" fill="#22c55e"/>
+ <path d="M14 70 V86 M38 70 V86 M62 70 V86 M84 70 V86 M12 86 H86" stroke="#fde68a" stroke-width="4" stroke-linecap="round"/>
+ <g font-family="Arial,sans-serif" font-size="10.5" font-weight="900" text-anchor="middle"><text x="26" y="82" fill="#fff">10</text><text x="50" y="82" fill="#fde047">100</text><text x="73" y="82" fill="#fff">50</text></g>
+ <path d="M48 27 V31 M40 40 C36 42 34 44 34 47" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1 5"/>`,'Bolinhas da Sorte')
 };
+const ICONS={batalha:GAME_ART.batalha,concha:GAME_ART.concha,palavras:GAME_ART.roda,memoria:GAME_ART.memoria,rangers:GAME_ART.rangers,velha:GAME_ART.velha,guardiao:GAME_ART.guardiao,misterio:GAME_ART.misterio};
+/*ICONES_PREMIUM_END*/
 
 /* ===== 1. Batalha de Times ===== */
 const batalha={ico:'⚔️',art:ICONS.batalha,nome:'Batalha de Times A x B',desc:'Comenta A ou B, presente vira ponto',
@@ -6440,7 +6645,7 @@ const gael={
   }
  }
 };
-/* ===== Casamento da Barata: quem entra vira formiguinha, quem mais presenteia vira noivo/noiva ===== */
+/* ===== Casamento da Formiga: quem entra vira formiguinha, quem mais presenteia vira noivo/noiva ===== */
 const WED_SLOTS=(()=>{const slots=[];
  const rings=[[10,26,13,52],[16,37,20,54],[24,45,27,56],[22,49,35,58]];
  rings.forEach(([n,rx,ry,cy],ri)=>{for(let i=0;i<n;i++){
@@ -6451,7 +6656,7 @@ const WED_SLOTS=(()=>{const slots=[];
  return slots;})();
 const wedHash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%9973;return h;};
 const casamento={
- ico:'💒',nome:'Casamento da Barata',
+ ico:'💒',nome:'Casamento da Formiga',
  desc:'Quem entra vira formiguinha e quem mais presenteia vira noivo e noiva',
  how:'🐜 <b>Entre</b> e vire formiguinha · 💬 <b>Comente</b> que o balãozinho aparece na pista · 🎁 Quem <b>mais presentear</b> vira <b>NOIVO e NOIVA</b> 💒',
  start(){
@@ -6470,7 +6675,7 @@ const casamento={
  render(){
   $('stage').innerHTML=`<div class="wed-wrap"><div class="wed-scene" id="wedScene">
    <div class="wed-curtain l"></div><div class="wed-curtain r"></div>
-   <div class="wed-sign">💒 CASAMENTO DA BARATA</div>
+   <div class="wed-sign">💒 CASAMENTO DA FORMIGA</div>
    <div class="wed-rule">Entre e vire formiguinha 🐜 · Comente para falar 💬 · <b>Quem mais presentear vira NOIVO e NOIVA</b> 💒</div>
    <div class="wed-now" id="wedNow">🎵 Playlist da festa · toca na cena pra ligar</div>
    <div class="wed-lights">${['💡','✨','💖','✨','💡','✨','💖','✨','💡','✨','💖','✨','💡'].map(e=>`<i>${e}</i>`).join('')}</div>
@@ -6749,17 +6954,12 @@ const casamento={
   }
  }
 };
-/* ===== Ícones neon dos jogos novos ===== */
-const nxIcon=(emoji,c1,c2,id)=>`<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" role="img"><defs><linearGradient id="nx${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><circle cx="48" cy="48" r="41" fill="rgba(14,10,44,.66)" stroke="url(#nx${id})" stroke-width="3.5"/><circle cx="48" cy="48" r="34" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.5" stroke-dasharray="4 6"/><path d="M48 5 L51 14 L60 14 L53 19 L55.5 28 L48 22.5 L40.5 28 L43 19 L36 14 L45 14Z" fill="#fff7cc"/><text x="48" y="66" text-anchor="middle" font-size="40">${emoji}</text><path d="M18 78 C32 88 64 88 78 78" fill="none" stroke="url(#nx${id})" stroke-width="4" stroke-linecap="round"/></svg>`;
-const NX_ART={taptap:nxIcon('👑','#ffd166','#fe2c55','a'),cidades:nxIcon('🏙️','#25f4ee','#2563eb','b'),
-quiz:nxIcon('🧠','#a855f7','#fe2c55','c'),torre:nxIcon('🗼','#25f4ee','#a855f7','d'),
-corrida:nxIcon('🔮','#7c3aed','#25f4ee','e'),arena:nxIcon('⚔️','#fe2c55','#f59e0b','f'),
-chefao:nxIcon('🐲','#2ee6a8','#7c3aed','g'),desenha:nxIcon('🎨','#f9a8d4','#25f4ee','h'),
-stopgame:nxIcon('🛑','#fe2c55','#7c3aed','i'),comilona:nxIcon('🟢','#2ee6a8','#25f4ee','j'),
-pista:nxIcon('💃','#fe2c55','#a855f7','k'),roleta:nxIcon('🎡','#ffd166','#a855f7','l'),
-bolinhas:nxIcon('🎯','#25f4ee','#fe2c55','m'),gael:nxIcon('💬','#38bdf8','#fe2c55','n'),
-casamento:nxIcon('💒','#f9a8d4','#f59e0b','o')};
-[taptap,cidades,quiz,torre,corrida,arena,chefao,desenha,stopgame,comilona,pista,roleta,bolinhas,gael,casamento]
+/* ===== Ícones premium: aplica nos jogos novos + Mestre ===== */
+const NX_ART={taptap:GAME_ART.taptap,cidades:GAME_ART.cidades,quiz:GAME_ART.quiz,torre:GAME_ART.torre,
+corrida:GAME_ART.corrida,arena:GAME_ART.arena,chefao:GAME_ART.chefao,desenha:GAME_ART.desenha,
+stopgame:GAME_ART.stopgame,comilona:GAME_ART.comilona,pista:GAME_ART.pista,roleta:GAME_ART.roleta,
+bolinhas:GAME_ART.bolinhas,gael:GAME_ART.gael,casamento:GAME_ART.casamento,genio:GAME_ART.genio};
+[taptap,cidades,quiz,torre,corrida,arena,chefao,desenha,stopgame,comilona,pista,roleta,bolinhas,gael,casamento,genio]
  .forEach(g=>{const k=Object.keys(NX_ART).find(x=>eval(x)===g);if(k)g.art=NX_ART[k];});
 /* voz do quiz reaproveita a voz do Mestre, sem balão do Mestre */
 window.quizSpeak=t=>{try{genieSpeak(t,false);}catch(e){}};
@@ -6807,6 +7007,7 @@ $('menu').innerHTML=GAMES.map((g,i)=>`<div class="card${DESTAQUE_GAMES.has(g)?' 
 /* ===== PRO: conta real no servidor; sem demo público (teste só Pro/admin) ===== */
 const GAME_IDS=['casamento','desenha','genio','gael','batalha','concha','roda','memoria','rangers','velha','guardiao','misterio','taptap','cidades','quiz','torre','corrida','arena','chefao','stopgame','comilona','pista','roleta','bolinhas'];
 const gameId=g=>GAME_IDS[GAMES.indexOf(g)]||'';
+document.querySelectorAll('.destaque-chip').forEach(ch=>{const g=GAMES[GAME_IDS.indexOf(ch.dataset.jogo)];const ic=ch.querySelector('.dc-ic');if(g&&ic)ic.innerHTML=g.art||g.ico;});
 let accountUser=null,pendingProGame=null,proPayMethod='Pix';
 let paymentActive=null;
 const isPro=()=>!!(accountUser&&(accountUser.admin||accountUser.pro)&&accountUser.status!=='bloqueado');
@@ -7209,7 +7410,7 @@ window.addEventListener('interlive-account-changed',async()=>{
  if($id('cardTutorial'))$id('cardTutorial').onclick=function(){var t=$id('tutorialBtn');if(t)t.click();};
  if($id('cardPro'))$id('cardPro').onclick=function(){abrirDestaque();};
  document.querySelectorAll('.destaque-chip').forEach(function(ch){ch.onclick=function(){
-   var alvo=ch.getAttribute('data-jogo')==='casamento'?'Casamento da Barata':'Adivinhe o Desenho';
+   var alvo=ch.getAttribute('data-jogo')==='casamento'?'Casamento da Formiga':'Adivinhe o Desenho';
    var cards=document.querySelectorAll('#menu .card');
    for(var i=0;i<cards.length;i++){var b=cards[i].querySelector('b');
      if(b&&b.textContent.trim()===alvo){cards[i].click();return;}}
