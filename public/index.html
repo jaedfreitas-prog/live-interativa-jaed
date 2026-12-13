@@ -2282,7 +2282,139 @@ body.in-game .hero,body.in-game .stats3,body.in-game .home-card,body.in-game .se
 .destaque-chip.al-chip .dc-ic svg{width:72px;height:72px}
 .destaque-chip.al-chip b{font-size:19px}
 @media(max-width:380px){.al-titulo{font-size:13px}.al-ranking{min-width:31%}.al-balcao{width:78%}}
+
+/* ===== Corrida Insana: siga para entrar, curtida acelera, presente dá turbo ===== */
+.ci-wrap{width:100%;max-width:460px}
+.ci-scene{position:relative;width:100%;height:min(64dvh,580px);min-height:470px;border-radius:24px;overflow:hidden;cursor:pointer;
+ background:#39b54a;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55),0 14px 34px rgba(10,40,20,.5);color:#fff;
+ font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.ci-scene *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.ci-grass{position:absolute;inset:0;background:
+ radial-gradient(circle at 6% 18%,#fff 0 4px,transparent 5px),
+ radial-gradient(circle at 94% 30%,#ffd93d 0 4px,transparent 5px),
+ radial-gradient(circle at 5% 55%,#ff8fab 0 4px,transparent 5px),
+ radial-gradient(circle at 95% 68%,#fff 0 4px,transparent 5px),
+ radial-gradient(circle at 7% 84%,#ffd93d 0 4px,transparent 5px),
+ radial-gradient(circle at 93% 90%,#ff8fab 0 4px,transparent 5px),
+ linear-gradient(90deg,#2e9e44,#43c95c 14%,#43c95c 86%,#2e9e44)}
+.ci-track{position:absolute;top:0;bottom:0;left:13%;right:13%;overflow:hidden;
+ background:linear-gradient(90deg,#5b6b82,#71839e 12%,#7d90ab 50%,#71839e 88%,#5b6b82)}
+.ci-track::before,.ci-track::after{content:'';position:absolute;top:0;bottom:0;width:13px;z-index:2;
+ background:repeating-linear-gradient(180deg,#e63946 0 32px,#fff 32px 64px);animation:ciZebra .45s linear infinite}
+.ci-track::before{left:0}.ci-track::after{right:0}
+@keyframes ciZebra{to{background-position:0 64px}}
+.ci-lane{position:absolute;top:0;bottom:0;width:5px;border-radius:3px;z-index:1;
+ background:repeating-linear-gradient(180deg,rgba(255,255,255,.92) 0 44px,transparent 44px 88px);animation:ciLane .38s linear infinite}
+@keyframes ciLane{to{background-position:0 88px}}
+.ci-speed{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.32;
+ background:repeating-linear-gradient(180deg,transparent 0 86px,rgba(255,255,255,.25) 86px 92px,transparent 92px 172px);
+ animation:ciLane .22s linear infinite}
+.ci-hud{position:absolute;top:0;left:0;right:0;z-index:30;padding:8px 10px 0;pointer-events:none}
+.ci-titleRow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ci-title{font-size:clamp(15px,4.4vw,21px);padding-left:2px;font-weight:900;color:#fff;letter-spacing:.5px;
+ text-shadow:0 2px 0 #b91c1c,0 4px 10px rgba(0,0,0,.55);transform:rotate(-1.5deg);white-space:nowrap}
+.ci-timer{background:rgba(10,14,34,.92);border:3px solid #fbbf24;border-radius:999px;color:#fff;font-weight:900;
+ font-size:clamp(20px,6vw,28px);padding:2px 18px 4px;box-shadow:0 4px 14px rgba(0,0,0,.45);font-variant-numeric:tabular-nums}
+.ci-timer.urgent{border-color:#ef4444;color:#fca5a5;animation:ciPulse .5s ease-in-out infinite alternate}
+@keyframes ciPulse{from{transform:scale(1)}to{transform:scale(1.07)}}
+.ci-rank{display:flex;gap:6px;margin-top:7px;min-height:44px}
+.ci-rankCard{flex:1 1 0;max-width:calc((100% - 12px)/3);display:flex;align-items:center;gap:6px;background:rgba(10,14,34,.88);border:2px solid rgba(255,255,255,.25);
+ border-radius:14px;padding:4px 5px;color:#fff;min-width:0;box-shadow:0 3px 10px rgba(0,0,0,.4)}
+.ci-rankCard.first{border-color:#fbbf24;background:linear-gradient(180deg,rgba(120,80,0,.92),rgba(10,14,34,.92))}
+.ci-rankCard .ci-medal{font-size:14px}
+.ci-rankCard .nx-av{width:26px!important;height:26px!important;border:2px solid #fff;flex:none}
+.ci-rankCard .nx-av i{font-size:14px}
+.ci-rankCard .ci-rname{font-weight:800;font-size:clamp(11px,3.2vw,14px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ci-rankCard .ci-rcoins{font-size:clamp(10px,3vw,12px);color:#fde68a;font-weight:800;white-space:nowrap}
+.ci-rankEmpty{flex:1;display:flex;align-items:center;justify-content:center;background:rgba(10,14,34,.82);
+ border:2px dashed rgba(251,191,36,.6);border-radius:14px;font-weight:800;font-size:clamp(11px,3.4vw,14px);color:#fde68a;padding:4px 8px;text-align:center}
+.ci-banner{margin-top:7px;background:linear-gradient(90deg,#f59e0b,#facc15,#f59e0b);color:#451a03;border-radius:14px;
+ text-align:center;font-weight:900;font-size:clamp(15px,4.6vw,20px);padding:7px 8px;border:3px solid #fff7cc;
+ box-shadow:0 4px 16px rgba(0,0,0,.45);animation:ciBannerGlow 1.1s ease-in-out infinite alternate}
+.ci-banner small{display:block;font-size:clamp(11px,3.4vw,14px);font-weight:800}
+@keyframes ciBannerGlow{from{transform:scale(1)}to{transform:scale(1.02)}}
+.ci-subRow{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:6px}
+.ci-pill{background:rgba(10,14,34,.88);color:#fff;font-weight:800;font-size:clamp(11px,3.4vw,14px);
+ border-radius:999px;padding:4px 12px;border:2px solid rgba(255,255,255,.3);white-space:nowrap}
+.ci-pill.ci-how{color:#fde68a}
+.ci-pill.ci-online{border-color:rgba(57,224,122,.65);font-size:clamp(10.5px,3.2vw,13px);padding:4px 10px}
+.ci-pill.ci-online i{display:inline-block;width:.6em;height:.6em;border-radius:50%;background:#39e07a;margin-right:.35em;animation:ciOnlinePulsa 1.2s infinite}
+@keyframes ciOnlinePulsa{50%{opacity:.35}}
+.ci-cars{position:absolute;inset:0;z-index:10}
+.ci-car{position:absolute;width:16.5%;max-width:74px;transform:translate(-50%,-50%);will-change:left,top;
+ filter:drop-shadow(0 8px 8px rgba(0,0,0,.35));pointer-events:none}
+.ci-car .ci-plate{position:absolute;left:50%;bottom:calc(100% + 3px);transform:translateX(-50%);display:flex;align-items:center;gap:4px;
+ background:rgba(10,14,34,.9);border:2px solid rgba(255,255,255,.55);border-radius:999px;padding:2px 8px 2px 3px;color:#fff;white-space:nowrap;z-index:5}
+.ci-car.leader .ci-plate{border-color:#fbbf24;background:linear-gradient(180deg,rgba(146,96,0,.95),rgba(10,14,34,.95))}
+.ci-car .ci-pos{font-weight:900;font-size:clamp(11px,3.4vw,15px);color:#fde68a}
+.ci-car .ci-plate .nx-av{width:22px!important;height:22px!important;border:1.5px solid #fff;flex:none}
+.ci-car .ci-plate .nx-av i{font-size:11px}
+.ci-car .ci-cname{font-weight:800;font-size:clamp(9.5px,2.9vw,12px);max-width:60px;overflow:hidden;text-overflow:ellipsis}
+.ci-car svg{display:block;width:100%;height:auto;overflow:visible}
+.ci-car .ci-bob{animation:ciBob .28s ease-in-out infinite alternate}
+@keyframes ciBob{from{transform:translateY(0) rotate(-.6deg)}to{transform:translateY(-3px) rotate(.6deg)}}
+.ci-flames{position:absolute;left:50%;top:96%;transform:translateX(-50%);width:86%;height:calc(56px*var(--flame,1));
+ pointer-events:none;opacity:0;transition:opacity .15s;z-index:-1}
+.ci-car.turbo .ci-flames{opacity:1}
+.ci-flames i{position:absolute;bottom:0;width:26%;height:100%;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;
+ background:linear-gradient(180deg,#fff7cc,#facc15 30%,#f97316 62%,#dc2626 88%,transparent);transform-origin:top center;
+ animation:ciFlick .12s ease-in-out infinite alternate;filter:blur(.4px)}
+.ci-flames i:nth-child(1){left:6%}.ci-flames i:nth-child(2){left:37%;height:118%;animation-delay:.05s}
+.ci-flames i:nth-child(3){right:6%;animation-delay:.09s}
+@keyframes ciFlick{from{transform:scaleY(.72) scaleX(.9)}to{transform:scaleY(1.12) scaleX(1.08)}}
+.ci-car.super .ci-flames{width:112%}
+.ci-car.gold .ci-flames i{background:linear-gradient(180deg,#ffffff,#fef08a 28%,#facc15 55%,#f59e0b 82%,transparent)}
+.ci-car.gold svg{filter:drop-shadow(0 0 14px rgba(250,204,21,.95))}
+.ci-smoke{position:absolute;left:50%;top:100%;transform:translateX(-50%);font-size:20px;opacity:0;pointer-events:none}
+.ci-car.turbo .ci-smoke{opacity:.9;animation:ciSmoke .5s linear infinite}
+@keyframes ciSmoke{from{transform:translate(-50%,0) scale(.7)}to{transform:translate(-50%,26px) scale(1.3);opacity:0}}
+.ci-bubble{position:absolute;left:50%;bottom:calc(100% + 34px);transform:translateX(-50%) scale(.8);background:#fff;color:#111827;
+ font-weight:700;font-size:12px;border-radius:12px;padding:4px 9px;white-space:nowrap;max-width:170px;overflow:hidden;text-overflow:ellipsis;
+ opacity:0;transition:.18s;z-index:6;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.ci-bubble.show{opacity:1;transform:translateX(-50%) scale(1)}
+.ci-fx{position:absolute;z-index:20;font-size:20px;pointer-events:none;animation:ciFxUp 1.15s ease-out forwards}
+@keyframes ciFxUp{to{transform:translateY(-110px) scale(1.35) rotate(12deg);opacity:0}}
+.ci-super{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%) scale(.6) rotate(-3deg);z-index:40;width:92%;
+ background:linear-gradient(180deg,#ef4444,#b91c1c);border:4px solid #fde68a;border-radius:22px;color:#fff;text-align:center;
+ padding:14px 10px;opacity:0;pointer-events:none;box-shadow:0 14px 40px rgba(0,0,0,.55);transition:.22s cubic-bezier(.2,1.6,.4,1)}
+.ci-super.show{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-3deg)}
+.ci-super.gold{background:linear-gradient(180deg,#f59e0b,#b45309);border-color:#fff7cc;
+ box-shadow:0 14px 46px rgba(245,158,11,.75),0 0 34px rgba(250,204,21,.8)}
+.ci-super .ci-big{font-size:clamp(30px,9.5vw,44px);font-weight:900;letter-spacing:1px;text-shadow:0 3px 0 rgba(0,0,0,.35);line-height:1.05}
+.ci-super.gold .ci-big{font-size:clamp(27px,8.6vw,40px)}
+.ci-super .ci-who{display:flex;align-items:center;justify-content:center;gap:8px;font-size:clamp(16px,5vw,22px);font-weight:900;margin-top:4px}
+.ci-super .ci-who .nx-av{width:38px!important;height:38px!important;border:2.5px solid #fff}
+.ci-super .ci-who .nx-av i{font-size:17px}
+.ci-toast{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:35;background:rgba(10,14,34,.92);color:#fff;
+ font-weight:800;font-size:clamp(12px,3.8vw,16px);border:2px solid #fbbf24;border-radius:999px;padding:6px 16px;
+ opacity:0;transition:.2s;white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.ci-toast.show{opacity:1}
+.ci-countdown{position:absolute;inset:0;z-index:50;display:none;align-items:center;justify-content:center;pointer-events:none}
+.ci-countdown span{font-size:104px;font-weight:900;color:#fff;text-shadow:0 6px 0 #b91c1c,0 12px 34px rgba(0,0,0,.6);
+ animation:ciZoom .55s cubic-bezier(.2,1.6,.4,1)}
+@keyframes ciZoom{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+.ci-podium{position:absolute;inset:0;z-index:55;display:none;flex-direction:column;align-items:center;justify-content:center;
+ background:rgba(8,10,28,.72);color:#fff;text-align:center;padding:20px}
+.ci-podium h2{font-size:clamp(28px,8.5vw,40px);font-weight:900;color:#fde68a;text-shadow:0 3px 0 #92400e;margin:0}
+.ci-steps{display:flex;align-items:flex-end;gap:10px;margin-top:22px;width:100%;justify-content:center}
+.ci-step{width:29%;border-radius:16px 16px 0 0;padding:12px 4px 16px;color:#111827;font-weight:900}
+.ci-step .nx-av{margin:0 auto 6px;width:52px!important;height:52px!important;border:3px solid #fff}
+.ci-step .nx-av i{font-size:22px}
+.ci-step .ci-pname{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ci-step .ci-pcoins{font-size:13px}
+.ci-step.s1{height:190px;background:linear-gradient(180deg,#fde68a,#f59e0b)}
+.ci-step.s2{height:150px;background:linear-gradient(180deg,#f3f4f6,#9ca3af)}
+.ci-step.s3{height:122px;background:linear-gradient(180deg,#fdba74,#c2703d)}
+.ci-podium p{margin-top:18px;font-weight:800;font-size:16px}
+.ci-confetti{position:absolute;top:-14px;z-index:56;width:10px;height:16px;border-radius:2px;pointer-events:none;animation:ciFall linear forwards}
+@keyframes ciFall{to{transform:translateY(640px) rotate(720deg);opacity:.7}}
+.card.ci-card{background:linear-gradient(165deg,rgba(185,28,28,.5),rgba(10,14,34,.94) 48%,rgba(245,158,11,.34) 86%)!important;
+ border:2px solid rgba(251,191,36,.8)!important;
+ box-shadow:0 0 24px rgba(239,68,68,.45),0 0 16px rgba(251,191,36,.4),0 12px 26px rgba(0,0,0,.5)!important}
+.card.ci-card .ico svg{filter:drop-shadow(0 8px 16px rgba(0,0,0,.5)) drop-shadow(0 0 12px rgba(239,68,68,.6))}
+@media(max-width:380px){.ci-title{font-size:14px}.ci-pill.ci-how{display:none}.ci-car{width:17.5%}}
 </style></head><body>
+
 <div id="authGate"><div class="auth-in"><button id="authClose" type="button">⬅ Voltar</button>
   <div class="auth-brand"><img src="/icons/icon-512.png" alt="Logo InterLive"><h1>InterLive</h1><p>Quem comanda é quem está assistindo ✨</p></div>
   <div class="auth-card">
@@ -2314,7 +2446,7 @@ body.in-game .hero,body.in-game .stats3,body.in-game .home-card,body.in-game .se
   <p class="pro-sub">Libere todos os jogos da plataforma e faça lives ainda mais interativas.</p>
   <div class="pro-price">R$ 9,90<small>/mês</small></div>
   <div class="pro-benefits">
-    <div>👑 <b>Todos os 25 jogos</b> liberados na plataforma</div>
+    <div>👑 <b>Todos os 26 jogos</b> liberados na plataforma</div>
     <div>🥠 <b>Mestre do Biscoito da Sorte</b> com voz e desejos</div>
     <div>🔤 <b>Jogo das Palavras</b>, Batalha de Times e muito mais</div>
     <div>✨ Novos recursos Pro conforme a plataforma crescer</div>
@@ -2364,7 +2496,7 @@ body.in-game .hero,body.in-game .stats3,body.in-game .home-card,body.in-game .se
     <div id="pixSuccess">
       <div class="big">🎉</div>
       <h3>Pagamento confirmado! Pro liberado 🎉</h3>
-      <p class="pix-inst">Status do pedido: <b>Confirmado ✅</b><br>Todos os 25 jogos estão liberados para você. Boas lives! 👑</p>
+      <p class="pix-inst">Status do pedido: <b>Confirmado ✅</b><br>Todos os 26 jogos estão liberados para você. Boas lives! 👑</p>
       <button id="pixEnter" type="button">Entrar e jogar 👑</button>
     </div>
    </div>
@@ -2398,7 +2530,7 @@ body.in-game .hero,body.in-game .stats3,body.in-game .home-card,body.in-game .se
 </div>
 <div class="home-card pro" id="cardPro" role="button" tabindex="0">
  <div class="hc-ic">👑</div>
- <div><b>Assine o InterLive Pro · R$ 9,90/mês</b><span>25 jogos ao vivo, animações em tela cheia, ações ilimitadas</span></div>
+ <div><b>Assine o InterLive Pro · R$ 9,90/mês</b><span>26 jogos ao vivo, animações em tela cheia, ações ilimitadas</span></div>
  <div class="seta">›</div>
 </div>
 <div id="bar"><input id="user" placeholder="Seu @ do TikTok" autocomplete="off" autocapitalize="none"><button id="go">Conectar</button></div>
@@ -2545,6 +2677,36 @@ desenha:gi('desenha','#38bdf8','#7c3aed',`
  <path d="M24 68 C34 63 46 70 58 65" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
  <g transform="rotate(38 68 58)"><rect x="62" y="30" width="11" height="38" rx="2" fill="#fbbf24"/><rect x="62" y="30" width="11" height="7" fill="#f472b6"/><path d="M62 68 L67.5 80 L73 68Z" fill="#fde68a"/><path d="M65.5 75 L67.5 80 L69.5 75Z" fill="#334155"/></g>
  ${_sp(80,20,5)}`,'Adivinhe o Desenho'),
+'corrida-insana':gi('corrida-insana','#22c55e','#14532d',`
+ <path d="M30 4 H66 L78 92 H18Z" fill="#64748b"/>
+ <path d="M30 4 L18 92 M66 4 L78 92" stroke="#e63946" stroke-width="5" stroke-dasharray="7 6"/>
+ <path d="M48 8 V88" stroke="#fff" stroke-width="4" stroke-dasharray="9 8" stroke-linecap="round"/>
+ <g><rect x="6" y="10" width="22" height="15" rx="2" fill="#fff" transform="rotate(-8 17 17)"/>
+  <path d="M6 10 h5.5 v5 H6z M17 10 h5.5 v5H17z M11.5 15 h5.5v5h-5.5z M22.5 15H28v5h-5.5z M6 20h5.5v5H6z M17 20h5.5v5H17z" fill="#1f2430" transform="rotate(-8 17 17)"/>
+  <path d="M8 24 L4 44" stroke="#92400e" stroke-width="3.4" stroke-linecap="round"/></g>
+ <g>
+  <path d="M38 96 Q34 82 40 74 Q42 86 46 78 Q48 88 52 80 Q56 90 54 96Z" fill="#f97316"/>
+  <path d="M42 96 Q41 86 46 81 Q47 89 50 84 Q52 91 50 96Z" fill="#facc15"/>
+  <rect x="30" y="42" width="7" height="14" rx="3" fill="#1f2430"/><rect x="59" y="42" width="7" height="14" rx="3" fill="#1f2430"/>
+  <rect x="30" y="68" width="7" height="15" rx="3" fill="#1f2430"/><rect x="59" y="68" width="7" height="15" rx="3" fill="#1f2430"/>
+  <path d="M48 30 Q62 32 63 48 L64 72 Q64 82 56 83 L40 83 Q32 82 32 72 L33 48 Q34 32 48 30Z" fill="#e63946"/>
+  <path d="M48 30 Q54 31 56 38 L56 83 L40 83 L40 38 Q42 31 48 30Z" fill="rgba(255,255,255,.3)"/>
+  <ellipse cx="48" cy="57" rx="10" ry="13" fill="#16233f"/>
+  <ellipse cx="48" cy="54" rx="7.5" ry="9" fill="#7dd3fc"/>
+  <circle cx="39" cy="39" r="3.6" fill="#fef9c3" stroke="#f59e0b" stroke-width="1.6"/>
+  <circle cx="57" cy="39" r="3.6" fill="#fef9c3" stroke="#f59e0b" stroke-width="1.6"/>
+ </g>
+ <g opacity=".95">
+  <path d="M70 88 Q67 78 71 72 Q73 80 76 75 Q78 82 77 88Z" fill="#f97316"/>
+  <path d="M76 52 Q86 54 86 64 L86 78 Q86 84 80 84 L72 84 Q67 84 67 78 L67 64 Q67 54 76 52Z" fill="#3a86ff"/>
+  <ellipse cx="76.5" cy="68" rx="6" ry="8" fill="#16233f"/><ellipse cx="76.5" cy="66" rx="4.4" ry="5.6" fill="#7dd3fc"/>
+ </g>
+ <g opacity=".95">
+  <path d="M14 80 Q11 71 15 66 Q17 73 19 69 Q21 75 20 80Z" fill="#f97316"/>
+  <path d="M20 46 Q29 48 29 57 L29 70 Q29 75 24 75 L16 75 Q12 75 12 70 L12 57 Q12 48 20 46Z" fill="#ffbe0b"/>
+  <ellipse cx="20.5" cy="60" rx="5" ry="7" fill="#16233f"/><ellipse cx="20.5" cy="58" rx="3.8" ry="4.8" fill="#7dd3fc"/>
+ </g>
+ ${_sp(86,22,5)}${_ht(88,44,4.5,'#fe2c55')}`,'Corrida Insana'),
 genio:gi('genio','#f59e0b','#b91c1c',`
  <path d="M18 22 h9 v18 l-4.5-4L18 40Z" fill="#dc2626"/><path d="M69 22 h9 v18 l-4.5-4L69 40Z" fill="#dc2626"/>
  <circle cx="22.5" cy="18" r="4" fill="#fde047"/><circle cx="73.5" cy="18" r="4" fill="#fde047"/>
@@ -7636,6 +7798,554 @@ const alistamento={
   }
  }
 };
+/* ===== Corrida Insana: siga para entrar, curtida acelera, presente dá turbo proporcional ===== */
+const CI_CORES=['#e63946','#2ec4b6','#ffbe0b','#fb5607','#3a86ff','#8338ec','#ff006e','#06d6a0','#ef476f','#118ab2','#f472b6','#22c55e'];
+const CI_PLAYLIST=[
+ {name:'Largada Insana',step:195,loops:3,wave:'square',vol:.07,bassEvery:2,
+  mel:'A4 A4 C5 E5 A5 G5 E5 C5 D5 D5 F5 A5 G5 E5 D5 B4 A4 A4 C5 E5 A5 G5 E5 D5 E5 G5 A5 G5 E5 D5 C5 -',
+  bass:'A3 E3 A3 E3 F3 C3 G3 B3 A3 E3 F3 G3 A3 E3 A3 E3',drums:'K.HSK.HSK.HSK.HS'},
+ {name:'Turbo na Pista',step:180,loops:3,wave:'sawtooth',vol:.05,bassEvery:2,
+  mel:'E5 E5 G5 A5 G5 E5 D5 E5 G5 A5 C6 A5 G5 E5 D5 B4 E5 E5 G5 A5 C6 B5 A5 G5 F5 E5 D5 B4 C5 - D5 E5',
+  bass:'A3 E3 F3 G3 A3 E3 D3 B3 A3 E3 F3 G3 A3 E3 A3 E3',drums:'KHHHKHHHKHHHKHHS'},
+ {name:'Volta da Vitória',step:215,loops:3,wave:'triangle',vol:.11,bassEvery:2,
+  mel:'C5 E5 G5 C6 B5 G5 A5 G5 F5 A5 G5 E5 D5 F5 E5 C5 C5 E5 G5 C6 D6 B5 G5 A5 F5 E5 D5 B4 C5 - G4 C5',
+  bass:'C3 G3 F3 G3 C3 G3 D3 G3 C3 G3 F3 G3 C3 G3 C3 G3',drums:'K.H.K.HSK.H.K.HS'}];
+/* Turbo proporcional: quanto mais caro o presente, maior/duradouro o turbo.
+   O empurrão e a duração também crescem de forma contínua com as moedas (log),
+   então 30 moedas > 10 moedas mesmo dentro do mesmo tier. */
+function ciTurboTier(coins){
+ const c=Math.max(1,coins||1),extra=Math.min(.55,Math.log10(c)*.22);
+ if(c>=500)return{tier:'super-dourado',nome:'SUPER TURBO DOURADO',dur:7000,boost:3.4+extra,flame:3.1,banner:'gold'};
+ if(c>=100)return{tier:'super',nome:'SUPER TURBO',dur:5500,boost:2.8+extra,flame:2.6,banner:'super'};
+ if(c>=50)return{tier:'mega',nome:'TURBO MEGA',dur:4500,boost:2.2+extra,flame:2.1,banner:''};
+ if(c>=10)return{tier:'forte',nome:'TURBO FORTE',dur:3600,boost:1.7+extra,flame:1.7,banner:''};
+ if(c>=5)return{tier:'medio',nome:'TURBO',dur:2800,boost:1.25+extra,flame:1.35,banner:''};
+ if(c>=2)return{tier:'curto',nome:'TURBO',dur:2200,boost:.9+extra,flame:1.1,banner:''};
+ return{tier:'mini',nome:'TURBO',dur:1800,boost:.65,flame:.85,banner:''};
+}
+const corridaInsana={
+ ico:'🏎️',nome:'Corrida Insana',art:GAME_ART['corrida-insana'],
+ desc:'Siga para entrar no carrinho! Curtida acelera e presente dá TURBO 🔥',
+ how:'🏎️ <b>Siga</b> para entrar no <b>carrinho</b> · já segue? comente <b>“entrar”</b> · ❤️ <b>curtir acelera</b> · 🎁 <b>presente dá TURBO</b> — quanto mais caro, maior o turbo! 🔥',
+ start(){
+  nxStopTimers(this);this._on=true;
+  this._people=new Map();this._racing=false;this._phase='largada';
+  this._timeLeft=90;this._lastLeader=null;this._leaderSpeakAt=0;
+  this._inviteAt=0;this._heartAt=0;this._bannerAt=0;this._bannerRank=0;this._online=0;this._demoOnline=0;this._demoN=0;
+  this._lastT=0;this._hudAt=0;
+  this.render();
+  say('🏎️ Corrida Insana! Siga para entrar no carrinho — curtida acelera, presente dá TURBO! 🔥');
+  const scene=$('ciScene');
+  if(scene)scene.onclick=()=>{if(typeof unlockAudio==='function')unlockAudio(true);this._musicStart();};
+  if(typeof audioUnlocked!=='undefined'&&audioUnlocked)this._musicStart();
+  if(document.body.classList.contains('demo-on'))this._demo();
+  this._countdown(()=>{this._racing=true;this._phase='correndo';this._sfx('apito');
+   this._toast('🏁 VAI! Siga para entrar no carrinho! 🚗');});
+  const loop=t=>{if(!this._on)return;this._frame(t);this._raf=requestAnimationFrame(loop);};
+  this._raf=requestAnimationFrame(loop);
+  nxT(this,()=>this._cleanup(),8000);
+ },
+ stop(){this._on=false;this._racing=false;nxStopTimers(this);this._musicStop();this._engineStop();
+  if(typeof clearSpeechQueue==='function')clearSpeechQueue();},
+ render(){
+  $('stage').innerHTML=`<div class="ci-wrap"><div class="ci-scene" id="ciScene">
+   <div class="ci-grass"></div>
+   <div class="ci-track">
+    <div class="ci-lane" style="left:27%"></div>
+    <div class="ci-lane" style="left:49.5%"></div>
+    <div class="ci-lane" style="left:72%"></div>
+    <div class="ci-speed"></div>
+   </div>
+   <div class="ci-cars" id="ciCars"></div>
+   <div class="ci-hud">
+    <div class="ci-titleRow">
+     <div class="ci-title">🏎️ CORRIDA INSANA!</div>
+     <div class="ci-timer" id="ciTimer">1:30</div>
+    </div>
+    <div class="ci-rank" id="ciRank"></div>
+    <div class="ci-banner">SIGA PARA ENTRAR NO CARRINHO! 🚗<small>Já segue? Comente “entrar” · ❤️ curtir acelera · 🎁 presente dá TURBO 🔥</small></div>
+    <div class="ci-subRow">
+     <div class="ci-pill" id="ciRacingCount">🏁 0 correndo</div>
+     <div class="ci-pill ci-online" title="Pessoas assistindo a live">👁️ <i></i><span id="ciOnlineN">—</span> online</div>
+     <div class="ci-pill ci-how">❤️ · 🎁 TURBO</div>
+    </div>
+   </div>
+   <div class="ci-toast" id="ciToast"></div>
+   <div class="ci-super" id="ciSuper"></div>
+   <div class="ci-countdown" id="ciCountdown"><span id="ciCountNum">3</span></div>
+   <div class="ci-podium" id="ciPodium"></div>
+  </div></div>`;
+  this._hud(true);
+ },
+ _carSVG(cor){
+  return `<svg viewBox="0 0 100 150" xmlns="http://www.w3.org/2000/svg">
+   <rect x="6" y="26" width="15" height="34" rx="6" fill="#1f2430"/>
+   <rect x="79" y="26" width="15" height="34" rx="6" fill="#1f2430"/>
+   <rect x="6" y="102" width="16" height="38" rx="6" fill="#1f2430"/>
+   <rect x="78" y="102" width="16" height="38" rx="6" fill="#1f2430"/>
+   <rect x="12" y="128" width="76" height="14" rx="6" fill="#1f2430"/>
+   <path d="M50 4 Q78 8 80 44 L82 118 Q82 140 62 142 L38 142 Q18 140 18 118 L20 44 Q22 8 50 4Z" fill="${cor}"/>
+   <path d="M50 4 Q60 6 64 20 L64 142 L36 142 L36 20 Q40 6 50 4Z" fill="rgba(255,255,255,.28)"/>
+   <ellipse cx="50" cy="66" rx="21" ry="27" fill="#16233f"/>
+   <ellipse cx="50" cy="60" rx="16" ry="19" fill="#7dd3fc"/>
+   <ellipse cx="44" cy="53" rx="6" ry="9" fill="rgba(255,255,255,.75)"/>
+   <circle cx="31" cy="22" r="7" fill="#fef9c3" stroke="#f59e0b" stroke-width="2.5"/>
+   <circle cx="69" cy="22" r="7" fill="#fef9c3" stroke="#f59e0b" stroke-width="2.5"/>
+   <rect x="28" y="132" width="13" height="7" rx="3" fill="#ef4444"/>
+   <rect x="59" y="132" width="13" height="7" rx="3" fill="#ef4444"/>
+   <path d="M24 100 Q50 108 76 100" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="5" stroke-linecap="round"/>
+  </svg>`;
+ },
+ _person(e){
+  const k=nxKey(e);
+  if(!this._people.has(k)){
+   const cor=CI_CORES[alHash(k)%CI_CORES.length];
+   this._people.set(k,{user:k,nickname:nxNick(e),avatar:e.avatar||'',cor,
+    progress:0,base:.78+Math.random()*.44,boost:0,turboUntil:0,superUntil:0,goldUntil:0,
+    flame:1,tier:'',coins:0,likes:0,lane:this._people.size%4,wobble:Math.random()*6.28,
+    pos:this._people.size+1,el:null,last:Date.now(),bubUntil:0});
+  }
+  const p=this._people.get(k);
+  p.nickname=nxNick(e);if(e.avatar)p.avatar=e.avatar;p.last=Date.now();
+  return p;
+ },
+ _enter(e,motivo){
+  const k=nxKey(e),jaEstava=this._people.has(k);
+  if(!jaEstava&&this._people.size>=60){
+   /* pista cheia: libera vaga de quem está inativo/sem moedas */
+   const velho=[...this._people.values()].filter(p=>p.coins===0&&Date.now()-p.last>60000)
+    .sort((a,b)=>a.last-b.last)[0];
+   if(velho)this._remove(velho);
+   else{this._invite(e,true);return null;}
+  }
+  const p=this._person(e);
+  if(!p.el){
+   const layer=$('ciCars');if(!layer)return p;
+   const leader=[...this._people.values()].reduce((m,x)=>Math.max(m,x.progress),0);
+   p.progress=Math.max(0,leader-((this._people.size%8)*1.7+Math.random()*2.5));
+   p.el=document.createElement('div');
+   p.el.className='ci-car';p.el.dataset.user=p.user;
+   p.el.innerHTML=`<div class="ci-bubble"></div>
+    <div class="ci-plate"><span class="ci-pos"></span>${avHTML(p,22)}<span class="ci-cname">${esc(p.nickname)}</span></div>
+    <div class="ci-bob">${this._carSVG(p.cor)}</div>
+    <div class="ci-flames"><i></i><i></i><i></i></div><div class="ci-smoke">💨</div>`;
+   layer.appendChild(p.el);
+  }
+  if(!jaEstava){
+   this._toast(motivo==='gift'
+    ?'🎁 '+p.nickname+' presenteou e entrou na corrida com TURBO! 🔥'
+    :'➕ '+p.nickname+' seguiu e entrou na corrida! 🚗');
+   this._sfx('moeda');
+   say('🏎️ '+p.nickname+' entrou na corrida! ❤️ curtir acelera · 🎁 presente dá TURBO');
+  }
+  this._hud(true);
+  return p;
+ },
+ _remove(p){
+  if(p.el){p.el.remove();p.el=null;}
+  this._people.delete(p.user);
+ },
+ _invite(e,forcado){
+  const now=Date.now();
+  if(!forcado&&now-this._inviteAt<12000)return; /* convite sem floodar a tela */
+  this._inviteAt=now;
+  this._toast('👉 '+nxNick(e)+', siga para entrar no carrinho! 🚗');
+ },
+ _toast(txt,ms){
+  const t=$('ciToast');if(!t)return;
+  t.textContent=txt;t.classList.add('show');
+  clearTimeout(this._toastTO);
+  this._toastTO=setTimeout(()=>t.classList.remove('show'),ms||2600);
+  this._to.push(this._toastTO);
+ },
+ _bubble(p,txt){
+  if(!p.el)return;
+  const b=p.el.querySelector('.ci-bubble');if(!b)return;
+  b.textContent=String(txt).slice(0,46);b.classList.add('show');
+  p.bubUntil=Date.now()+3000;
+  clearTimeout(p._bubTO);
+  p._bubTO=setTimeout(()=>{if(Date.now()>=p.bubUntil)b.classList.remove('show');},3100);
+  this._to.push(p._bubTO);
+ },
+ _fx(p,emoji){
+  const scene=$('ciScene');if(!scene||!p.el)return;
+  const s=document.createElement('span');
+  s.className='ci-fx';s.textContent=emoji;
+  s.style.left=(parseFloat(p.el.style.left)||50)+'%';
+  s.style.top=(parseFloat(p.el.style.top)||60)+'%';
+  scene.appendChild(s);setTimeout(()=>s.remove(),1200);
+ },
+ _speak(txt,priority){
+  if(typeof genieSpeak!=='function')return;
+  try{
+   if(typeof speechQueue!=='undefined'&&Array.isArray(speechQueue)&&speechQueue.length>2)
+    speechQueue.splice(0,speechQueue.length-2);
+  }catch(_){}
+  try{genieSpeak(txt,!!priority,false);}catch(_){}
+ },
+ _syncOnline(){
+  /* espelha o contador real da plataforma (#viewers), como o selo do Alistamento;
+     no demo, se ainda não houver número real, mostra um simulado que oscila */
+  const t=($('viewers')||{}).textContent||'';
+  const n=parseInt(t.replace(/[^0-9]/g,''),10);
+  if(n>0)this._online=n;
+  else if(document.body.classList.contains('demo-on')){
+   if(!this._demoOnline)this._demoOnline=48+Math.floor(Math.random()*40);
+   if(Math.random()<.3)this._demoOnline=Math.max(12,this._demoOnline+Math.floor(Math.random()*11)-4);
+   this._online=this._demoOnline;
+  }
+  const el=$('ciOnlineN');
+  if(el)el.textContent=this._online>0?this._online.toLocaleString('pt-BR'):'—';
+ },
+ _hud(forcado){
+  const timer=$('ciTimer');
+  if(timer){
+   const s=Math.max(0,Math.ceil(this._timeLeft));
+   timer.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+   timer.classList.toggle('urgent',this._racing&&this._timeLeft<=10);
+  }
+  const rc=$('ciRacingCount');
+  if(rc)rc.textContent='🏁 '+this._people.size+' correndo';
+  this._syncOnline();
+  const rank=$('ciRank');if(!rank)return;
+  const top=[...this._people.values()].filter(p=>p.coins>0)
+   .sort((a,b)=>b.coins-a.coins||b.progress-a.progress).slice(0,3);
+  const medals=['🥇','🥈','🥉'];
+  rank.innerHTML=top.length?top.map((p,i)=>
+   `<div class="ci-rankCard${i===0?' first':''}"><span class="ci-medal">${medals[i]}</span>${avHTML(p,30)}
+    <span style="min-width:0"><div class="ci-rname">${esc(p.nickname)}</div><div class="ci-rcoins">🪙 ${p.coins}</div></span></div>`).join('')
+   :'<div class="ci-rankEmpty">🏆 Ranking de moedas — presenteia pra aparecer aqui! 🎁</div>';
+ },
+ _frame(t){
+  const dt=this._lastT?Math.min(.05,(t-this._lastT)/1000):0;
+  this._lastT=t;
+  const now=Date.now();
+  const racers=[...this._people.values()];
+  if(this._racing&&dt>0){
+   this._timeLeft-=dt;
+   if(this._timeLeft<=0){this._finish();}
+   for(const p of racers){
+    const turbo=now<p.turboUntil;
+    const speed=p.base*(1+p.boost+(turbo?.55:0));
+    p.progress+=speed*dt*3.1;
+    p.boost*=Math.pow(.32,dt);
+    if(p.boost<.01)p.boost=0;
+   }
+   if(racers.length){
+    const leaderP=Math.max(...racers.map(p=>p.progress));
+    for(const p of racers)if(leaderP-p.progress>26)p.progress+=dt*1.6; /* ninguém fica pra trás pra sempre */
+   }
+  }
+  if(racers.length){
+   const sorted=[...racers].sort((a,b)=>b.progress-a.progress);
+   sorted.forEach((p,i)=>p.pos=i+1);
+   const leader=sorted[0];
+   if(this._racing&&this._lastLeader&&leader!==this._lastLeader&&
+      leader.progress-this._lastLeader.progress>.4&&now-this._leaderSpeakAt>12000){
+    this._leaderSpeakAt=now;
+    this._speak(leader.nickname+' assumiu a liderança!');
+    this._lastLeader=leader;
+   }else if(!this._lastLeader)this._lastLeader=leader;
+   /* visíveis: top 12, com quem está de turbo garantido na tela */
+   const vis=new Set(sorted.slice(0,12));
+   for(const p of sorted){
+    if(vis.size>=12&&now<p.turboUntil&&!vis.has(p)){
+     const fora=[...vis].reverse().find(x=>now>=x.turboUntil);
+     if(fora){vis.delete(fora);vis.add(p);}
+    }
+   }
+   const leaderP=leader.progress;
+   for(const p of racers){
+    if(!p.el)continue;
+    if(!vis.has(p)){p.el.style.display='none';continue;}
+    const diff=leaderP-p.progress;
+    const y=61+diff*1.45;
+    const x=24.5+p.lane*17+Math.sin(t/700+p.wobble)*1.1;
+    p.el.style.display=y>106?'none':'';
+    p.el.style.left=x+'%';
+    p.el.style.top=Math.min(110,y)+'%';
+    p.el.style.zIndex=String(10+Math.round(y));
+    const turbo=now<p.turboUntil;
+    p.el.classList.toggle('turbo',turbo);
+    p.el.classList.toggle('super',now<p.superUntil);
+    p.el.classList.toggle('gold',now<p.goldUntil);
+    p.el.classList.toggle('leader',p.pos===1);
+    if(turbo){
+     p.el.style.setProperty('--flame',p.flame.toFixed(2));
+     p.el.dataset.turboTier=p.tier;
+     p.el.dataset.flame=p.flame.toFixed(2);
+    }else{delete p.el.dataset.turboTier;delete p.el.dataset.flame;}
+    const posEl=p.el.querySelector('.ci-pos');
+    const label=(p.pos===1?'👑 ':'')+p.pos+'º';
+    if(posEl&&posEl.textContent!==label)posEl.textContent=label;
+    const nomeEl=p.el.querySelector('.ci-cname');
+    if(nomeEl&&nomeEl.textContent!==p.nickname)nomeEl.textContent=p.nickname;
+   }
+   if(this._engineOsc){
+    try{this._engineOsc.frequency.value=58+Math.min(60,(leader.boost||0)*24)+(this._racing?8:0);}catch(_){}
+   }
+  }
+  if(t-this._hudAt>300){this._hudAt=t;this._hud();}
+ },
+ _countdown(cb){
+  const cd=$('ciCountdown'),num=$('ciCountNum');
+  if(!cd||!num){if(cb)cb();return;}
+  cd.style.display='flex';
+  const seq=['3','2','1','VAI! 🏁'];let i=0;
+  const step=()=>{
+   if(!this._on){cd.style.display='none';return;}
+   if(i>=seq.length){cd.style.display='none';if(cb)cb();return;}
+   num.textContent=seq[i];
+   num.style.animation='none';void num.offsetWidth;num.style.animation='';
+   this._sfx(i<3?'conta':'vai');
+   i++;nxTO(this,step,620);
+  };
+  step();
+ },
+ _finish(){
+  this._racing=false;this._phase='podio';this._timeLeft=0;this._hud(true);
+  const top=[...this._people.values()].sort((a,b)=>b.progress-a.progress).slice(0,3);
+  const winner=top[0];
+  const pod=$('ciPodium');
+  if(winner){
+   this._sfx('vitoria');
+   this._speak('Fim da corrida! O vencedor é '+winner.nickname+'! Parabéns!',true);
+   nxAdd(winner,30);
+   say('🏆 '+winner.nickname+' venceu a Corrida Insana! 🪙 '+winner.coins+' moedas');
+   const order=[top[1],top[0],top[2]].filter(Boolean);
+   const cls=top.length>2?['s2','s1','s3']:top.length>1?['s2','s1']:['s1'];
+   const medals=top.length>2?['🥈','🥇','🥉']:top.length>1?['🥈','🥇']:['🥇'];
+   if(pod){
+    pod.innerHTML=`<h2>🏆 FIM DA CORRIDA!</h2>
+     <div class="ci-steps">${order.map((p,i)=>`<div class="ci-step ${cls[i]}">
+      <div style="font-size:30px">${medals[i]}</div>${avHTML(p,52)}
+      <div class="ci-pname">${esc(p.nickname)}</div><div class="ci-pcoins">🪙 ${p.coins}</div>
+     </div>`).join('')}</div>
+     <p>👉 Siga para entrar na próxima corrida! 🚗</p>`;
+    pod.style.display='flex';
+   }
+   this._confettiRain();
+   if(typeof confetti==='function')confetti(60);
+  }
+  nxTO(this,()=>{
+   if(!this._on)return;
+   if(pod)pod.style.display='none';
+   this._resetRace();
+   this._countdown(()=>{this._racing=true;this._phase='correndo';this._sfx('apito');
+    this._toast('🏁 Nova corrida! Siga para entrar! 🚗');});
+  },6500);
+ },
+ _resetRace(){
+  /* mantém quem está ativo; zera progresso/moedas e embaralha a largada */
+  const now=Date.now();
+  [...this._people.values()].forEach(p=>{
+   if(now-p.last>240000&&p.coins===0)this._remove(p);
+  });
+  const racers=[...this._people.values()].sort((a,b)=>b.progress-a.progress);
+  racers.forEach((p,i)=>{
+   p.progress=Math.max(0,14-i*(1.4+Math.random()*1.4));
+   p.coins=0;p.likes=0;p.boost=0;p.turboUntil=0;p.superUntil=0;p.goldUntil=0;p.tier='';
+  });
+  this._timeLeft=90;this._lastLeader=null;this._hud(true);
+ },
+ _confettiRain(){
+  const scene=$('ciScene');if(!scene)return;
+  const cores=['#ef4444','#facc15','#22c55e','#3b82f6','#ec4899','#a855f7'];
+  for(let i=0;i<70;i++){
+   const c=document.createElement('div');
+   c.className='ci-confetti';
+   c.style.left=(Math.random()*100)+'%';
+   c.style.background=rnd(cores);
+   c.style.animationDuration=(1.8+Math.random()*1.6)+'s';
+   c.style.animationDelay=(Math.random()*.9)+'s';
+   scene.appendChild(c);setTimeout(()=>c.remove(),4600);
+  }
+ },
+ _cleanup(){
+  if(!this._on)return;
+  const now=Date.now();
+  [...this._people.values()].forEach(p=>{
+   if(now-p.last>300000&&p.coins===0&&now>=p.turboUntil)this._remove(p);
+  });
+  if(this._people.size>60){
+   const ordenados=[...this._people.values()].sort((a,b)=>a.last-b.last);
+   for(const p of ordenados){
+    if(this._people.size<=60)break;
+    if(now<p.turboUntil)continue;
+    this._remove(p);
+   }
+  }
+ },
+ _musicStart(){
+  if(!this._on)return;
+  if(!this._playlist)this._playlist=makeSynthPlaylist(CI_PLAYLIST,{volume:.09});
+  this._playlist.start();
+  this._engineStart();
+ },
+ _musicStop(){if(this._playlist)this._playlist.stop();},
+ _audioCtx(){
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
+  if(typeof audioCtx!=='undefined'&&audioCtx)this._ctx=audioCtx;
+  else{if(!this._ownCtx)this._ownCtx=new AC();this._ctx=this._ownCtx;}
+  if(this._ctx.resume)this._ctx.resume();
+  return this._ctx;
+ },
+ _engineStart(){
+  try{
+   if(this._engineOsc)return;
+   const ctx=this._audioCtx();if(!ctx)return;
+   const o=ctx.createOscillator(),f=ctx.createBiquadFilter(),g=ctx.createGain();
+   o.type='sawtooth';o.frequency.value=62;
+   f.type='lowpass';f.frequency.value=320;g.gain.value=.03;
+   o.connect(f);f.connect(g);g.connect(ctx.destination);o.start();
+   this._engineOsc=o;this._engineGain=g;
+  }catch(_){}
+ },
+ _engineStop(){
+  if(this._engineOsc){try{this._engineOsc.stop();}catch(_){}this._engineOsc=null;}
+  if(this._engineGain){try{this._engineGain.disconnect();}catch(_){}this._engineGain=null;}
+ },
+ _sfx(kind,forca){
+  try{
+   const ctx=this._audioCtx();if(!ctx)return;
+   const t=ctx.currentTime;
+   const nota=(freq,when,dur,tipo,vol,slide)=>{
+    const o=ctx.createOscillator(),g=ctx.createGain();
+    o.type=tipo;o.frequency.setValueAtTime(freq,when);
+    if(slide)o.frequency.exponentialRampToValueAtTime(slide,when+dur);
+    g.gain.setValueAtTime(vol,when);g.gain.exponentialRampToValueAtTime(.0001,when+dur);
+    o.connect(g);g.connect(ctx.destination);o.start(when);o.stop(when+dur+.02);
+   };
+   const ruido=(dur,vol,freq)=>{
+    const len=Math.floor(ctx.sampleRate*dur),buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);
+    for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+    const s=ctx.createBufferSource();s.buffer=buf;
+    const f=ctx.createBiquadFilter();f.type='bandpass';f.frequency.value=freq||800;
+    const g=ctx.createGain();g.gain.value=vol;
+    s.connect(f);f.connect(g);g.connect(ctx.destination);s.start();
+   };
+   if(kind==='apito'){
+    nota(2100,t,.16,'square',.045);nota(2100,t+.2,.24,'square',.045);
+   }else if(kind==='conta'){nota(660,t,.18,'square',.06);}
+   else if(kind==='vai'){nota(1180,t,.3,'square',.07);}
+   else if(kind==='moeda'){nota(1320,t,.09,'square',.045);nota(1760,t+.08,.16,'square',.045);}
+   else if(kind==='turbo'){
+    /* som do turbo também cresce com o valor do presente */
+    const f=Math.max(.6,Math.min(3.2,forca||1));
+    ruido(.45+f*.22,.07+f*.035,650);
+    nota(170,t,.4+f*.2,'sawtooth',.05+f*.015,520+f*300);
+   }else if(kind==='super'){
+    const f=Math.max(1.6,Math.min(3.4,forca||2.6));
+    ruido(.8+f*.18,.14+f*.03,600);
+    nota(140,t,.8+f*.12,'sawtooth',.08,900+f*220);
+    [523,659,784,1047].forEach((fr,i)=>nota(fr,t+i*.11,.22,'square',.055));
+   }else if(kind==='vitoria'){
+    [523,659,784,1047,784,1047,1319].forEach((fr,i)=>nota(fr,t+i*.15,.26,'triangle',.09));
+    ruido(.8,.05,2400);
+   }
+  }catch(_){}
+ },
+ _demo(){
+  const folks=['Thiago','Maria Clara','João Pedro','Ana Beatriz','Lucas','Juliana','Rafael','Camila','Bruno','Fernanda','Gabriel','Larissa','Matheus','Aline','Felipe','Patrícia','Rodrigo','Vanessa','Diego','Tatiane'];
+  folks.slice(0,7).forEach((n,i)=>nxTO(this,()=>{
+   if(this._on)this.on({type:'follow',user:'demo-ci-'+n,nickname:n});
+  },300+i*450));
+  nxTO(this,()=>{if(!this._on)return;
+   this.on({type:'gift',user:'demo-ci-Fernanda',nickname:'Fernanda',gift:'Coroa',coins:100});
+   this.on({type:'chat',user:'demo-ci-Lucas',nickname:'Lucas',comment:'boraaa! 🚗💨'});
+  },3400);
+  const chats=['boraaa! 🚗💨','eu vou ganhar!','turbooo 🔥','aceleraaa','kkkkk','vai, vai, vai!','quero o 1º lugar 🏆','sou de Matelândia!','boa noite, galera!','esse carrinho voa!'];
+  const gifts=[['Rosa',1],['Coração',5],['Sorvete',10],['Guarda-sol',50],['Coroa',100],['Foguete',500]];
+  nxT(this,()=>{
+   if(!this._on||!this._racing)return;
+   const r=Math.random();
+   if(r<.14){
+    this._demoN++;
+    const n=rnd(['Vitória','Miguel','Helena','Davi','Alice','Laura','Heitor','Manuela'])+' '+this._demoN;
+    this.on({type:Math.random()<.7?'follow':'join',user:'demo-ci-'+n,nickname:n});
+    return;
+   }
+   const n=rnd(folks);
+   if(r<.42)this.on({type:'like',user:'demo-ci-'+n,nickname:n,count:5+Math.floor(Math.random()*20)});
+   else if(r<.68){const[g,c]=rnd(gifts);this.on({type:'gift',user:'demo-ci-'+n,nickname:n,gift:g,coins:c});}
+   else if(r<.88)this.on({type:'chat',user:'demo-ci-'+n,nickname:n,comment:rnd(chats)});
+   else this.on({type:'follow',user:'demo-ci-'+n,nickname:n});
+  },2400);
+ },
+ on(e){
+  if(!this._on||!e)return;
+  if(e.type==='viewers'){this._online=Number(e.count)||0;this._syncOnline();return;}
+  if(e.type==='follow'){
+   const p=this._enter(e,'follow');
+   if(p)this._bubble(p,'Segui! 🚗');
+  }else if(e.type==='join'||e.type==='share'){
+   /* entrar na live sozinho não ganha carrinho: só o convite para seguir */
+   if(!this._people.has(nxKey(e)))this._invite(e);
+  }else if(e.type==='chat'){
+   const raw=String(e.comment||'').trim();if(!raw)return;
+   const p=this._people.get(nxKey(e));
+   if(p){p.nickname=nxNick(e);if(e.avatar)p.avatar=e.avatar;p.last=Date.now();this._bubble(p,raw);}
+   else if(/(^|\s)entrar(\s|$|[!.])/i.test(' '+normTxt(raw).toLowerCase()+' ')){
+    /* já segue? comentou "entrar", ganhou carrinho */
+    const novo=this._enter(e,'entrar');
+    if(novo)this._bubble(novo,'Entrei! 🚗');
+   }else this._invite(e);
+  }else if(e.type==='like'){
+   const p=this._people.get(nxKey(e));
+   if(!p){this._invite(e);return;}
+   p.last=Date.now();
+   const count=Math.max(1,parseInt(e.count,10)||1);
+   p.likes+=count;
+   p.boost=Math.min(1.1,p.boost+Math.min(.5,.05*count));
+   const now=Date.now();
+   if(now-this._heartAt>900){this._heartAt=now;this._fx(p,'❤️');}
+  }else if(e.type==='gift'){
+   const coins=Math.max(1,parseInt(e.coins,10)||1);
+   /* presenteou, merece correr: entra já com o turbo ligado */
+   const p=this._enter(e,'gift');
+   if(!p)return;
+   p.coins+=coins;p.last=Date.now();
+   nxAdd(e,coins);
+   const tier=ciTurboTier(coins);
+   const now=Date.now();
+   p.tier=tier.tier;p.flame=tier.flame;
+   p.turboUntil=Math.max(p.turboUntil,now+tier.dur);
+   if(p.el){p.el.classList.add('turbo');p.el.style.setProperty('--flame',tier.flame.toFixed(2));
+    p.el.dataset.turboTier=tier.tier;p.el.dataset.flame=tier.flame.toFixed(2);
+    if(tier.banner)p.el.classList.add('super');
+    if(tier.banner==='gold')p.el.classList.add('gold');}
+   p.boost=Math.min(3.8,p.boost+tier.boost);
+   if(tier.banner){
+    p.superUntil=Math.max(p.superUntil,now+tier.dur);
+    if(tier.banner==='gold')p.goldUntil=Math.max(p.goldUntil,now+tier.dur);
+    const bannerRank=tier.banner==='gold'?2:1;
+    if(now-this._bannerAt>900||bannerRank>this._bannerRank){
+     this._bannerAt=now;this._bannerRank=bannerRank;
+     const b=$('ciSuper');
+     if(b){
+      b.className='ci-super show'+(tier.banner==='gold'?' gold':'');
+      b.dataset.tier=tier.tier;
+      b.innerHTML=`<div class="ci-big">🔥 ${tier.nome} 🔥</div>
+       <div class="ci-who">${avHTML(p,38)}${esc(p.nickname)} · 🪙 ${coins}</div>`;
+      clearTimeout(this._superTO);
+      this._superTO=setTimeout(()=>{b.classList.remove('show');this._bannerRank=0;},2700);
+      this._to.push(this._superTO);
+     }
+    }
+    this._sfx('super',tier.flame);
+    this._speak(tier.nome+' do '+p.nickname+'! Presente de '+coins+' moedas! Ele disparou na frente!',true);
+    if(tier.banner==='gold'&&typeof confetti==='function')confetti(50);
+   }else{
+    this._sfx('turbo',tier.flame);
+    this._fx(p,'🔥');this._fx(p,'🪙');
+    this._toast('🎁 '+p.nickname+' ganhou '+tier.nome+'! 🔥 ('+coins+' 🪙)');
+   }
+   this._bubble(p,'🔥 '+tier.nome+'!');
+   say('🎁 '+p.nickname+' mandou '+(e.gift||'presente')+' ('+coins+' 🪙) e ganhou '+tier.nome+'! 🔥');
+   this._hud(true);
+  }
+ }
+};
 /* ===== Ícones premium: aplica nos jogos novos + Mestre ===== */
 const NX_ART={alistamento:GAME_ART.alistamento,taptap:GAME_ART.taptap,cidades:GAME_ART.cidades,quiz:GAME_ART.quiz,torre:GAME_ART.torre,
 corrida:GAME_ART.corrida,arena:GAME_ART.arena,chefao:GAME_ART.chefao,desenha:GAME_ART.desenha,
@@ -7678,16 +8388,16 @@ function mestreAcao(e){
 }
 
 /* ===== Menu e navegação ===== */
-const GAMES=[alistamento,casamento,desenha,genio,gael,batalha,concha,roda,memoria,rangers,velha,guardiao,misterio,taptap,cidades,quiz,torre,corrida,arena,chefao,stopgame,comilona,pista,roleta,bolinhas];
+const GAMES=[alistamento,casamento,desenha,corridaInsana,genio,gael,batalha,concha,roda,memoria,rangers,velha,guardiao,misterio,taptap,cidades,quiz,torre,corrida,arena,chefao,stopgame,comilona,pista,roleta,bolinhas];
 let current=null;
 const cardSvg=(svg,p)=>svg.replace(/id="([^"]+)"/g,'id="'+p+'$1"').replace(/url\(#([^)]+)\)/g,'url(#'+p+'$1)');
 const PRO_GAMES=new Set(GAMES);
 const proBadge=g=>'<div class="pro-ribbon">PRO</div><div class="pro-lock">🔒</div>';
 const DESTAQUE_GAMES=new Set([alistamento,casamento,desenha]);
 const destaqueBadge=g=>DESTAQUE_GAMES.has(g)?'<div class="destaque-badge">⭐ DESTAQUE</div>':'';
-$('menu').innerHTML=GAMES.map((g,i)=>`<div class="card${DESTAQUE_GAMES.has(g)?' destaque':''}${g===alistamento?' al-card':''}" data-i="${i}">${proBadge(g)}${destaqueBadge(g)}<div class="ico">${g.art||g.ico}</div><b>${g.nome}</b><span>${g.desc}</span></div>`).join('');
+$('menu').innerHTML=GAMES.map((g,i)=>`<div class="card${DESTAQUE_GAMES.has(g)?' destaque':''}${g===alistamento?' al-card':''}${g===corridaInsana?' ci-card':''}" data-i="${i}">${proBadge(g)}${destaqueBadge(g)}<div class="ico">${g.art||g.ico}</div><b>${g.nome}</b><span>${g.desc}</span></div>`).join('');
 /* ===== PRO: conta real no servidor; sem demo público (teste só Pro/admin) ===== */
-const GAME_IDS=['alistamento','casamento','desenha','genio','gael','batalha','concha','roda','memoria','rangers','velha','guardiao','misterio','taptap','cidades','quiz','torre','corrida','arena','chefao','stopgame','comilona','pista','roleta','bolinhas'];
+const GAME_IDS=['alistamento','casamento','desenha','corrida-insana','genio','gael','batalha','concha','roda','memoria','rangers','velha','guardiao','misterio','taptap','cidades','quiz','torre','corrida','arena','chefao','stopgame','comilona','pista','roleta','bolinhas'];
 const gameId=g=>GAME_IDS[GAMES.indexOf(g)]||'';
 document.querySelectorAll('.destaque-chip').forEach(ch=>{const g=GAMES[GAME_IDS.indexOf(ch.dataset.jogo)];const ic=ch.querySelector('.dc-ic');if(g&&ic)ic.innerHTML=g.art||g.ico;});
 let accountUser=null,pendingProGame=null,proPayMethod='Pix';
