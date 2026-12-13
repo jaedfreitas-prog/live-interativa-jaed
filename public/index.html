@@ -2377,7 +2377,16 @@ const LAMP_SVG=`<svg viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg" ro
 </svg>`;
 const genio={ico:'🥠',nome:'Mestre do Biscoito da Sorte',desc:'Cada presente abre um biscoito da sorte',fullscreen:true,
  how:'<b>Presente</b> = o Mestre abre um biscoito da sorte no seu nome 🥠 • Presente maior = sorte mais rara • Comenta <b>desejo</b> pra pedir a sua',
- start(){this.count=0;this.render();say('Manda um presente e o Mestre abre seu biscoito da sorte! 🥠');},
+ start(){this.count=0;this.render();say('Manda um presente e o Mestre abre seu biscoito da sorte! 🥠');
+  /* reentrou no Mestre com o áudio já destravado: a trilha volta (sem duplicar) */
+  if(typeof audioUnlocked!=='undefined'&&audioUnlocked&&typeof startMusic==='function')startMusic();},
+ stop(){/* sair do Mestre: trilha para na hora e nenhuma fala nova dele começa fora do jogo
+           (a frase que já está tocando pode terminar) */
+  if(typeof stopMusic==='function')stopMusic();
+  if(typeof clearSpeechQueue==='function')clearSpeechQueue();
+  if(typeof mestreAcaoTimer!=='undefined'&&mestreAcaoTimer){clearTimeout(mestreAcaoTimer);mestreAcaoTimer=null;}
+  if(typeof sayTimer!=='undefined'&&sayTimer){clearTimeout(sayTimer);sayTimer=null;}
+  if(typeof setTalking==='function'&&!(typeof genieSpeaking!=='undefined'&&genieSpeaking))setTalking(false);},
  render(){$('stage').innerHTML=`<div class="lamp-scene" id="lampScene">
    <div class="stars"></div><div class="moon"></div><div class="dune"></div>
    <div class="lantern l1"><span>福</span></div><div class="lantern l2"><span>福</span></div>
@@ -2519,6 +2528,9 @@ function processSpeech(){
   if(!audioUnlocked||genieSpeaking||!speechQueue.length)return;
   speakItem(speechQueue.shift());
 }
+/* Ao sair de um jogo com voz: descarta as falas que ainda estavam na fila.
+   A frase que já está tocando termina normalmente, mas nenhuma nova começa fora do jogo. */
+function clearSpeechQueue(){speechQueue=[];}
 const GENIE_REPLIES={
   saudacao:['Saudações, {n}! As lanternas brilharam com a sua chegada.','Ora, ora... {n} chegou! Que os ventos da sorte soprem a seu favor.','Boa noite, {n}! O Mestre estava te esperando.','{n}! Que alegria te ver por aqui. Senta, que a magia vai começar.','Salve, {n}! O biscoito da sorte anunciou a sua vinda.'],
   pergunta:['Boa pergunta, {n}... As estrelas dizem que sim, mas com paciência.','Hmm, {n}, isso nem o Mestre sabe... mas um presente pode revelar.','O futuro é um papelzinho dentro do biscoito, {n}. Continue acreditando.','Perguntou bem, {n}! A resposta vem quando você menos esperar.','{n}, meu poder é revelar a sorte. Manda um presente e descobre!','Consultei a lua, {n}: ela piscou pra você. Isso é bom sinal.'],
@@ -2580,10 +2592,10 @@ function pluck(freq,vol,dur){
   o1.start(t);o2.start(t);o1.stop(t+dur+.1);o2.stop(t+dur+.1);
 }
 function scheduleNote(){
-  if(!musicOn)return;
+  if(!musicOn||!musicStarted)return;
   melodyIdx=Math.max(0,Math.min(HIJAZ.length-1,melodyIdx+rnd([-2,-1,-1,0,1,1,2])));
   pluck(HIJAZ[melodyIdx],.08,2.2);
-  if(Math.random()<.3)setTimeout(()=>musicOn&&pluck(HIJAZ[Math.max(0,melodyIdx-4)],.035,2.6),420);
+  if(Math.random()<.3)setTimeout(()=>musicOn&&musicStarted&&pluck(HIJAZ[Math.max(0,melodyIdx-4)],.035,2.6),420);
   musicTimer=setTimeout(scheduleNote,950+Math.random()*750);
 }
 function startMusic(){
@@ -2613,9 +2625,13 @@ function startMusic(){
   return true;
 }
 function stopMusic(){musicStarted=false;
-  clearTimeout(musicTimer);
+  clearTimeout(musicTimer);musicTimer=null;
   droneNodes.forEach(o=>{try{o.stop();}catch(e){}});droneNodes=[];
-  if(audioCtx&&masterGain)masterGain.gain.linearRampToValueAtTime(0,audioCtx.currentTime+.6);
+  /* silencia na hora (inclusive notas/eco já agendados): ganho geral a zero já */
+  if(audioCtx&&masterGain){const t=audioCtx.currentTime;
+    try{masterGain.gain.cancelScheduledValues(t);
+      masterGain.gain.setValueAtTime(masterGain.gain.value,t);
+      masterGain.gain.linearRampToValueAtTime(0,t+.08);}catch(e){masterGain.gain.value=0;}}
 }
 
 /* ===== Base dos jogos novos (visual premium, foto do espectador) ===== */
@@ -3033,7 +3049,7 @@ const quiz = {
     this._next();
     nxT(this, () => this._tick(), 200);
   },
-  stop() { nxStopTimers(this); },
+  stop() { nxStopTimers(this); this._on = false; if (typeof clearSpeechQueue === 'function') clearSpeechQueue(); },
   _speak(t) { try { if (window.quizSpeak) window.quizSpeak(t); } catch (_) {} },
   _next() {
     if (!this._queue.length) this._queue = shuffle(nxQuizBank.map((_, i) => i));
@@ -5010,7 +5026,7 @@ const roleta = {
     this.render();
     say('Roleta de Desafios do Mestre pronta! Quem vai girar primeiro?');
   },
-  stop() { nxcStop(this); },
+  stop() { nxcStop(this); this._queue = []; if (typeof clearSpeechQueue === 'function') clearSpeechQueue(); },
   _labelsHTML() {
     return this._challenges.map((c, i) => {
       const ang = i * 36;
@@ -5452,7 +5468,8 @@ const gael={
   if(scene)scene.onclick=()=>{if(typeof unlockAudio==='function')unlockAudio(true);};
   if(document.body.classList.contains('demo-on'))this._demo();
  },
- stop(){this._on=false;this._queue=[];nxStopTimers(this);},
+ stop(){this._on=false;this._queue=[];nxStopTimers(this);
+  if(typeof clearSpeechQueue==='function')clearSpeechQueue();},
  render(){
   $('stage').innerHTML=`<div class="gael-wrap"><div class="gael-scene" id="gaelScene">
    <div class="gael-sun"></div><div class="gael-cloud c1"></div><div class="gael-cloud c2"></div>
@@ -5622,6 +5639,7 @@ const MESTRE_SEGREDOS=['Segredo do Mestre: quem comenta com carinho recebe sorte
  'O Mestre confessa: ele também faz um desejo toda noite antes de dormir.',
  'Segredo das lanternas: cada presente acende uma estrela com o nome de quem mandou.'];
 const mestrePrioridade=new Set();
+let mestreAcaoTimer=null; /* piada/segredo agendado: cancelado ao sair do Mestre */
 function mestreAcao(e){
   const coins=e.coins||1,nome=stripEmoji(e.nickname||e.user)||'viajante';
   if(coins>=100){ /* dança + desejo lendário (grant já abre o biscoito) */
@@ -5630,7 +5648,9 @@ function mestreAcao(e){
     confetti(70);floatUp('💃 O Mestre dançou pra '+nome+'!','#ffd166');
   }else if(coins>=10){
     const txt=Math.random()<.5?rnd(MESTRE_PIADAS):rnd(MESTRE_SEGREDOS);
-    setTimeout(()=>genieSpeak(nome+', presta atenção: '+txt,true,false),6500);
+    clearTimeout(mestreAcaoTimer);
+    mestreAcaoTimer=setTimeout(()=>{mestreAcaoTimer=null;
+      if(current===genio)genieSpeak(nome+', presta atenção: '+txt,true,false);},6500);
     floatUp('🤫 Piada/segredo pra '+nome,'#25f4ee');
   }else{
     mestrePrioridade.add(e.user);
@@ -5640,7 +5660,7 @@ function mestreAcao(e){
 }
 
 /* ===== Menu e navegação ===== */
-const GAMES=[genio,batalha,concha,roda,memoria,rangers,velha,guardiao,misterio,taptap,cidades,quiz,torre,corrida,arena,chefao,desenha,stopgame,comilona,pista,roleta,bolinhas,gael];
+const GAMES=[genio,gael,batalha,concha,roda,memoria,rangers,velha,guardiao,misterio,taptap,cidades,quiz,torre,corrida,arena,chefao,desenha,stopgame,comilona,pista,roleta,bolinhas];
 let current=null;
 const cardSvg=(svg,p)=>svg.replace(/id="([^"]+)"/g,'id="'+p+'$1"').replace(/url\(#([^)]+)\)/g,'url(#'+p+'$1)');
 const PRO_GAMES=new Set(GAMES);
@@ -5649,7 +5669,7 @@ $('menu').innerHTML=GAMES.map((g,i)=>g===genio
  ?`<div class="card featured" data-i="${i}">${proBadge(g)}<div class="mestre-badge">⭐ DESTAQUE</div><div class="mestre-art"><div class="m-lantern ml1"><span>福</span></div><div class="m-lantern ml2"><span>福</span></div><div class="m-lantern ml3"><span>福</span></div><div class="m-lantern ml4"><span>福</span></div><span class="m-spark" style="left:38%;top:16px;font-size:20px">✦</span><span class="m-spark" style="right:30%;top:44px;font-size:15px;animation-delay:-.6s">✦</span><span class="m-spark" style="left:24%;bottom:26px;font-size:14px;animation-delay:-1.1s">✦</span><div class="m-master">${cardSvg(GENIE_SVG,'card-')}</div><div class="m-cookie">${cardSvg(LAMP_SVG,'cardc-')}</div></div><div class="mestre-txt"><b>${g.nome}</b><span>${g.desc}</span><div class="mestre-cta">🥠 Toque para jogar</div></div></div>`
  :`<div class="card" data-i="${i}">${proBadge(g)}<div class="ico">${g.art||g.ico}</div><b>${g.nome}</b><span>${g.desc}</span></div>`).join('');
 /* ===== PRO: conta real no servidor + teste do Mestre controlado no servidor ===== */
-const GAME_IDS=['genio','batalha','concha','roda','memoria','rangers','velha','guardiao','misterio','taptap','cidades','quiz','torre','corrida','arena','chefao','desenha','stopgame','comilona','pista','roleta','bolinhas','gael'];
+const GAME_IDS=['genio','gael','batalha','concha','roda','memoria','rangers','velha','guardiao','misterio','taptap','cidades','quiz','torre','corrida','arena','chefao','desenha','stopgame','comilona','pista','roleta','bolinhas'];
 const gameId=g=>GAME_IDS[GAMES.indexOf(g)]||'';
 let accountUser=null,pendingProGame=null,proPayMethod='Pix';
 let trialActive=false,trialPending=false,trialTimerId=null,trialEndsAt=0,trialUsedServer=false,paymentActive=null;
@@ -5871,11 +5891,13 @@ function unlockAudio(silent){
      iOS/Safari só aceita a primeira fala criada e disparada dentro do gesto:
      nada de setTimeout, fila assíncrona ou pointerdown antecipado. */
   if(audioUnlocked){if(audioCtx)audioCtx.resume();
+    /* trilha é só do Mestre: só (re)liga dentro do jogo dele */
+    if(current===genio)startMusic();
     try{speechSynthesis.resume();}catch(e){} return;}
   audioUnlocked=true;
   speechQueue=[]; /* descarta falas velhas de antes do destrave */
   genieSpeaking=false;speechToken++;
-  startMusic();
+  if(current===genio)startMusic();
   const saudacao='Eu sou o Mestre do Biscoito da Sorte! Manda um presente e eu abro um biscoito pra você!';
   if(!silent)genieBubble(saudacao);
   /* destrava o elemento de áudio dentro do toque (iOS) p/ tocar a voz Antonio depois */
