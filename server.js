@@ -256,8 +256,12 @@ const server = http.createServer((req, res) => {
   const TYPES = { '.html': 'text/html; charset=utf-8', '.webmanifest': 'application/manifest+json; charset=utf-8',
     '.js': 'text/javascript; charset=utf-8', '.png': 'image/png', '.json': 'application/json; charset=utf-8' };
   if (fp.startsWith(path.join(__dirname, 'public')) && fs.existsSync(fp) && fs.statSync(fp).isFile()) {
+    // Página, SW e manifest nunca ficam em cache (senão o iPhone abre versão velha);
+    // ícones podem cachear.
+    const noCache = file === 'index.html' || file === 'sw.js' || file.endsWith('.webmanifest') || file.endsWith('.html');
     res.writeHead(200, {'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream',
-      'Cache-Control': file === 'sw.js' ? 'no-cache' : 'public, max-age=3600'});
+      'Cache-Control': noCache ? 'no-cache, no-store, must-revalidate' : 'public, max-age=86400',
+      ...(noCache ? { 'Pragma': 'no-cache', 'Expires': '0' } : {})});
     res.end(fs.readFileSync(fp));
   } else { res.writeHead(404); res.end('404'); }
 });
