@@ -243,7 +243,233 @@ async function handleTTS(req,res){
   }
 }
 
-const server = http.createServer((req, res) => {
+
+// ===== Cadastro / login / admin (InterLive) =====
+// Banco: Postgres (Neon) via DATABASE_URL. Sem DATABASE_URL, modo dev em
+// memória só para teste local (dados somem ao reiniciar — produção usa banco).
+const crypto = require('crypto');
+const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
+if (!process.env.SESSION_SECRET) console.warn('[auth] SESSION_SECRET não definido — usando segredo temporário (sessões caem ao reiniciar). Defina no Render.');
+const SESSION_MS = 30 * 24 * 60 * 60 * 1000;
+let sql = null;
+const memUsers = new Map(); let memNextId = 1;
+const lastSeen = new Map(); // userId -> timestamp (online no painel admin)
+let dbReady = false;
+
+async function initDB() {
+  if (process.env.DATABASE_URL) {
+    const { neon } = require('@neondatabase/serverless');
+    sql = neon(process.env.DATABASE_URL);
+    await sql`CREATE TABLE IF NOT EXISTS users (
+      id SERIAL PRIMARY KEY,
+      nome TEXT NOT NULL,
+      email TEXT UNIQUE NOT NULL,
+      senha_hash TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'ativo',
+      admin BOOLEAN NOT NULL DEFAULT FALSE,
+      criado_em TIMESTAMPTZ NOT NULL DEFAULT now())`;
+    console.log('[auth] Banco Postgres conectado (tabela users ok).');
+  } else {
+    console.warn('[auth] DATABASE_URL não definido — MODO DEV em memória (só teste local, dados não persistem).');
+  }
+  dbReady = true;
+  // Admin semeado por variáveis de ambiente (primeira subida)
+  const ae = (process.env.ADMIN_EMAIL || '').trim().toLowerCase();
+  const ap = process.env.ADMIN_PASSWORD || '';
+  if (ae && ap) {
+    const existing = await findUserByEmail(ae);
+    if (!existing) {
+      await createUser({ nome: process.env.ADMIN_NOME || 'Administradora', email: ae, senha_hash: hashPassword(ap), admin: true });
+      console.log('[auth] Conta admin criada:', ae);
+    } else if (!existing.admin) {
+      await setAdmin(existing.id, true);
+      console.log('[auth] Conta existente promovida a admin:', ae);
+    }
+  } else {
+    console.warn('[auth] ADMIN_EMAIL/ADMIN_PASSWORD não definidos — nenhuma conta admin semeada.');
+  }
+}
+async function findUserByEmail(email) {
+  if (sql) { const r = await sql`SELECT * FROM users WHERE email = ${email}`; return r[0] || null; }
+  for (const u of memUsers.values()) if (u.email === email) return u;
+  return null;
+}
+async function findUserById(id) {
+  if (sql) { const r = await sql`SELECT * FROM users WHERE id = ${id}`; return r[0] || null; }
+  return memUsers.get(Number(id)) || null;
+}
+async function createUser({ nome, email, senha_hash, admin = false }) {
+  if (sql) {
+    const r = await sql`INSERT INTO users (nome, email, senha_hash, admin) VALUES (${nome}, ${email}, ${senha_hash}, ${admin}) RETURNING *`;
+    return r[0];
+  }
+  const u = { id: memNextId++, nome, email, senha_hash, status: 'ativo', admin, criado_em: new Date().toISOString() };
+  memUsers.set(u.id, u); return u;
+}
+async function listUsers() {
+  if (sql) return sql`SELECT id, nome, email, status, admin, criado_em FROM users ORDER BY criado_em ASC`;
+  return [...memUsers.values()].sort((a, b) => a.id - b.id);
+}
+async function setUserStatus(id, status) {
+  if (sql) { const r = await sql`UPDATE users SET status = ${status} WHERE id = ${id} RETURNING id`; return r.length > 0; }
+  const u = memUsers.get(Number(id)); if (!u) return false; u.status = status; return true;
+}
+async function setAdmin(id, admin) {
+  if (sql) { await sql`UPDATE users SET admin = ${admin} WHERE id = ${id}`; return; }
+  const u = memUsers.get(Number(id)); if (u) u.admin = admin;
+}
+async function deleteUser(id) {
+  if (sql) { const r = await sql`DELETE FROM users WHERE id = ${id} RETURNING id`; return r.length > 0; }
+  return memUsers.delete(Number(id));
+}
+function hashPassword(senha) {
+  const salt = crypto.randomBytes(16);
+  const hash = crypto.scryptSync(senha, salt, 64);
+  return `scrypt$${salt.toString('base64')}$${hash.toString('base64')}`;
+}
+function verifyPassword(senha, stored) {
+  try {
+    const [kind, saltB64, hashB64] = String(stored).split('$');
+    if (kind !== 'scrypt') return false;
+    const expected = Buffer.from(hashB64, 'base64');
+    const actual = crypto.scryptSync(senha, Buffer.from(saltB64, 'base64'), expected.length);
+    return crypto.timingSafeEqual(actual, expected);
+  } catch { return false; }
+}
+const b64url = buf => Buffer.from(buf).toString('base64url');
+function signToken(user) {
+  const payload = b64url(JSON.stringify({ sub: user.id, email: user.email, admin: !!user.admin, exp: Date.now() + SESSION_MS }));
+  const sig = crypto.createHmac('sha256', SESSION_SECRET).update(payload).digest('base64url');
+  return `${payload}.${sig}`;
+}
+function verifyToken(token) {
+  try {
+    const [payload, sig] = String(token || '').split('.');
+    if (!payload || !sig) return null;
+    const expected = crypto.createHmac('sha256', SESSION_SECRET).update(payload).digest('base64url');
+    if (sig.length !== expected.length || !crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected))) return null;
+    const data = JSON.parse(Buffer.from(payload, 'base64url').toString());
+    if (!data.exp || data.exp < Date.now()) return null;
+    return data;
+  } catch { return null; }
+}
+function tokenFromReq(req) {
+  const auth = req.headers.authorization || '';
+  if (auth.startsWith('Bearer ')) return auth.slice(7);
+  const m = /(?:^|;\s*)interlive_session=([^;]+)/.exec(req.headers.cookie || '');
+  return m ? decodeURIComponent(m[1]) : null;
+}
+async function currentUserFromReq(req) {
+  const data = verifyToken(tokenFromReq(req));
+  if (!data) return null;
+  const user = await findUserById(data.sub);
+  if (!user || user.status === 'bloqueado') return null;
+  lastSeen.set(user.id, Date.now());
+  return user;
+}
+function publicUser(u) {
+  return { id: u.id, nome: u.nome, email: u.email, status: u.status, admin: !!u.admin,
+    criado_em: u.criado_em instanceof Date ? u.criado_em.toISOString() : u.criado_em };
+}
+function sendJSON(res, code, obj, extraHeaders = {}) {
+  res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...extraHeaders });
+  res.end(JSON.stringify(obj));
+}
+function sessionCookie(req, token) {
+  const secure = req.headers['x-forwarded-proto'] === 'https' || process.env.NODE_ENV === 'production';
+  return `interlive_session=${encodeURIComponent(token)}; HttpOnly; Path=/; SameSite=Lax; Max-Age=${SESSION_MS / 1000}${secure ? '; Secure' : ''}`;
+}
+function readJSONBody(req) {
+  return new Promise((resolve, reject) => {
+    let size = 0; const chunks = [];
+    req.on('data', c => { size += c.length; if (size > 16384) { reject(new Error('body grande')); req.destroy(); } else chunks.push(c); });
+    req.on('end', () => { try { resolve(chunks.length ? JSON.parse(Buffer.concat(chunks).toString()) : {}); } catch { reject(new Error('json inválido')); } });
+    req.on('error', reject);
+  });
+}
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+async function handleAuthAPI(req, res, pathname) {
+  if (!dbReady) return sendJSON(res, 503, { error: 'Servidor ainda iniciando, tenta de novo em instantes.' });
+  try {
+    if (req.method === 'POST' && pathname === '/api/register') {
+      const { nome, email, senha } = await readJSONBody(req);
+      const nomeLimpo = String(nome || '').trim().slice(0, 80);
+      const emailLimpo = String(email || '').trim().toLowerCase().slice(0, 160);
+      if (nomeLimpo.length < 2) return sendJSON(res, 400, { error: 'Digita seu nome.' });
+      if (!EMAIL_RE.test(emailLimpo)) return sendJSON(res, 400, { error: 'Digita um e-mail válido, ex.: voce@email.com' });
+      if (typeof senha !== 'string' || senha.length < 6) return sendJSON(res, 400, { error: 'A senha do InterLive precisa ter pelo menos 6 caracteres.' });
+      if (await findUserByEmail(emailLimpo)) return sendJSON(res, 409, { error: 'Esse e-mail já tem conta. Toca em Entrar.' });
+      let user;
+      try { user = await createUser({ nome: nomeLimpo, email: emailLimpo, senha_hash: hashPassword(senha) }); }
+      catch (e) { if (String(e.message).includes('unique') || e.code === '23505') return sendJSON(res, 409, { error: 'Esse e-mail já tem conta. Toca em Entrar.' }); throw e; }
+      lastSeen.set(user.id, Date.now());
+      return sendJSON(res, 201, { user: publicUser(user) }, { 'Set-Cookie': sessionCookie(req, signToken(user)) });
+    }
+    if (req.method === 'POST' && pathname === '/api/login') {
+      const { email, senha } = await readJSONBody(req);
+      const emailLimpo = String(email || '').trim().toLowerCase();
+      const user = EMAIL_RE.test(emailLimpo) ? await findUserByEmail(emailLimpo) : null;
+      if (!user || typeof senha !== 'string' || !verifyPassword(senha, user.senha_hash))
+        return sendJSON(res, 401, { error: 'E-mail ou senha incorretos. Confere e tenta de novo.' });
+      if (user.status === 'bloqueado')
+        return sendJSON(res, 403, { error: 'Sua conta está bloqueada. Fala com a administradora do InterLive.' });
+      lastSeen.set(user.id, Date.now());
+      return sendJSON(res, 200, { user: publicUser(user) }, { 'Set-Cookie': sessionCookie(req, signToken(user)) });
+    }
+    if (req.method === 'POST' && pathname === '/api/logout') {
+      const data = verifyToken(tokenFromReq(req));
+      if (data) lastSeen.delete(data.sub);
+      return sendJSON(res, 200, { ok: true }, { 'Set-Cookie': 'interlive_session=; HttpOnly; Path=/; SameSite=Lax; Max-Age=0' });
+    }
+    if (req.method === 'GET' && pathname === '/api/me') {
+      const user = await currentUserFromReq(req);
+      if (!user) return sendJSON(res, 401, { error: 'Não logado.' });
+      return sendJSON(res, 200, { user: publicUser(user) });
+    }
+    // ===== Admin =====
+    if (pathname.startsWith('/api/admin/')) {
+      const me = await currentUserFromReq(req);
+      if (!me) return sendJSON(res, 401, { error: 'Não logado.' });
+      if (!me.admin) return sendJSON(res, 403, { error: 'Só a administradora pode acessar.' });
+      if (req.method === 'GET' && pathname === '/api/admin/users') {
+        const users = (await listUsers()).map(u => ({ ...publicUser(u),
+          online: u.status === 'ativo' && (Date.now() - (lastSeen.get(u.id) || 0) < 5 * 60 * 1000) }));
+        return sendJSON(res, 200, { users });
+      }
+      const m = /^\/api\/admin\/users\/(\d+)\/(block|unblock)$/.exec(pathname);
+      if (req.method === 'POST' && m) {
+        const target = await findUserById(Number(m[1]));
+        if (!target) return sendJSON(res, 404, { error: 'Usuário não encontrado.' });
+        if (target.admin) return sendJSON(res, 400, { error: 'A conta administradora não pode ser bloqueada.' });
+        await setUserStatus(target.id, m[2] === 'block' ? 'bloqueado' : 'ativo');
+        if (m[2] === 'block') lastSeen.delete(target.id);
+        return sendJSON(res, 200, { ok: true });
+      }
+      const d = /^\/api\/admin\/users\/(\d+)$/.exec(pathname);
+      if (req.method === 'DELETE' && d) {
+        const target = await findUserById(Number(d[1]));
+        if (!target) return sendJSON(res, 404, { error: 'Usuário não encontrado.' });
+        if (target.admin) return sendJSON(res, 400, { error: 'A conta administradora não pode ser apagada.' });
+        await deleteUser(target.id); lastSeen.delete(target.id);
+        return sendJSON(res, 200, { ok: true });
+      }
+      return sendJSON(res, 404, { error: 'Rota admin não encontrada.' });
+    }
+    return sendJSON(res, 404, { error: 'Rota não encontrada.' });
+  } catch (e) {
+    console.error('[auth] erro:', e.message);
+    return sendJSON(res, 500, { error: 'Erro no servidor. Tenta de novo.' });
+  }
+}
+
+const server = http.createServer(async (req, res) => {
+  const pathname0 = new URL(req.url, 'http://x').pathname;
+  if (pathname0.startsWith('/api/')) { handleAuthAPI(req, res, pathname0); return; }
+  if (req.url.startsWith('/tts') || req.url.startsWith('/connect')) {
+    // Jogos só para quem está logado no InterLive
+    const logged = dbReady && await currentUserFromReq(req).catch(() => null);
+    if (!logged) { sendJSON(res, 401, { error: 'Faça login no InterLive para usar.' }); return; }
+  }
   if (req.url.startsWith('/tts')) { handleTTS(req, res); return; }
   if (req.url.startsWith('/connect')) {
     const u = new URL(req.url, 'http://x').searchParams.get('user') || '';
@@ -266,8 +492,12 @@ const server = http.createServer((req, res) => {
   } else { res.writeHead(404); res.end('404'); }
 });
 
-const wss = new WebSocketServer({ server });
+const wss = new WebSocketServer({ server, verifyClient: async (info, cb) => {
+  try { const u = dbReady && await currentUserFromReq(info.req); cb(!!u, 401, 'login necessario'); }
+  catch { cb(false, 401, 'login necessario'); }
+} });
 wss.on('connection', ws => { clients.add(ws); ws.on('close', () => clients.delete(ws));
   ws.send(JSON.stringify({ type: 'status', text: currentUser ? `Ouvindo @${currentUser}` : 'Digite seu @ e toque em Conectar' })); });
 
-server.listen(PORT, () => console.log(`Live Interativa da Jaed em http://localhost:${PORT}`));
+initDB().catch(e => console.error('[auth] Falha ao iniciar banco:', e.message))
+  .finally(() => server.listen(PORT, () => console.log(`InterLive em http://localhost:${PORT}`)));
