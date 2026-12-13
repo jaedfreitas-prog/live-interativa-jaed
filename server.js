@@ -420,7 +420,7 @@ async function grantProForApprovedPayment(pay) {
 // Validade do Pix: 30 min, formato ISO com fuso de Brasília (exigência do MP).
 function pixExpirationISO(ms = 30 * 60 * 1000) {
   const d = new Date(Date.now() + ms - 3 * 3600 * 1000);
-  return d.toISOString().replace(/\.\d{3}Z$/, '-03:00');
+  return d.toISOString().replace(/Z$/, '-03:00');
 }
 // Pix DIRETO: gera QR/copia-e-cola sem sair da plataforma (API de Pagamentos).
 async function createPixPayment(me, base) {
