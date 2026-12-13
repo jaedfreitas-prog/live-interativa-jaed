@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Live Interativa da Jaed — Todos os Jogos</title>
+<title>Mestre do Biscoito da Sorte | Live Interativa da Jaed</title>
 <style>
 *{box-sizing:border-box;margin:0;font-family:-apple-system,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:linear-gradient(180deg,#1a1033,#3b1163 60%,#5b1450);color:#fff;min-height:100dvh;display:flex;flex-direction:column}
@@ -51,9 +51,10 @@ h1{font-size:21px}.sub{opacity:.85;font-size:12.5px}
 .opt b{color:#25f4ee}.opt .v{float:right;color:#ffd166;font-weight:800}
 /* ===== Gênio da Lâmpada ===== */
 .lamp-scene{position:relative;width:100%;max-width:420px;height:430px;border-radius:22px;overflow:hidden;
- background:radial-gradient(ellipse at 78% 12%,rgba(255,240,190,.28),transparent 34%),
- radial-gradient(ellipse at 50% 108%,rgba(124,58,237,.55),transparent 62%),
- linear-gradient(180deg,#070b2e 0%,#141452 46%,#2a1060 78%,#3d1470 100%);
+ background:radial-gradient(ellipse at 78% 12%,rgba(255,240,190,.30),transparent 34%),
+ radial-gradient(ellipse at 50% 108%,rgba(220,38,38,.55),transparent 62%),
+ radial-gradient(ellipse at 12% 30%,rgba(245,158,11,.20),transparent 40%),
+ linear-gradient(180deg,#160409 0%,#2b0710 46%,#4a0d18 78%,#5f1220 100%);
  box-shadow:inset 0 0 60px rgba(0,0,0,.65),0 10px 30px rgba(0,0,0,.45)}
 .lamp-scene .stars{position:absolute;inset:0;background:
  radial-gradient(2px 2px at 12% 18%,#fff,transparent),radial-gradient(1.6px 1.6px at 28% 8%,#ffe9a8,transparent),
@@ -67,11 +68,11 @@ h1{font-size:21px}.sub{opacity:.85;font-size:12.5px}
 .lamp-scene .moon{position:absolute;top:22px;right:26px;width:52px;height:52px;border-radius:50%;
  background:radial-gradient(circle at 36% 34%,#fffbe8,#f7e7a1 58%,#e8cf7d);
  box-shadow:0 0 26px 8px rgba(255,238,170,.45)}
-.lamp-scene .moon::after{content:'';position:absolute;top:6px;left:26px;width:44px;height:44px;border-radius:50%;background:#10124a;opacity:.92}
+.lamp-scene .moon::after{content:'';position:absolute;top:6px;left:26px;width:44px;height:44px;border-radius:50%;background:transparent;opacity:0}
 .lamp-scene .dune{position:absolute;left:-10%;right:-10%;bottom:-46px;height:110px;border-radius:50%;
- background:radial-gradient(ellipse at 50% 0%,#6d4a9e,#2c1454 72%)}
+ background:radial-gradient(ellipse at 50% 0%,#7f1d2d,#2b0710 72%)}
 #genieWrap{position:absolute;left:50%;bottom:104px;width:230px;transform:translateX(-50%) scale(.92);
- transform-origin:50% 100%;transition:transform .7s cubic-bezier(.2,1.6,.4,1);filter:drop-shadow(0 8px 18px rgba(80,40,220,.55));z-index:3}
+ transform-origin:50% 100%;transition:transform .7s cubic-bezier(.2,1.6,.4,1);filter:drop-shadow(0 8px 18px rgba(220,38,38,.5));z-index:3}
 .lamp-scene.grant #genieWrap{transform:translateX(-50%) scale(1.13)}
 #genieWrap svg{width:100%;height:auto;display:block;animation:genieFloat 3.4s ease-in-out infinite}
 @keyframes genieFloat{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-9px) rotate(.6deg)}}
@@ -81,10 +82,10 @@ h1{font-size:21px}.sub{opacity:.85;font-size:12.5px}
 @keyframes lampFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 .lamp-scene.grant #lampWrap svg{animation:lampShake .65s ease-in-out}
 @keyframes lampShake{0%,100%{transform:rotate(0)}18%{transform:rotate(-7deg) translateY(-3px)}38%{transform:rotate(6deg)}58%{transform:rotate(-5deg) translateY(-2px)}78%{transform:rotate(3deg)}}
-.smoke{position:absolute;left:31%;bottom:118px;width:44px;height:44px;border-radius:50%;z-index:2;pointer-events:none;
- background:radial-gradient(circle at 38% 36%,rgba(216,180,254,.95),rgba(147,51,234,.55) 55%,rgba(59,130,246,.12) 78%,transparent);
+.smoke{position:absolute;left:44%;bottom:118px;width:44px;height:44px;border-radius:50%;z-index:2;pointer-events:none;
+ background:radial-gradient(circle at 38% 36%,rgba(254,243,199,.95),rgba(245,158,11,.5) 55%,rgba(220,38,38,.12) 78%,transparent);
  filter:blur(3px);opacity:0;animation:smokeRise 3.6s ease-out infinite}
-.smoke.s2{animation-delay:1.2s;left:28%}.smoke.s3{animation-delay:2.4s;left:34%}
+.smoke.s2{animation-delay:1.2s;left:40%}.smoke.s3{animation-delay:2.4s;left:48%}
 @keyframes smokeRise{0%{transform:translate(0,0) scale(.45);opacity:0}18%{opacity:.9}
  55%{transform:translate(26px,-92px) scale(1.5);opacity:.65}100%{transform:translate(58px,-178px) scale(2.5);opacity:0}}
 .lamp-scene.grant .smoke{animation-duration:1.5s}
@@ -92,25 +93,131 @@ h1{font-size:21px}.sub{opacity:.85;font-size:12.5px}
  background:radial-gradient(circle,#fff7cc,#fbbf24 60%,transparent);box-shadow:0 0 10px 3px rgba(251,191,36,.8);
  animation:sparkFly 1.15s ease-out forwards}
 @keyframes sparkFly{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
-#wish{position:relative;z-index:6;margin-top:12px;background:linear-gradient(160deg,#fff8e1,#ffe9b8);color:#4a2c00;
- border:2px solid #d4a017;border-radius:16px;padding:13px 15px;font-size:16.5px;text-align:center;max-width:94%;
- display:none;box-shadow:0 8px 22px rgba(0,0,0,.4);line-height:1.45}
+#wish{position:relative;z-index:6;margin-top:12px;background:linear-gradient(160deg,#fffdf4,#fff3d6);color:#7f1d1d;
+ border:2px dashed #dc2626;border-radius:6px;padding:13px 15px;font-size:16.5px;text-align:center;max-width:94%;
+ display:none;box-shadow:0 8px 22px rgba(0,0,0,.4);line-height:1.45;transform:rotate(-1.2deg)}
 #wish .tier{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:1px;padding:2px 10px;border-radius:999px;margin-bottom:6px}
 #wish .tier.comum{background:#e0e7ff;color:#3730a3}#wish .tier.raro{background:#ede9fe;color:#6d28d9}
 #wish .tier.lendario{background:linear-gradient(90deg,#f59e0b,#fbbf24);color:#451a03}
+.lantern{position:absolute;top:104px;width:46px;height:58px;border-radius:50%;z-index:2;pointer-events:none;
+ background:radial-gradient(ellipse at 38% 34%,#fca5a5,#ef4444 42%,#b91c1c 78%,#7f1d1d);
+ box-shadow:0 0 26px 6px rgba(239,68,68,.55),inset 0 0 14px rgba(127,29,29,.7);
+ transform-origin:50% -46px;animation:lanternSway 3.8s ease-in-out infinite}
+.lantern span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+ color:#fde68a;font-family:Georgia,serif;font-size:24px;font-weight:800;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.lantern::before{content:'';position:absolute;left:50%;top:-52px;width:2px;height:46px;background:rgba(253,230,138,.75);transform:translateX(-50%)}
+.lantern::after{content:'';position:absolute;left:50%;bottom:-24px;width:5px;height:22px;border-radius:3px;
+ background:linear-gradient(180deg,#f59e0b,#dc2626);transform:translateX(-50%);box-shadow:0 0 8px rgba(245,158,11,.8)}
+.lantern.l1{left:12px}.lantern.l2{right:12px;animation-delay:-1.9s}
+.lantern.l3{left:56px;top:76px;width:32px;height:41px;opacity:.85;animation-delay:-.9s}
+.lantern.l4{right:56px;top:76px;width:32px;height:41px;opacity:.85;animation-delay:-2.8s}
+.lantern.l3 span,.lantern.l4 span{font-size:16px}
+@keyframes lanternSway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
 .fall{position:absolute;font-size:40px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(340px) rotate(40deg);opacity:.2}}
+
+/* ===== Mestre: voz, movimento orgânico e trilha ===== */
+#genieControls{display:flex;gap:8px;padding:0 10px 6px}
+#genieControls button{flex:1;padding:12px 6px;border:0;border-radius:12px;font-weight:800;font-size:14.5px;
+ background:rgba(255,255,255,.14);color:#fff;border:2px solid rgba(255,255,255,.25)}
+#genieControls button.on{background:#7c3aed;border-color:#c084fc;box-shadow:0 0 14px rgba(168,85,247,.65)}
+#genieSay{position:absolute;top:14px;left:50%;transform:translateX(-50%) scale(.92);z-index:7;max-width:88%;
+ background:rgba(255,248,225,.96);color:#4a2c00;border:2px solid #d4a017;border-radius:16px;
+ padding:9px 13px;font-size:14.5px;font-weight:700;text-align:center;line-height:1.35;opacity:0;
+ transition:opacity .3s,transform .3s;pointer-events:none;box-shadow:0 8px 20px rgba(0,0,0,.45)}
+#genieSay.show{opacity:1;transform:translateX(-50%) scale(1)}
+#genieSay::after{content:'';position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);
+ border:5px solid transparent;border-top-color:#d4a017;border-bottom:0}
+/* corpo: respiração suave parado, balanço maior falando */
+#genieWrap.talking svg{animation:genieTalk .5s ease-in-out infinite}
+@keyframes genieTalk{0%,100%{transform:translateY(0) rotate(-1.1deg) scale(1.015)}
+ 50%{transform:translateY(-11px) rotate(1.1deg) scale(1.03)}}
+/* cabeça, braços, boca, sobrancelhas e olhos (grupos do SVG) */
+.g-head,.g-arm-l,.g-arm-r,.g-mouth,.g-brow,.g-eye{transform-box:view-box}
+.g-head{transform-origin:120px 112px;animation:headIdle 4.2s ease-in-out infinite}
+@keyframes headIdle{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg) translateY(-1.5px)}}
+#genieWrap.talking .g-head{animation:headTalk .62s ease-in-out infinite}
+@keyframes headTalk{0%,100%{transform:rotate(-2.6deg) translateY(0)}50%{transform:rotate(2.6deg) translateY(-3px)}}
+.g-arm-l{transform-origin:84px 150px;animation:armIdle 4.2s ease-in-out infinite}
+.g-arm-r{transform-origin:156px 150px;animation:armIdle 4.2s ease-in-out infinite reverse}
+@keyframes armIdle{0%,100%{transform:rotate(0deg)}50%{transform:rotate(1.6deg)}}
+#genieWrap.talking .g-arm-l{animation:armTalkL .58s ease-in-out infinite}
+#genieWrap.talking .g-arm-r{animation:armTalkR .58s ease-in-out infinite}
+@keyframes armTalkL{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-5deg) translateY(-2px)}}
+@keyframes armTalkR{0%,100%{transform:rotate(0deg)}50%{transform:rotate(5deg) translateY(-2px)}}
+.g-mouth{transform-origin:120px 104px;transition:transform .12s}
+#genieWrap.talking .g-mouth{animation:mouthTalk .26s ease-in-out infinite}
+@keyframes mouthTalk{0%,100%{transform:scaleY(.35)}45%{transform:scaleY(1.25)}70%{transform:scaleY(.7)}}
+.g-brow{transition:transform .25s}
+#genieWrap.talking .g-brow{animation:browTalk .8s ease-in-out infinite}
+@keyframes browTalk{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.g-eye{transform-origin:center;transform-box:fill-box;animation:blink 4.6s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+/* ===== Entrada (destrava áudio no iOS) + Gênio em tela cheia ===== */
+#enterGate{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+ background:radial-gradient(ellipse at 50% 30%,#7f1d2d,#1c0409 75%);text-align:center;padding:24px}
+#enterGate .lamp{font-size:84px;animation:genieFloat 3s ease-in-out infinite}
+#enterGate h2{font-size:27px}#enterGate p{opacity:.88;font-size:15px;line-height:1.5;max-width:320px}
+#enterBtn{padding:18px 54px;border:0;border-radius:999px;font-size:22px;font-weight:800;color:#451a03;cursor:pointer;
+ background:linear-gradient(90deg,#f59e0b,#fcd34d);box-shadow:0 10px 30px rgba(245,158,11,.5)}
+#enterBtn:active{transform:scale(.96)}
+body.genie-full{overflow:hidden}
+body.genie-full header h1,body.genie-full header .sub,body.genie-full #bar,
+body.genie-full #testbar,body.genie-full #status,body.genie-full #rank,body.genie-full #feed,
+body.genie-full #gtitle,body.genie-full #how,body.genie-full #say{display:none!important}
+body.genie-full header{padding:0}
+body.genie-full #viewers{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%);z-index:30;margin:0}
+#makeWish{display:none}
+body.genie-full #makeWish{display:block;position:fixed;top:calc(env(safe-area-inset-top,0px) + 54px);left:50%;
+ transform:translateX(-50%);z-index:30;pointer-events:none;
+ font-family:Georgia,'Times New Roman',serif;font-size:clamp(21px,6.4vw,32px);font-weight:800;letter-spacing:.3px;line-height:1.15;text-align:center;max-width:96vw;
+ background:linear-gradient(180deg,#fff7cc 0%,#fcd34d 42%,#f59e0b 72%,#b45309 100%);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 2px 3px rgba(0,0,0,.65)) drop-shadow(0 0 14px rgba(251,191,36,.55));
+ animation:makeWishGlow 2.8s ease-in-out infinite}
+@keyframes makeWishGlow{0%,100%{filter:drop-shadow(0 2px 3px rgba(0,0,0,.65)) drop-shadow(0 0 9px rgba(251,191,36,.4))}
+ 50%{filter:drop-shadow(0 2px 3px rgba(0,0,0,.65)) drop-shadow(0 0 20px rgba(251,191,36,.8))}}
+#makeWish .makeWishSub{font-size:clamp(14px,4.2vw,19px);margin-top:2px;letter-spacing:1px;background:linear-gradient(180deg,#fff7cc,#fcd34d 45%,#f59e0b 75%,#b45309);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.genie-full #game{padding:0}
+body.genie-full #ghead{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:10px;z-index:30}
+body.genie-full #ghead>div:last-child{display:none}
+body.genie-full #back{background:rgba(0,0,0,.4);padding:8px 11px;font-size:13px;opacity:.85}
+#testReply{display:none}
+body.genie-full.demo-on #testReply{display:block;position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:10px;z-index:30;max-width:98px;line-height:1.2;background:rgba(0,0,0,.4);color:#fff;border:0;border-radius:10px;padding:8px 9px;font-size:12.5px;font-weight:700;opacity:.9}
+body.genie-full #stage{min-height:100dvh}
+body.genie-full .lamp-scene{width:100%;max-width:none;height:100dvh;border-radius:0}
+body.genie-full .lamp-scene .moon{top:calc(env(safe-area-inset-top,0px) + 118px);right:16px;width:44px;height:44px}
+body.genie-full .lamp-scene .moon::after{width:37px;height:37px;left:22px;top:5px}
+body.genie-full #genieWrap{top:26dvh;bottom:auto;width:min(58vw,32dvh,320px);transform-origin:50% 0}
+body.genie-full #lampWrap{width:min(66vw,34dvh,400px);bottom:13dvh}
+body.genie-full .smoke{bottom:29dvh;left:44%}
+body.genie-full .smoke.s2{left:40%}body.genie-full .smoke.s3{left:48%}
+body.genie-full #genieSay{top:auto;bottom:calc(13dvh + min(37vw,19.3dvh) + 8px);max-width:80%;font-size:13.5px;padding:7px 11px}
+body.genie-full #genieSay::after{bottom:auto;top:-9px;border-top-color:transparent;border-bottom-color:#d4a017}
+body.genie-full #wish{position:absolute;bottom:calc(13dvh + min(37vw,19.3dvh) + 8px);left:50%;transform:translateX(-50%) rotate(-1.2deg);width:min(80%,340px);margin:0;padding:8px 11px;font-size:13.5px;line-height:1.35;border-radius:13px;z-index:7}
+body.genie-full #wish .tier{font-size:10px;margin-bottom:3px;padding:1px 8px}
+body.genie-full #wishCount{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);left:50%;transform:translateX(-50%);
+ background:rgba(0,0,0,.45);padding:5px 14px;border-radius:999px;font-weight:700;white-space:nowrap}
+body.demo-on.genie-full #wishCount{bottom:calc(env(safe-area-inset-bottom,0px) + 68px)}
+/* campo de comentário só no teste/demo */
+#demoComment{display:none}
+body.demo-on.genie-full #demoComment{display:flex;gap:8px;position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);z-index:40}
+#demoComment input{flex:1;min-width:0;padding:13px 14px;border-radius:999px;border:2px solid rgba(212,160,23,.8);
+ background:rgba(10,6,35,.88);color:#fff;font-size:16px;outline:none}
+#demoComment input::placeholder{color:rgba(255,255,255,.65)}
+#demoComment button{padding:13px 18px;border:0;border-radius:999px;font-weight:800;font-size:15px;color:#451a03;
+ background:linear-gradient(90deg,#f59e0b,#fcd34d);cursor:pointer}
 #win{position:fixed;inset:0;display:none;place-items:center;background:rgba(0,0,0,.78);font-size:30px;font-weight:800;text-align:center;padding:22px;z-index:9;line-height:1.4}
 </style></head><body>
-<header><h1>🐱 Live Interativa da Jaed</h1><div class="sub">Todos os nossos jogos — quem comanda é quem está assistindo!</div><div id="viewers">👁️ — online</div></header>
+<header><h1>🐱 Live Interativa da Jaed</h1><div class="sub">Todos os nossos jogos — quem comanda é quem está assistindo!</div><div id="viewers">👁️ — online</div><div id="makeWish">Cada 🎁 é um desejo<div class="makeWishSub">✨ Faça um desejo ✨</div></div></header>
 <div id="bar"><input id="user" placeholder="Seu @ do TikTok" value="jaedfreitas"><button id="go">Conectar</button></div>
-<div id="testbar"><button id="test">🧪 Testar sem conectar</button></div>
+<div id="testbar" style="padding-top:6px"><button id="test">🧪 Testar sem conectar</button></div>
 <div id="status">Escolhe um jogo 👇 (conecta pelo @, sem senha)</div>
 
 <div id="menu"></div>
 
 <div id="game">
-  <div id="ghead"><button id="back">⬅ Menu</button><div id="gtitle"></div><div style="font-size:30px">🐱</div></div>
+  <div id="ghead"><button id="back">⬅ Menu</button><button id="testReply">🧪 Testar resposta</button><div id="gtitle"></div><div style="font-size:30px">🐱</div></div>
   <div id="how"></div>
   <div id="stage"></div>
   <div id="say"></div>
@@ -119,6 +226,10 @@ h1{font-size:21px}.sub{opacity:.85;font-size:12.5px}
 <div id="rank">🏆 <b>Ranking da live:</b> <span id="ranklist">ninguém pontuou ainda — manda presente ou comenta!</span></div>
 <div id="feed"></div>
 <div id="win"></div>
+<div id="enterGate"><div class="lamp">🥠</div><h2>Mestre do Biscoito da Sorte</h2>
+<p>Toca em Entrar que o Mestre já te recebe falando, com a trilha de fundo tocando. 🎵</p>
+<button id="enterBtn">▶️ Entrar</button></div>
+<div id="demoComment"><input id="demoInput" placeholder="💬 Escreve um comentário pro Mestre..." autocomplete="off"><button id="demoSend">Enviar</button></div>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -330,7 +441,7 @@ const misterio={ico:'🔎',nome:'Mistério do Sumiço',desc:'Chat vota nas pista
     if(hidden.length&&this.phase==='clues')this.reveal(e,hidden[0]);}
  }};
 
-/* ===== 9. Gênio da Lâmpada ===== */
+/* ===== 9. Mestre do Biscoito da Sorte ===== */
 const DESEJOS={
  comum:['Hoje é o seu dia de brilhar ✨','Uma notícia boa está a caminho 📩','Seu sorriso abre portas 🚪✨',
   'A praia te espera 🌊','Alguém especial pensa em você hoje 💞','Sua semana vai ser leve e feliz 🍀',
@@ -341,132 +452,358 @@ const DESEJOS={
  lendario:['👑 DESEJO LENDÁRIO: prosperidade e abundância para a sua família inteira! 💎',
   '👑 DESEJO LENDÁRIO: o maior sonho da sua vida começa a se realizar agora! 🌠',
   '👑 DESEJO LENDÁRIO: saúde, amor e sucesso em tudo que você tocar! ✨🏆']};
-const GENIE_SVG=`<svg viewBox="0 0 240 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gênio da lâmpada">
+const GENIE_SVG=`<svg viewBox="0 0 240 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mestre chinês do biscoito da sorte">
 <defs>
-<linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset=".55" stop-color="#38bdf8"/><stop offset="1" stop-color="#0369a1"/></linearGradient>
-<linearGradient id="vest" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#581c87"/></linearGradient>
-<linearGradient id="goldG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fef3c7"/><stop offset=".5" stop-color="#f59e0b"/><stop offset="1" stop-color="#b45309"/></linearGradient>
-<radialGradient id="smokeTail" cx=".5" cy=".2" r=".9"><stop offset="0" stop-color="#c084fc" stop-opacity=".95"/><stop offset=".6" stop-color="#7c3aed" stop-opacity=".75"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></radialGradient>
+<linearGradient id="skinM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe3c2"/><stop offset=".55" stop-color="#f7c491"/><stop offset="1" stop-color="#e89b5f"/></linearGradient>
+<linearGradient id="robeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ef4444"/><stop offset=".55" stop-color="#b91c1c"/><stop offset="1" stop-color="#7f1d1d"/></linearGradient>
+<linearGradient id="goldM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#f5b921"/><stop offset="1" stop-color="#b45309"/></linearGradient>
+<linearGradient id="beardG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#e5e7eb"/><stop offset="1" stop-color="#c9ced6"/></linearGradient>
+<linearGradient id="hatG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#374151"/><stop offset="1" stop-color="#111827"/></linearGradient>
 </defs>
-<!-- cauda de fumaça -->
-<path d="M78 238 C70 268 96 282 118 292 C132 298 140 300 148 300 C128 288 122 272 128 254 C134 236 152 230 162 240 C150 224 128 218 108 224 C90 229 82 230 78 238 Z" fill="url(#smokeTail)"/>
-<path d="M92 246 C104 262 128 266 146 258 C132 276 104 274 92 246Z" fill="#a78bfa" opacity=".55"/>
-<!-- tronco -->
-<path d="M74 150 C70 196 82 228 104 244 L140 244 C162 228 172 196 168 150 C150 136 92 136 74 150Z" fill="url(#skin)"/>
-<!-- colete roxo aberto -->
-<path d="M74 150 C70 196 82 228 104 244 L116 244 C104 214 100 180 104 146 C92 144 82 146 74 150Z" fill="url(#vest)"/>
-<path d="M168 150 C172 196 162 228 140 244 L128 244 C140 214 144 180 140 146 C152 144 162 146 168 150Z" fill="url(#vest)"/>
-<path d="M104 146 C100 180 104 214 116 244" fill="none" stroke="url(#goldG)" stroke-width="5" stroke-linecap="round"/>
-<path d="M140 146 C144 180 140 214 128 244" fill="none" stroke="url(#goldG)" stroke-width="5" stroke-linecap="round"/>
-<!-- peitoral / abdômen -->
-<path d="M104 168 C112 160 132 160 140 168" fill="none" stroke="#0369a1" stroke-width="3" opacity=".5" stroke-linecap="round"/>
-<path d="M122 176 L122 226" stroke="#0369a1" stroke-width="3" opacity=".35" stroke-linecap="round"/>
-<path d="M106 198 C116 204 130 204 138 198" fill="none" stroke="#0369a1" stroke-width="3" opacity=".35" stroke-linecap="round"/>
-<!-- cinto dourado -->
-<path d="M96 240 L148 240 L144 256 L100 256Z" fill="url(#goldG)"/>
-<circle cx="122" cy="248" r="8" fill="#dc2626" stroke="#fde68a" stroke-width="2.5"/>
-<!-- braços cruzados -->
-<path d="M70 158 C52 172 48 196 60 212 C70 224 92 222 108 208 L122 196 L112 182 L96 194 C84 202 72 202 68 194 C64 186 72 174 84 166Z" fill="url(#skin)"/>
-<path d="M172 158 C190 172 194 196 182 212 C172 224 150 222 134 208 L120 196 L130 182 L146 194 C158 202 170 202 174 194 C178 186 170 174 158 166Z" fill="url(#skin)"/>
-<!-- braceletes dourados -->
-<path d="M60 204 L76 216 L70 226 L54 214Z" fill="url(#goldG)"/>
-<path d="M182 204 L166 216 L172 226 L188 214Z" fill="url(#goldG)"/>
-<!-- pescoço e cabeça -->
-<rect x="110" y="118" width="24" height="30" rx="9" fill="url(#skin)"/>
-<ellipse cx="122" cy="92" rx="37" ry="40" fill="url(#skin)"/>
-<!-- orelhas pontudas -->
-<path d="M86 88 L62 74 L80 106Z" fill="url(#skin)"/>
-<path d="M158 88 L182 74 L164 106Z" fill="url(#skin)"/>
-<!-- brinco de argola -->
-<circle cx="84" cy="112" r="8" fill="none" stroke="url(#goldG)" stroke-width="4"/>
-<!-- barba -->
-<path d="M96 112 C100 134 112 146 122 152 C132 146 144 134 148 112 C140 126 104 126 96 112Z" fill="#1e3a8a"/>
-<path d="M114 140 C118 152 126 152 130 140 L122 162Z" fill="#1e3a8a"/>
-<!-- rosto -->
-<path d="M98 84 C104 79 112 79 116 84" fill="none" stroke="#082f49" stroke-width="4" stroke-linecap="round"/>
-<path d="M128 84 C132 79 140 79 146 84" fill="none" stroke="#082f49" stroke-width="4" stroke-linecap="round"/>
-<ellipse cx="107" cy="94" rx="5.5" ry="7" fill="#082f49"/><ellipse cx="137" cy="94" rx="5.5" ry="7" fill="#082f49"/>
-<circle cx="109" cy="91" r="2" fill="#fff"/><circle cx="139" cy="91" r="2" fill="#fff"/>
-<path d="M122 96 C119 104 119 108 124 110" fill="none" stroke="#0369a1" stroke-width="3" stroke-linecap="round"/>
-<path d="M106 118 C114 127 130 127 138 118 C130 133 114 133 106 118Z" fill="#fff"/>
-<!-- turbante roxo -->
-<path d="M82 74 C78 38 100 18 122 18 C146 18 166 40 162 74 C146 60 98 60 82 74Z" fill="url(#vest)"/>
-<path d="M82 74 C98 60 146 60 162 74 C164 84 158 90 148 86 C132 78 112 78 96 86 C86 90 80 84 82 74Z" fill="#7e22ce"/>
-<path d="M94 34 C108 24 136 24 150 36" fill="none" stroke="#c084fc" stroke-width="5" stroke-linecap="round" opacity=".8"/>
-<path d="M88 52 C104 40 140 40 156 54" fill="none" stroke="#9333ea" stroke-width="5" stroke-linecap="round"/>
-<!-- joia e pena do turbante -->
-<path d="M122 30 L136 48 L122 68 L108 48Z" fill="#dc2626" stroke="url(#goldG)" stroke-width="3.5"/>
-<path d="M122 38 L130 48 L122 60 L114 48Z" fill="#f87171"/>
-<path d="M136 34 C154 12 176 6 190 14 C176 16 162 28 152 46 C146 40 140 37 136 34Z" fill="#14b8a6"/>
-<path d="M140 38 C158 22 174 16 186 16" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
-</svg>`;
-const LAMP_SVG=`<svg viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lâmpada mágica dourada">
+<!-- braço esquerdo apresentando o biscoito -->
+<g class="g-arm-l">
+<path d="M88 142 C64 148 46 164 36 186 L58 200 C66 184 78 172 94 166Z" fill="url(#robeG)"/>
+<path d="M36 186 L58 200 L52 212 L30 198Z" fill="url(#goldM)" stroke="#92400e" stroke-width="1.6"/>
+<path d="M38 198 C26 200 16 192 18 182 C19 176 27 175 30 181 L34 170 C36 164 44 166 43 173 L42 184 L50 176 C54 171 61 177 56 183 L46 194 C44 197 41 198 38 198Z" fill="url(#skinM)"/>
+</g>
+<!-- braço direito apresentando o biscoito -->
+<g class="g-arm-r">
+<path d="M152 142 C176 148 194 164 204 186 L182 200 C174 184 162 172 146 166Z" fill="url(#robeG)"/>
+<path d="M204 186 L182 200 L188 212 L210 198Z" fill="url(#goldM)" stroke="#92400e" stroke-width="1.6"/>
+<path d="M202 198 C214 200 224 192 222 182 C221 176 213 175 210 181 L206 170 C204 164 196 166 197 173 L198 184 L190 176 C186 171 179 177 184 183 L194 194 C196 197 199 198 202 198Z" fill="url(#skinM)"/>
+</g>
+<!-- roupa chinesa vermelha e dourada -->
+<path d="M120 116 C92 116 74 136 68 176 L64 292 L176 292 L172 176 C166 136 148 116 120 116Z" fill="url(#robeG)"/>
+<ellipse cx="94" cy="196" rx="20" ry="58" fill="#fca5a5" opacity=".22" transform="rotate(-6 94 196)"/>
+<path d="M96 122 L120 158 L144 122 L156 132 L120 178 L84 132Z" fill="url(#goldM)" stroke="#92400e" stroke-width="1.6"/>
+<path d="M104 126 L120 148 L136 126 L120 136Z" fill="#fff7e0"/>
+<!-- desenhos dourados na roupa -->
+<g fill="none" stroke="#fcd34d" stroke-width="2.6" opacity=".8" stroke-linecap="round">
+<path d="M76 206 C86 198 96 206 88 214 C82 220 74 214 79 208"/>
+<path d="M164 206 C154 198 144 206 152 214 C158 220 166 214 161 208"/>
+<path d="M74 252 C84 244 94 252 86 260"/>
+<path d="M166 252 C156 244 146 252 154 260"/></g>
+<circle cx="82" cy="232" r="4" fill="#fcd34d" opacity=".85"/><circle cx="158" cy="232" r="4" fill="#fcd34d" opacity=".85"/>
+<!-- cinto dourado com medalhão da sorte -->
+<path d="M66 272 L174 272 L175 292 L65 292Z" fill="#451a03"/>
+<path d="M66 272 L174 272 L174 279 L66 279Z" fill="url(#goldM)"/>
+<circle cx="120" cy="282" r="13" fill="#dc2626" stroke="url(#goldM)" stroke-width="3"/>
+<text x="120" y="288" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="800" fill="#fde68a">福</text>
+<!-- cabeça -->
+<g class="g-head">
+<rect x="106" y="100" width="28" height="26" rx="9" fill="url(#skinM)"/>
+<ellipse cx="79" cy="80" rx="9" ry="13" fill="url(#skinM)"/>
+<ellipse cx="161" cy="80" rx="9" ry="13" fill="url(#skinM)"/>
+<ellipse cx="120" cy="78" rx="42" ry="46" fill="url(#skinM)"/>
+<ellipse cx="104" cy="64" rx="15" ry="24" fill="#fff1de" opacity=".55" transform="rotate(-10 104 64)"/>
+<!-- barba branca longa -->
+<path d="M84 84 C80 122 88 158 104 188 C112 202 116 214 120 224 C124 214 128 202 136 188 C152 158 160 122 156 84 C150 106 140 118 120 118 C100 118 90 106 84 84Z" fill="url(#beardG)"/>
+<path d="M98 128 C100 156 106 182 114 202 M142 128 C140 156 134 182 126 202 M120 132 C120 162 120 192 120 212" fill="none" stroke="#b6bcc7" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>
+<!-- cabelo branco nas laterais -->
+<path d="M80 62 C74 84 76 104 84 116 C80 96 82 78 88 66Z" fill="url(#beardG)"/>
+<path d="M160 62 C166 84 164 104 156 116 C160 96 158 78 152 66Z" fill="url(#beardG)"/>
+<!-- chapéu tradicional chinês -->
+<path d="M70 52 C64 34 76 22 92 26 L88 48Z" fill="url(#hatG)"/>
+<path d="M170 52 C176 34 164 22 148 26 L152 48Z" fill="url(#hatG)"/>
+<circle cx="76" cy="36" r="5" fill="url(#goldM)"/><circle cx="164" cy="36" r="5" fill="url(#goldM)"/>
+<path d="M78 58 C80 30 98 16 120 16 C142 16 160 30 162 58 C140 48 100 48 78 58Z" fill="#b91c1c"/>
+<path d="M78 58 C100 48 140 48 162 58 L160 68 C138 58 102 58 80 68Z" fill="url(#hatG)"/>
+<path d="M80 63 C102 53 138 53 160 63" fill="none" stroke="url(#goldM)" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="120" cy="13" r="8" fill="url(#goldM)" stroke="#92400e" stroke-width="1.8"/>
+<circle cx="117" cy="10" r="2.6" fill="#fffbe8"/>
+<circle cx="120" cy="40" r="11" fill="#7f1d1d" stroke="url(#goldM)" stroke-width="2.6"/>
+<text x="120" y="45.5" text-anchor="middle" font-family="Georgia,serif" font-size="12" font-weight="800" fill="#fde68a">福</text>
+<!-- sobrancelhas brancas expressivas -->
+<path class="g-brow" d="M94 72 C101 65 111 64 116 69" fill="none" stroke="#f8fafc" stroke-width="6" stroke-linecap="round"/>
+<path class="g-brow" d="M124 69 C129 64 139 65 146 72" fill="none" stroke="#f8fafc" stroke-width="6" stroke-linecap="round"/>
+<!-- olhos felizes -->
+<g class="g-eye"><ellipse cx="105" cy="82" rx="7" ry="8.5" fill="#fff"/><circle cx="106.5" cy="83.5" r="3.6" fill="#1f2937"/><circle cx="107.8" cy="82" r="1.4" fill="#fff"/></g>
+<g class="g-eye"><ellipse cx="135" cy="82" rx="7" ry="8.5" fill="#fff"/><circle cx="136.5" cy="83.5" r="3.6" fill="#1f2937"/><circle cx="137.8" cy="82" r="1.4" fill="#fff"/></g>
+<path d="M94 90 C98 94 102 95 106 94 M134 94 C138 95 142 94 146 90" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<!-- nariz e bochechas rosadas -->
+<path d="M121 84 C117 92 117 97 123 98" fill="none" stroke="#c2692e" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="93" cy="97" rx="8" ry="5" fill="#fb923c" opacity=".55"/>
+<ellipse cx="147" cy="97" rx="8" ry="5" fill="#fb923c" opacity=".55"/>
+<!-- bigode branco -->
+<path d="M118 100 C106 96 94 100 88 110 C98 110 110 108 118 104Z" fill="url(#beardG)"/>
+<path d="M122 100 C134 96 146 100 152 110 C142 110 130 108 122 104Z" fill="url(#beardG)"/>
+<!-- sorriso (mexe ao falar) -->
+<g class="g-mouth"><path d="M104 103 C111 113 129 113 136 103 C134 116 128 121 120 121 C112 121 106 116 104 103Z" fill="#7f1d1d"/><path d="M106 105 C112 111 128 111 134 105 C132 110 127 113 120 113 C113 113 108 110 106 105Z" fill="#fff"/><ellipse cx="120" cy="118" rx="6.5" ry="3" fill="#f43f5e"/></g>
+</g></svg>`;
+const LAMP_SVG=`<svg viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Biscoito da sorte gigante">
 <defs>
-<linearGradient id="goldLamp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7cc"/><stop offset=".28" stop-color="#fcd34d"/><stop offset=".58" stop-color="#d97706"/><stop offset=".82" stop-color="#92400e"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
-<linearGradient id="goldDark" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset=".5" stop-color="#fbbf24"/><stop offset="1" stop-color="#92400e"/></linearGradient>
-<radialGradient id="lampGlow" cx=".42" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".45" stop-color="#fde68a" stop-opacity=".35"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></radialGradient>
+<linearGradient id="cookieG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde0a3"/><stop offset=".38" stop-color="#f2b95e"/><stop offset=".75" stop-color="#d98a2b"/><stop offset="1" stop-color="#a85d12"/></linearGradient>
+<linearGradient id="cookieSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c97a1e"/><stop offset=".5" stop-color="#f6c26b"/><stop offset="1" stop-color="#b96a14"/></linearGradient>
+<radialGradient id="cookieGlow" cx=".5" cy=".35" r=".72"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset=".5" stop-color="#fde68a" stop-opacity=".32"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></radialGradient>
 </defs>
-<ellipse cx="150" cy="152" rx="104" ry="13" fill="#000" opacity=".4"/>
-<!-- alça -->
-<path d="M214 74 C252 58 274 82 262 108 C254 126 232 128 218 116" fill="none" stroke="url(#goldDark)" stroke-width="13" stroke-linecap="round"/>
-<path d="M214 74 C252 58 274 82 262 108" fill="none" stroke="#fde68a" stroke-width="4" stroke-linecap="round" opacity=".8"/>
-<!-- bico -->
-<path d="M86 92 C52 92 26 78 12 52 C10 47 15 43 20 46 C44 60 66 66 92 66 C104 66 106 92 86 92Z" fill="url(#goldLamp)"/>
-<ellipse cx="17" cy="49" rx="9" ry="6" fill="#78350f" transform="rotate(-38 17 49)"/>
-<ellipse cx="17" cy="49" rx="5" ry="3" fill="#451a03" transform="rotate(-38 17 49)"/>
-<!-- corpo -->
-<path d="M66 96 C66 66 104 50 150 50 C198 50 232 68 232 96 C232 122 198 140 150 140 C104 140 66 122 66 96Z" fill="url(#goldLamp)"/>
-<path d="M66 96 C66 66 104 50 150 50 C198 50 232 68 232 96 C232 122 198 140 150 140 C104 140 66 122 66 96Z" fill="url(#lampGlow)"/>
-<!-- gravuras decorativas -->
-<path d="M84 104 C116 122 184 122 214 102" fill="none" stroke="#92400e" stroke-width="3" opacity=".55" stroke-linecap="round"/>
-<path d="M92 116 C122 130 178 130 206 114" fill="none" stroke="#78350f" stroke-width="2.4" opacity=".45" stroke-linecap="round"/>
-<circle cx="116" cy="112" r="4" fill="#92400e" opacity=".6"/><circle cx="150" cy="118" r="4.6" fill="#92400e" opacity=".6"/><circle cx="184" cy="112" r="4" fill="#92400e" opacity=".6"/>
-<path d="M150 84 L160 98 L150 112 L140 98Z" fill="#dc2626" stroke="#fde68a" stroke-width="2.5"/>
-<!-- tampa e botão -->
-<path d="M112 54 C118 34 134 24 150 24 C166 24 182 34 188 54 C168 46 132 46 112 54Z" fill="url(#goldDark)"/>
-<path d="M112 54 C132 46 168 46 188 54 L184 62 C164 55 136 55 116 62Z" fill="#92400e"/>
-<rect x="145" y="12" width="10" height="14" rx="4" fill="url(#goldDark)"/>
-<circle cx="150" cy="10" r="9" fill="url(#goldLamp)" stroke="#92400e" stroke-width="2"/>
-<circle cx="147" cy="7" r="3" fill="#fffbe8"/>
-<!-- pé/base -->
-<path d="M118 138 L182 138 L192 152 L108 152Z" fill="url(#goldDark)"/>
-<rect x="100" y="150" width="100" height="8" rx="4" fill="#92400e"/>
-<!-- brilho metálico -->
-<ellipse cx="112" cy="76" rx="34" ry="13" fill="#fff" opacity=".38" transform="rotate(-14 112 76)"/>
-<ellipse cx="196" cy="70" rx="16" ry="7" fill="#fff" opacity=".25" transform="rotate(16 196 70)"/>
+<ellipse cx="150" cy="154" rx="112" ry="12" fill="#000" opacity=".45"/>
+<!-- faixinha de papel da sorte saindo do biscoito -->
+<g transform="rotate(9 158 44)">
+<path d="M146 52 L170 52 L174 4 L150 0Z" fill="#fffdf4" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 3"/>
+<path d="M152 40 L168 40 M153 30 L169 30 M154 20 L170 20" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/>
+<text x="161" y="14" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="800" fill="#dc2626">福</text>
+</g>
+<!-- prato vermelho com borda dourada -->
+<ellipse cx="150" cy="140" rx="120" ry="20" fill="#7f1d1d"/>
+<ellipse cx="150" cy="136" rx="120" ry="20" fill="#b91c1c" stroke="#f5b921" stroke-width="3.5"/>
+<ellipse cx="150" cy="134" rx="96" ry="14" fill="#991b1b"/>
+<!-- biscoito da sorte gigante dobrado -->
+<path d="M150 52 C132 30 96 24 72 42 C48 60 50 98 76 116 C100 132 134 124 150 100 C166 124 200 132 224 116 C250 98 252 60 228 42 C204 24 168 30 150 52Z" fill="url(#cookieG)" stroke="#8a4d0d" stroke-width="3"/>
+<path d="M150 52 C132 30 96 24 72 42 C48 60 50 98 76 116 C100 132 134 124 150 100 C166 124 200 132 224 116 C250 98 252 60 228 42 C204 24 168 30 150 52Z" fill="url(#cookieGlow)"/>
+<!-- dobra central e sombras -->
+<path d="M150 52 C142 68 142 84 150 100 C158 84 158 68 150 52Z" fill="#b96a14" opacity=".75"/>
+<path d="M76 52 C92 70 112 82 134 88 M224 52 C208 70 188 82 166 88" fill="none" stroke="#a85d12" stroke-width="3.4" stroke-linecap="round" opacity=".55"/>
+<path d="M66 92 C84 108 112 114 136 106 M234 92 C216 108 188 114 164 106" fill="none" stroke="#8a4d0d" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+<ellipse cx="98" cy="58" rx="30" ry="13" fill="#fff" opacity=".4" transform="rotate(-16 98 58)"/>
+<ellipse cx="202" cy="58" rx="30" ry="13" fill="#fff" opacity=".32" transform="rotate(16 202 58)"/>
+<g fill="#a85d12" opacity=".6"><circle cx="92" cy="82" r="2.6"/><circle cx="116" cy="66" r="2.2"/><circle cx="186" cy="66" r="2.2"/><circle cx="208" cy="82" r="2.6"/><circle cx="104" cy="102" r="2"/><circle cx="196" cy="102" r="2"/></g>
+<!-- medalhão da sorte no biscoito -->
+<circle cx="150" cy="82" r="17" fill="#dc2626" stroke="#fde68a" stroke-width="3"/>
+<text x="150" y="89" text-anchor="middle" font-family="Georgia,serif" font-size="17" font-weight="800" fill="#fde68a">福</text>
+<!-- brilhos dourados -->
+<g fill="#fde68a"><path d="M44 34 L47 43 L56 46 L47 49 L44 58 L41 49 L32 46 L41 43Z"/><path d="M256 30 L258.5 37.5 L266 40 L258.5 42.5 L256 50 L253.5 42.5 L246 40 L253.5 37.5Z"/><path d="M238 104 L240 110 L246 112 L240 114 L238 120 L236 114 L230 112 L236 110Z"/></g>
 </svg>`;
-const genio={ico:'🧞',nome:'Gênio da Lâmpada',desc:'Cada presente concede um desejo',
- how:'<b>Presente</b> = o Gênio concede um desejo no seu nome 🧞 • Presente maior = desejo mais raro • Comenta <b>desejo</b> pra pedir o seu',
- start(){this.count=0;this.render();say('Manda um presente e o Gênio concede seu desejo! 🧞');},
+const genio={ico:'🥠',nome:'Mestre do Biscoito da Sorte',desc:'Cada presente abre um biscoito da sorte',fullscreen:true,
+ how:'<b>Presente</b> = o Mestre abre um biscoito da sorte no seu nome 🥠 • Presente maior = sorte mais rara • Comenta <b>desejo</b> pra pedir a sua',
+ start(){this.count=0;this.render();say('Manda um presente e o Mestre abre seu biscoito da sorte! 🥠');},
  render(){$('stage').innerHTML=`<div class="lamp-scene" id="lampScene">
    <div class="stars"></div><div class="moon"></div><div class="dune"></div>
+   <div class="lantern l1"><span>福</span></div><div class="lantern l2"><span>福</span></div>
+   <div class="lantern l3"><span>福</span></div><div class="lantern l4"><span>福</span></div>
    <div class="smoke"></div><div class="smoke s2"></div><div class="smoke s3"></div>
+   <div id="genieSay"></div>
    <div id="genieWrap">${GENIE_SVG}</div>
    <div id="lampWrap">${LAMP_SVG}</div></div>
    <div id="wish"></div>
-   <div id="wishCount" style="margin-top:8px;opacity:.92">🧞 Desejos concedidos: ${this.count}</div>`;},
+   <div id="wishCount" style="margin-top:8px;opacity:.92">🥠 Biscoitos da sorte abertos: ${this.count}</div>`;},
  grant(e){this.count++;
    const coins=e.type==='gift'?(e.coins||1):0;
    const tier=coins>=100?'lendario':coins>=10?'raro':'comum';
-   const tierLabel={comum:'✨ DESEJO',raro:'💜 DESEJO RARO',lendario:'👑 DESEJO LENDÁRIO'}[tier];
+   const tierLabel={comum:'✨ SORTE',raro:'💜 SORTE RARA',lendario:'👑 SORTE LENDÁRIA'}[tier];
    const scene=$('lampScene'),w=$('wish');if(!scene||!w)return;
    scene.classList.remove('grant');void scene.offsetWidth;scene.classList.add('grant');
    setTimeout(()=>scene.classList.remove('grant'),2600);
    for(let i=0;i<(tier==='lendario'?42:tier==='raro'?28:16);i++){
      const sp=document.createElement('div');sp.className='spark';
-     sp.style.left=(26+Math.random()*14)+'%';sp.style.bottom='118px';
+     sp.style.left=(42+Math.random()*16)+'%';sp.style.bottom=document.body.classList.contains('genie-full')?'29dvh':'118px';
      sp.style.setProperty('--dx',(Math.random()*260-90)+'px');
      sp.style.setProperty('--dy',(-60-Math.random()*230)+'px');
      scene.appendChild(sp);setTimeout(()=>sp.remove(),1250);}
    const nome=e.nickname||e.user;
    w.style.display='block';
-   w.innerHTML=`<span class="tier ${tier}">${tierLabel}</span><br>🧞 <b>Seu desejo é uma ordem, ${nome}!</b><br>“${rnd(DESEJOS[tier])}”`;
-   say(`🧞 Desejo concedido para ${nome}!`);
-   const c=$('wishCount');if(c)c.textContent='🧞 Desejos concedidos: '+this.count;},
+   const frase=rnd(DESEJOS[tier]);
+   w.innerHTML=`<span class="tier ${tier}">${tierLabel}</span><br>🥠 <b>${nome}, sua sorte diz:</b><br>“${frase}”`;
+   genieSpeak(`Abri seu biscoito da sorte, ${nome}! ${frase}`,true,false);
+   const gb=$('genieSay');if(gb)gb.classList.remove('show'); /* o cartão do desejo já é o balão */
+   say(`🥠 Biscoito da sorte aberto para ${nome}!`);
+   const c=$('wishCount');if(c)c.textContent='🥠 Biscoitos da sorte abertos: '+this.count;},
  on(e){
   if(e.type==='gift'){addPoints(e.user,e.nickname,e.coins*2);this.grant(e);}
-  if(e.type==='chat'&&e.comment.trim().toLowerCase().includes('desejo'))this.grant(e);
+  else if(e.type==='chat'){
+    if(e.comment.trim().toLowerCase().includes('desejo'))this.grant(e);
+    else genieReact(e);}
+  else if(e.type==='follow')genieReact(e,'follow');
+  else if(e.type==='share')genieReact(e,'share');
  }};
+
+
+/* ===== Mestre: voz (mini IA) + movimento + trilha ===== */
+let audioUnlocked=false, genieSpeaking=false, speechQueue=[], speechToken=0, lastChatReply=0, currentUtterance=null, resumeTimer=null;
+const stripEmoji=t=>String(t||'').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu,'').replace(/\s+/g,' ').trim();
+function setTalking(on){const w=$('genieWrap');if(w)w.classList.toggle('talking',!!on);}
+let sayTimer=null;
+function genieBubble(text,hideWish){const b=$('genieSay');if(!b)return;
+  if(hideWish!==false){const w=$('wish');if(w)w.style.display='none';}
+  b.textContent='🥠 '+text;b.classList.add('show');
+  clearTimeout(sayTimer);sayTimer=setTimeout(()=>b.classList.remove('show'),5200);}
+function pickGenieVoice(){try{const vs=(speechSynthesis.getVoices()||[]).filter(v=>/^pt/i.test(v.lang));
+  const score=v=>{let n=/pt[-_]BR/i.test(v.lang)?4:0;
+    if(/enhanced|premium|natural|neural|siri/i.test(v.name))n+=6;
+    if(/luciana|francisca|camila|vitoria|vitória/i.test(v.name))n+=3;
+    if(v.localService)n+=1;return n;};
+  return vs.sort((a,b)=>score(b)-score(a))[0]||null;}catch(e){return null;}}
+if('speechSynthesis' in window){try{speechSynthesis.onvoiceschanged=()=>pickGenieVoice();}catch(e){}}
+function genieSpeak(text,priority,hideWish){
+  text=stripEmoji(text);if(!text)return;
+  genieBubble(text,hideWish);
+  /* voz externa não depende do speechSynthesis */
+  if(priority){speechQueue=speechQueue.filter(q=>q.priority);speechQueue.unshift({text,priority:true});}
+  else{if(speechQueue.length>=4)return;speechQueue.push({text,priority:false});}
+  processSpeech();
+}
+/* Voz principal: AntonioNeural via servidor (/tts). Reservas: Google Tradutor, voz do aparelho. */
+let genieAudio=null;
+function chunkText(t){const parts=[];let cur='';
+  for(const piece of t.split(/(?<=[.!?…])\s+/)){
+    if((cur+' '+piece).trim().length>170&&cur){parts.push(cur.trim());cur=piece;}
+    else cur=(cur+' '+piece).trim();
+    while(cur.length>170){let cut=cur.lastIndexOf(' ',170);if(cut<40)cut=170;
+      parts.push(cur.slice(0,cut).trim());cur=cur.slice(cut).trim();}}
+  if(cur)parts.push(cur);return parts.filter(Boolean);}
+function speakFallback(text,done){
+  if(!('speechSynthesis' in window)){done();return;}
+  const chunks=chunkText(text);let i=0;
+  const next=()=>{if(i>=chunks.length){done();return;}
+    const u=new SpeechSynthesisUtterance(chunks[i++]);
+    currentUtterance=u;u.lang='pt-BR';u.volume=1;
+    u.pitch=0.82+(i%2)*0.06;u.rate=0.97; /* grave leve, sem robô */
+    const v=pickGenieVoice();if(v)u.voice=v;
+    u.onstart=()=>setTalking(true);u.onend=next;u.onerror=next;
+    try{speechSynthesis.resume();}catch(e){}
+    speechSynthesis.speak(u);};
+  next();
+  setTimeout(done,Math.min(20000,2500+text.length*120));
+}
+/* Voz principal: AntonioNeural gerada no servidor da plataforma (GET /tts).
+   Reservas automáticas: Google Tradutor TTS, depois voz do aparelho. */
+async function edgeTTS(text){
+  const r=await fetch('/tts?text='+encodeURIComponent(text));
+  if(!r.ok)throw new Error('tts '+r.status);
+  const blob=await r.blob();
+  if(blob.size<500)throw new Error('tts vazio');
+  return blob;
+}
+function playAudioSrc(src,rate,done,onFail){
+  if(!genieAudio){genieAudio=new Audio();genieAudio.preload='auto';}
+  let settled=false;
+  const ok=()=>{if(settled)return;settled=true;done();};
+  const bad=()=>{if(settled)return;settled=true;onFail();};
+  genieAudio.onplaying=()=>setTalking(true);
+  genieAudio.onended=ok;genieAudio.onerror=bad;
+  genieAudio.src=src;genieAudio.volume=1;genieAudio.playbackRate=rate;
+  try{genieAudio.preservesPitch=false;genieAudio.webkitPreservesPitch=false;}catch(e){}
+  const p=genieAudio.play();if(p&&p.catch)p.catch(bad);
+  setTimeout(()=>{if(!settled&&genieAudio.paused&&genieAudio.readyState<3)bad();},7000);
+}
+function speakGoogle(text,done){
+  const chunks=chunkText(text);let i=0,playedAny=false;
+  const next=()=>{
+    if(i>=chunks.length){done();return;}
+    const chunk=chunks[i++];
+    playAudioSrc('https://translate.google.com/translate_tts?ie=UTF-8&tl=pt-BR&client=tw-ob&q='+encodeURIComponent(chunk),0.92,
+      ()=>{playedAny=true;next();},
+      ()=>speakFallback(chunks.slice(playedAny?i:i-1).join(' '),done));
+  };
+  next();
+}
+function speakItem(item){
+  genieSpeaking=true;
+  const token=++speechToken;
+  let finished=false;
+  const done=()=>{if(finished||token!==speechToken)return;finished=true;
+    genieSpeaking=false;currentUtterance=null;clearInterval(resumeTimer);
+    setTalking(false);processSpeech();};
+  const alive=()=>!finished&&token===speechToken;
+  edgeTTS(item.text).then(blob=>{
+    if(!alive())return;
+    const url=URL.createObjectURL(blob);
+    playAudioSrc(url,1,()=>{URL.revokeObjectURL(url);done();},
+      ()=>{URL.revokeObjectURL(url);if(alive())speakGoogle(item.text,done);});
+  }).catch(()=>{if(alive())speakGoogle(item.text,done);});
+  setTimeout(done,Math.min(30000,6000+item.text.length*160));
+}
+function processSpeech(){
+  if(!audioUnlocked||genieSpeaking||!speechQueue.length)return;
+  speakItem(speechQueue.shift());
+}
+const GENIE_REPLIES={
+  saudacao:['Saudações, {n}! As lanternas brilharam com a sua chegada.','Ora, ora... {n} chegou! Que os ventos da sorte soprem a seu favor.','Boa noite, {n}! O Mestre estava te esperando.','{n}! Que alegria te ver por aqui. Senta, que a magia vai começar.','Salve, {n}! O biscoito da sorte anunciou a sua vinda.'],
+  pergunta:['Boa pergunta, {n}... As estrelas dizem que sim, mas com paciência.','Hmm, {n}, isso nem o Mestre sabe... mas um presente pode revelar.','O futuro é um papelzinho dentro do biscoito, {n}. Continue acreditando.','Perguntou bem, {n}! A resposta vem quando você menos esperar.','{n}, meu poder é revelar a sorte. Manda um presente e descobre!','Consultei a lua, {n}: ela piscou pra você. Isso é bom sinal.'],
+  elogio:['Ah, {n}, você derrete até coração de mestre!','Obrigado, {n}! Mil anos guardando biscoitos da sorte valeram a pena.','{n}, seu elogio vale mais que ouro!','Você que é incrível, {n}! A live brilha com você aqui.','{n}, com um elogio desses eu até danço com as lanternas.'],
+  risada:['Ha! {n} riu, e as lanternas balançaram de alegria!','Sua risada espanta qualquer caranguejo, {n}!','{n}, rir assim faz a sorte virar confete.','Adoro quando você ri, {n}. A magia fica leve.'],
+  desejo:['Quer um desejo, {n}? Manda um presente que eu concedo na hora!','Sonhar é o primeiro passo, {n}. O segundo é um presentinho...','{n}, seu desejo está quase saindo do biscoito!','Feche os olhos e imagine, {n}. Agora manda o presente pra selar.'],
+  presente:['Presente? {n}, meus olhos brilham só de ouvir!','Uma rosinha e o Mestre já fica feliz, {n}.','{n}, presente na mão, biscoito aberto. É a regra da sorte!','Manda, {n}! Cada presente acende uma estrela nova.'],
+  amor:['Ah, o amor... {n}, até o Mestre suspira. Que ele te encontre logo!','{n}, quem ama de verdade já tem meio desejo concedido.','Coração apaixonado detectado, {n}. A lua está torcendo por você.','{n}, o amor é a sorte mais antiga do mundo. Cuide bem dele.'],
+  dinheiro:['Dinheiro, {n}? Que a prosperidade bata na sua porta com força!','{n}, vejo moedas brilhando no seu caminho. Continue firme!','Riqueza de verdade é saúde e paz, {n}. O resto vem junto.','{n}, um desejo de prosperidade saindo do forno... digo, do biscoito!'],
+  tristeza:['Não fica assim, {n}. O Mestre está aqui com você.','{n}, depois da noite mais escura, o sol sempre volta.','Receba um abraço quentinho, {n}. Vai ficar tudo bem.','{n}, sua tristeza não é maior que a sua força. Acredite.'],
+  cidade:['{n}, um abraço pra sua cidade inteira! Que ela brilhe hoje.','De onde você fala, {n}, a magia chega voando.','{n}, sua terra tem sorte de ter você.'],
+  follow:['Um novo seguidor! Bem-vindo à casa da sorte, {n}!','{n} seguiu a Jaed! Que a sorte te acompanhe!','{n} entrou pra família da sorte. Seja muito bem-vindo!'],
+  share:['{n} compartilhou a live! Que mil lanternas se acendam pra você!','Obrigado por espalhar a magia, {n}!'],
+  generico:['Interessante, {n}... As lanternas sussurram seu nome.','Ouvi você, {n}. A magia está no ar esta noite.','{n}, cada comentário seu faz as lanternas dançar.','Palavras sábias, {n}. O Mestre aprova!','{n}, continue falando. Adoro ouvir vocês.','Hmm, {n}... Isso merece um desejo, hein?','{n}, você chegou na hora certa. O biscoito da sorte estava te chamando.','Conta mais, {n}. O Mestre é todo ouvidos e barba branca.']};
+const _replyBag={};
+function pickReply(cat,nome){ /* embaralha e só repete depois de esgotar a categoria */
+  if(!_replyBag[cat]||!_replyBag[cat].length)
+    _replyBag[cat]=(GENIE_REPLIES[cat]||GENIE_REPLIES.generico).slice().sort(()=>Math.random()-.5);
+  return _replyBag[cat].pop().replace('{n}',nome);}
+function genieReact(e,kind,force){
+  const now=Date.now();
+  const cd=document.body.classList.contains('demo-on')?3000:6000;
+  if(!force&&now-lastChatReply<cd)return; /* responde quase tudo; campo do teste é imediato (force) */
+  const nome=stripEmoji(e.nickname||e.user)||'viajante';
+  let cat=kind||'generico';
+  if(!kind){
+    const raw=(e.comment||'').trim();const c=raw.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    if(!/[a-z]{2,}/.test(c))return; /* ignora números e letras soltas dos outros jogos */
+    if(/\b(oi|ola|eae|bom dia|boa tarde|boa noite|salve)\b/.test(c))cat='saudacao';
+    else if(/kkk|haha|rsrs|😂|🤣/.test(raw.toLowerCase()))cat='risada';
+    else if(/triste|chorando|mal|deprimid|cansad|sozinh|ansios/.test(c))cat='tristeza';
+    else if(/matelandia|parana|cidade|moro em|sou de|falo de/.test(c))cat='cidade';
+    else if(/amor|apaixonad|namorad|casar|marido|esposa|coracao partido/.test(c))cat='amor';
+    else if(/dinheiro|rica|rico|prosperidade|pix|salario|emprego/.test(c))cat='dinheiro';
+    else if(/lind|amo|amei|ador|perfeit|maravilhos|incrivel|top|melhor/.test(c))cat='elogio';
+    else if(/quero|queria|sonho|viajar|desejo/.test(c))cat='desejo';
+    else if(/presente|rosa|coracao|moeda/.test(c))cat='presente';
+    else if(raw.includes('?')||/^(como|quem|qual|quando|onde|por ?que|posso|voce|vc)\b/.test(c))cat='pergunta';
+  }
+  lastChatReply=now;
+  genieSpeak(pickReply(cat,nome),!!force);
+}
+
+/* ===== Trilha leve de fundo (WebAudio, sem arquivo) ===== */
+let musicOn=true,musicStarted=false,audioCtx=null,masterGain=null,droneNodes=[],musicTimer=null,echoSend=null;
+const HIJAZ=[293.66,311.13,369.99,392.00,440.00,466.16,554.37,587.33,698.46,739.99,880.00];
+let melodyIdx=4;
+function pluck(freq,vol,dur){
+  if(!audioCtx)return;const t=audioCtx.currentTime;
+  const o1=audioCtx.createOscillator(),o2=audioCtx.createOscillator(),g=audioCtx.createGain(),f=audioCtx.createBiquadFilter();
+  o1.type='triangle';o1.frequency.value=freq;
+  o2.type='sine';o2.frequency.value=freq*2;
+  const g2=audioCtx.createGain();g2.gain.value=.25;
+  f.type='lowpass';f.frequency.value=1800;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.015);
+  g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o1.connect(f);o2.connect(g2);g2.connect(f);f.connect(g);g.connect(masterGain);
+  if(echoSend)g.connect(echoSend);
+  o1.start(t);o2.start(t);o1.stop(t+dur+.1);o2.stop(t+dur+.1);
+}
+function scheduleNote(){
+  if(!musicOn)return;
+  melodyIdx=Math.max(0,Math.min(HIJAZ.length-1,melodyIdx+rnd([-2,-1,-1,0,1,1,2])));
+  pluck(HIJAZ[melodyIdx],.08,2.2);
+  if(Math.random()<.3)setTimeout(()=>musicOn&&pluck(HIJAZ[Math.max(0,melodyIdx-4)],.035,2.6),420);
+  musicTimer=setTimeout(scheduleNote,950+Math.random()*750);
+}
+function startMusic(){
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+  if(musicStarted){if(audioCtx)audioCtx.resume();return true;}
+  musicStarted=true;
+  if(!audioCtx){
+    audioCtx=new AC();
+    masterGain=audioCtx.createGain();masterGain.gain.value=0;masterGain.connect(audioCtx.destination);
+    /* eco suave */
+    const delay=audioCtx.createDelay(1);delay.delayTime.value=.34;
+    const fb=audioCtx.createGain();fb.gain.value=.32;
+    const wet=audioCtx.createGain();wet.gain.value=.35;
+    echoSend=audioCtx.createGain();echoSend.gain.value=1;
+    echoSend.connect(delay);delay.connect(fb);fb.connect(delay);delay.connect(wet);wet.connect(masterGain);
+  }
+  audioCtx.resume();
+  masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+  masterGain.gain.linearRampToValueAtTime(.16,audioCtx.currentTime+1.2);
+  /* drone leve em Ré */
+  [73.42,110,146.83].forEach((fr,i)=>{
+    const o=audioCtx.createOscillator(),g=audioCtx.createGain(),f=audioCtx.createBiquadFilter();
+    o.type=i?'sine':'triangle';o.frequency.value=fr;
+    f.type='lowpass';f.frequency.value=420;g.gain.value=i?.005:.008;
+    o.connect(f);f.connect(g);g.connect(masterGain);o.start();droneNodes.push(o);});
+  scheduleNote();
+  return true;
+}
+function stopMusic(){musicStarted=false;
+  clearTimeout(musicTimer);
+  droneNodes.forEach(o=>{try{o.stop();}catch(e){}});droneNodes=[];
+  if(audioCtx&&masterGain)masterGain.gain.linearRampToValueAtTime(0,audioCtx.currentTime+.6);
+}
 
 /* ===== Menu e navegação ===== */
 const GAMES=[batalha,concha,roda,memoria,rangers,velha,guardiao,misterio,genio];
@@ -474,9 +811,11 @@ let current=null;
 $('menu').innerHTML=GAMES.map((g,i)=>`<div class="card" data-i="${i}"><div class="ico">${g.ico}</div><b>${g.nome}</b><span>${g.desc}</span></div>`).join('');
 document.querySelectorAll('.card').forEach(c=>c.onclick=()=>openGame(GAMES[+c.dataset.i]));
 function openGame(g){if(current&&current.stop)current.stop();current=g;
+  document.body.classList.toggle('genie-full',!!g.fullscreen);
   $('menu').style.display='none';$('game').style.display='flex';
   $('gtitle').textContent=g.ico+' '+g.nome;$('how').innerHTML=g.how;g.start();}
 $('back').onclick=()=>{if(current&&current.stop)current.stop();current=null;
+  document.body.classList.remove('genie-full');
   $('game').style.display='none';$('menu').style.display='grid';say('');};
 
 /* ===== Eventos da live (WebSocket real) ===== */
@@ -505,11 +844,12 @@ $('go').onclick=async()=>{const u=$('user').value.trim();if(!u)return;
 let demoTimers=[];
 function startDemo(){
   if(demoTimers.length)return;
+  document.body.classList.add('demo-on');
   $('status').textContent='🧪 MODO TESTE — público simulado (escolhe um jogo!)';
   $('test').textContent='⏹️ Parar o teste';$('test').classList.add('on');
   const names=['Marina','Pedro','Ana','Lucas','Bia','Rafa','Gabi','Thiago','Lari','Enzo'];
   const gifts=[['Rosa',1],['Coração',5],['Sorvete',10],['Guarda-sol',20],['Coroa',100],['Foguete',500]];
-  const chats=['A','B','1','2','3','4','5','6','7','8','9','E','A','O','pega','desejo','PRAIA','16','12','3'];
+  const chats=['A','B','1','2','3','4','5','6','7','8','9','E','A','O','pega','desejo','PRAIA','16','12','3','oi mestre!','boa noite mestre','você concede meu desejo?','kkkk','que lindo!','quero viajar','mestre, vou ficar rica?','amei a live','oi Jaed!','qual é o seu poder?','sou de Matelândia!','estou triste hoje','quero um amor de verdade','manda prosperidade pra mim','oi mestre, tudo bem?'];
   let fakeViewers=40+Math.floor(Math.random()*80);
   handle({type:'viewers',count:fakeViewers});
   demoTimers.push(setInterval(()=>{fakeViewers=Math.max(5,fakeViewers+Math.floor(Math.random()*21)-8);
@@ -521,11 +861,64 @@ function startDemo(){
 }
 function stopDemo(){
   demoTimers.forEach(clearInterval);demoTimers=[];
+  document.body.classList.remove('demo-on');
   $('test').textContent='🧪 Testar sem conectar';$('test').classList.remove('on');
   $('viewers').textContent='👁️ — online';
   $('status').textContent='Teste parado. Conecta pelo @ ou testa de novo 👇';
 }
 $('test').onclick=()=>demoTimers.length?stopDemo():startDemo();
-if(new URLSearchParams(location.search).get('demo'))startDemo();
+const demoWanted=!!new URLSearchParams(location.search).get('demo');
+function unlockAudio(){
+  /* Chamado SINCRONAMENTE dentro do toque (click do Entrar / do botão de teste).
+     iOS/Safari só aceita a primeira fala criada e disparada dentro do gesto:
+     nada de setTimeout, fila assíncrona ou pointerdown antecipado. */
+  if(audioUnlocked){if(audioCtx)audioCtx.resume();
+    try{speechSynthesis.resume();}catch(e){} return;}
+  audioUnlocked=true;
+  speechQueue=[]; /* descarta falas velhas de antes do destrave */
+  genieSpeaking=false;speechToken++;
+  startMusic();
+  const saudacao='Eu sou o Mestre do Biscoito da Sorte! Manda um presente e eu abro um biscoito pra você!';
+  genieBubble(saudacao);
+  /* destrava o elemento de áudio dentro do toque (iOS) p/ tocar a voz Antonio depois */
+  if(!genieAudio){genieAudio=new Audio();genieAudio.preload='auto';}
+  try{genieAudio.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+    const p=genieAudio.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}
+  try{speechSynthesis.cancel();speechSynthesis.getVoices();}catch(e){}
+  speakItem({text:saudacao,priority:true}); /* voz Antonio, disparada no toque */
+  if(demoWanted)startDemo();
+}
+document.addEventListener('click',()=>{ /* rede de segurança, só click (gesto válido) */
+  if(!audioUnlocked)unlockAudio();
+  else{if(audioCtx)audioCtx.resume();try{speechSynthesis.resume();}catch(e){}}
+});
+$('enterBtn').onclick=()=>{$('enterGate').style.display='none';openGame(genio);unlockAudio();};
+/* Botão de teste: alterna comentário e presente/desejo, na hora, sem esperar o demo */
+let testTurn=0;const testGifts=[['Rosa',1],['Sorvete',10],['Coroa',100]];
+const testChats=['oi mestre, que lindo!','mestre, vou ficar rica?','kkkk amei a live','boa noite mestre!'];
+$('testReply').onclick=()=>{
+  if(!audioUnlocked){unlockAudio();return;}
+  const vez=testTurn++;
+  if(vez%2===0){ /* comentário comum: ele responde chamando pelo nome */
+    const c=testChats[Math.floor(vez/2)%testChats.length];
+    feed('💬 Jaed (teste): '+c);
+    genieReact({type:'chat',user:'jaed-teste',nickname:'Jaed',comment:c},null,true);
+  }else{ /* presente: concede o desejo falando */
+    const[g,coins]=testGifts[Math.floor(vez/2)%testGifts.length];
+    handle({type:'gift',user:'jaed-teste',nickname:'Jaed',gift:g,coins});
+  }
+};
+/* Campo de comentário da Jaed, só no teste/demo: Gênio responde falando */
+function sendDemoComment(){
+  const inp=$('demoInput'),comment=inp.value.trim();if(!comment)return;
+  inp.value='';inp.blur();
+  if(!audioUnlocked)unlockAudio();
+  feed('💬 Jaed: '+comment);
+  const e={type:'chat',user:'jaed-teste',nickname:'Jaed',comment};
+  if(comment.toLowerCase().includes('desejo'))genio.grant(e);
+  else genieReact(e,null,true);
+}
+$('demoSend').onclick=sendDemoComment;
+$('demoInput').addEventListener('keydown',ev=>{if(ev.key==='Enter')sendDemoComment();});
 renderRank();
 </script></body></html>
