@@ -481,27 +481,58 @@ body.in-game #proTop{display:none!important}
 #pixFallback{display:none;width:100%;margin-top:12px;border:2px solid rgba(37,244,238,.8);border-radius:18px;padding:15px 12px;
  background:linear-gradient(90deg,rgba(37,244,238,.2),rgba(124,58,237,.35));color:#ccfffb;font-size:17px;font-weight:1000;cursor:pointer}
 #pixFallback.on{display:block}
-#pixBox{display:none;margin-top:16px;padding:18px 14px;border-radius:22px;text-align:center;
- background:linear-gradient(165deg,rgba(37,244,238,.14),rgba(14,10,44,.85) 55%,rgba(254,44,85,.16));
- border:2px solid rgba(37,244,238,.65);box-shadow:0 0 30px rgba(37,244,238,.35),inset 0 1px 0 rgba(255,255,255,.2)}
-#pixBox.on{display:block}
-#pixBox h3{margin:0 0 6px;font-size:23px;color:#fff}
-#pixBox .pix-valor{font-size:34px;font-weight:1000;color:#fde047;line-height:1.1}
-#pixBox .pix-inst{margin:10px auto 14px;max-width:380px;line-height:1.5;color:#f5f0ff;font-size:15px}
-#pixQr{width:min(260px,78vw);aspect-ratio:1;border-radius:18px;background:#fff;padding:10px;box-shadow:0 0 26px rgba(37,244,238,.55)}
-#pixCode{width:100%;margin-top:14px;padding:12px;border-radius:14px;border:1.5px solid rgba(255,255,255,.35);
- background:rgba(0,0,0,.45);color:#ccfffb;font-size:12.5px;word-break:break-all;text-align:left;box-sizing:border-box}
-#pixCopy{width:100%;margin-top:10px;border:0;border-radius:16px;padding:16px 12px;font-size:18px;font-weight:1000;color:#04202b;cursor:pointer;
- background:linear-gradient(90deg,#25f4ee,#7c3aed);color:#fff;box-shadow:0 10px 28px rgba(124,58,237,.5)}
-#pixStatus{margin-top:14px;font-weight:900;color:#fde68a;line-height:1.45}
-#pixCountdown{margin-top:6px;font-size:14px;font-weight:800;opacity:.9}
-#pixNew{display:none;width:100%;margin-top:12px;border:0;border-radius:16px;padding:15px 12px;font-size:17px;font-weight:1000;color:#451a03;cursor:pointer;
+/* Tela cheia de depósito Pix (dentro da plataforma, sem abrir outra página) */
+#pixBox{display:none;position:fixed;inset:0;z-index:200;overflow-y:auto;-webkit-overflow-scrolling:touch;text-align:center;
+ padding:calc(env(safe-area-inset-top,0px) + 14px) 16px calc(34px + env(safe-area-inset-bottom,0px));
+ background:radial-gradient(circle at 50% -8%,rgba(37,244,238,.30),transparent 46%),radial-gradient(circle at 0 100%,rgba(254,44,85,.28),transparent 45%),linear-gradient(180deg,#070818,#0d0f38 55%,#1d0b45)}
+#pixBox.on{display:block;animation:pixIn .35s cubic-bezier(.22,1,.36,1)}
+@keyframes pixIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.pix-in{max-width:480px;margin:0 auto}
+.pix-top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+#pixClose{flex:0 0 auto;border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);color:#fff;
+ border-radius:999px;padding:10px 16px;font-size:15px;font-weight:900;cursor:pointer}
+.pix-top h3{flex:1;margin:0;font-size:24px;color:#fff;text-align:center}
+.pix-top .pix-logo{width:42px;height:42px;border-radius:12px;flex:0 0 auto;box-shadow:0 0 16px rgba(217,70,239,.65)}
+#pixBox .pix-valor{font-size:46px;font-weight:1000;color:#fde047;line-height:1.1;margin-top:14px;
+ text-shadow:0 0 24px rgba(253,224,71,.55)}
+#pixBox .pix-valor small{display:block;font-size:14px;font-weight:800;color:#f5f0ff;opacity:.85;margin-top:2px}
+.pix-steps{text-align:left;margin:16px 0 4px;padding:16px 16px 8px;border-radius:20px;
+ background:rgba(0,0,0,.32);border:1.5px solid rgba(167,139,250,.4)}
+.pix-steps div{display:flex;gap:10px;line-height:1.45;color:#e9e4ff;font-size:15px;margin-bottom:12px}
+.pix-steps .dot{flex:0 0 auto;width:9px;height:9px;border-radius:3px;margin-top:7px;
+ background:linear-gradient(135deg,#25f4ee,#fe2c55);box-shadow:0 0 10px rgba(37,244,238,.8)}
+.pix-steps b{color:#fff}
+.pix-steps .pix-auto{color:#7dd3fc;font-weight:800}
+.pix-qr-card{display:inline-block;margin-top:18px;padding:16px;border-radius:24px;background:#fff;
+ box-shadow:0 0 36px rgba(37,244,238,.55),0 18px 40px rgba(0,0,0,.55)}
+#pixQr{display:block;width:min(300px,76vw);aspect-ratio:1;border-radius:8px;background:#fff}
+#pixCopy{width:100%;margin-top:18px;border:0;border-radius:18px;padding:18px 12px;font-size:19px;font-weight:1000;cursor:pointer;
+ background:linear-gradient(90deg,#0ea5e9,#2563eb);color:#fff;box-shadow:0 12px 30px rgba(37,99,235,.5)}
+#pixCopy:active{transform:scale(.985)}
+#pixCode{width:100%;margin-top:14px;padding:12px;border-radius:14px;border:1.5px solid rgba(255,255,255,.3);
+ background:rgba(0,0,0,.45);color:#ccfffb;font-size:12.5px;word-break:break-all;text-align:left;box-sizing:border-box;
+ max-height:76px;overflow:hidden;position:relative}
+.pix-meta{margin-top:18px;padding:6px 16px;border-radius:20px;background:rgba(0,0,0,.32);
+ border:1.5px solid rgba(167,139,250,.35);text-align:left}
+.pix-meta .row{display:flex;justify-content:space-between;align-items:center;gap:14px;
+ padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:15px}
+.pix-meta .row:last-child{border-bottom:0}
+.pix-meta .k{color:#b9b0e8;font-weight:700;flex:0 0 auto}
+.pix-meta .v{color:#fff;font-weight:900;text-align:right;word-break:break-all}
+#pixOrderStatus{color:#f59e0b}
+#pixOrderStatus.ok{color:#4ade80}
+#pixOrderStatus.bad{color:#fb7185}
+#pixStatus{margin-top:16px;font-weight:900;color:#fde68a;line-height:1.45;font-size:16px}
+#pixCountdown{margin-top:8px;font-size:15px;font-weight:800;color:#e9e4ff;opacity:.95}
+#pixNew{display:none;width:100%;margin-top:14px;border:0;border-radius:16px;padding:16px 12px;font-size:17px;font-weight:1000;color:#451a03;cursor:pointer;
  background:linear-gradient(90deg,#fde047,#f59e0b,#fe2c55)}
 #pixNew.on{display:block}
-#pixSuccess{display:none}
+#pixSuccess{display:none;padding-top:8vh}
 #pixSuccess.on{display:block}
-#pixSuccess .big{font-size:64px;line-height:1}
-#pixEnter{width:100%;margin-top:14px;border:0;border-radius:16px;padding:16px 12px;font-size:19px;font-weight:1000;color:#451a03;cursor:pointer;
+#pixSuccess .big{font-size:84px;line-height:1;filter:drop-shadow(0 0 26px rgba(253,224,71,.8))}
+#pixSuccess h3{font-size:28px;margin:14px 0 8px}
+#pixBox .pix-inst{margin:10px auto 14px;max-width:400px;line-height:1.55;color:#f5f0ff;font-size:16px}
+#pixEnter{width:100%;margin-top:16px;border:0;border-radius:18px;padding:18px 12px;font-size:20px;font-weight:1000;color:#451a03;cursor:pointer;
  background:linear-gradient(90deg,#fde047,#f59e0b,#fe2c55);box-shadow:0 12px 32px rgba(254,44,85,.42)}
 #trialTimer{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);z-index:70;display:none;
  padding:5px 12px;border-radius:999px;background:rgba(0,0,0,.52);border:1px solid rgba(37,244,238,.65);color:#ccfffb;
@@ -1776,24 +1807,39 @@ body.in-game .hero,body.in-game .stats3,body.in-game .home-card,body.in-game .se
   </div>
   <button id="proSubscribe" type="button">Assinar agora</button>
   <button id="pixFallback" type="button">◆ Pagar Pix pela tela do Mercado Pago</button>
-  <div id="pixBox" aria-live="polite">
+  <div id="pixBox" role="dialog" aria-modal="true" aria-label="Finalizar pagamento Pix" aria-live="polite">
+   <div class="pix-in">
+    <div class="pix-top">
+      <button id="pixClose" type="button">⬅ Voltar</button>
+      <h3>Finalizar · Pix</h3>
+      <img class="pix-logo" src="/icons/icon-512.png" alt="Logo InterLive">
+    </div>
     <div id="pixPay">
-      <h3>◆ Pague com Pix aqui mesmo</h3>
-      <div class="pix-valor">R$ 9,90</div>
-      <p class="pix-inst">Abra o app do seu banco &gt; <b>Pix</b> &gt; <b>Ler QR code</b> e aponte para a tela — ou use o <b>Pix copia e cola</b> abaixo. O Pro libera sozinho assim que o pagamento cair. ✨</p>
-      <img id="pixQr" alt="QR code Pix para pagar o InterLive Pro">
-      <div id="pixCode"></div>
+      <div class="pix-steps">
+        <div><span class="dot"></span><span>Abra o app do seu banco, toque em <b>Pix</b> e <b>escaneie o QR code</b> abaixo — ou copie e cole o código para concluir.</span></div>
+        <div><span class="dot"></span><span>Este código só pode ser pago <b>uma vez</b>. Se precisar pagar de novo, gere um novo código.</span></div>
+        <div><span class="dot"></span><span class="pix-auto">Assim que o pagamento for confirmado, o Pro libera sozinho aqui na plataforma. ✨</span></div>
+      </div>
+      <div class="pix-valor">R$ 9,90<small>InterLive Pro · 1 mês</small></div>
+      <div class="pix-qr-card"><img id="pixQr" alt="QR code Pix para pagar o InterLive Pro"></div>
       <button id="pixCopy" type="button">📋 Copiar código Pix</button>
+      <div id="pixCode" aria-label="Código Pix copia e cola"></div>
       <div id="pixStatus">⏳ Aguardando o pagamento...</div>
       <div id="pixCountdown"></div>
       <button id="pixNew" type="button">Gerar novo código Pix</button>
+      <div class="pix-meta">
+        <div class="row"><span class="k">Status do pedido</span><span class="v" id="pixOrderStatus">Pendente</span></div>
+        <div class="row"><span class="k">Hora de criação</span><span class="v" id="pixCreatedAt">—</span></div>
+        <div class="row"><span class="k">Número do pedido</span><span class="v" id="pixOrderId">—</span></div>
+      </div>
     </div>
     <div id="pixSuccess">
       <div class="big">🎉</div>
       <h3>Pagamento confirmado! Pro liberado 🎉</h3>
-      <p class="pix-inst">Todos os 22 jogos estão liberados para você. Boas lives! 👑</p>
+      <p class="pix-inst">Status do pedido: <b>Confirmado ✅</b><br>Todos os 22 jogos estão liberados para você. Boas lives! 👑</p>
       <button id="pixEnter" type="button">Entrar e jogar 👑</button>
     </div>
+   </div>
   </div>
   <button id="proTrial" type="button">🥠 Testar por 2 minutos<small>Grátis, uma vez — só o Mestre do Biscoito da Sorte</small></button>
   <button id="proClose" type="button">Agora não</button>
@@ -5310,7 +5356,7 @@ function openProPlan(g,notice){pendingProGame=g;resetPixUI();
   $('proSubscribe').textContent=logged?'Assinar agora 👑':'Criar conta e assinar 👑';
   if(paymentActive===false)$('proPayNote').textContent='⏳ O pagamento online está em ativação. Você já pode criar sua conta aqui — o Pro libera assim que o pagamento estiver no ar (ou a administradora liberar manualmente). Nenhum valor é cobrado agora.';
   $('proGate').classList.add('on');$('proGate').scrollTop=0;}
-function closeProPlan(){stopPixTimers();$('proGate').classList.remove('on');}
+function closeProPlan(){stopPixTimers();$('pixBox').classList.remove('on');$('proGate').classList.remove('on');}
 function fmtTrial(ms){const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
 function stopTrialTimer(){clearInterval(trialTimerId);trialTimerId=null;trialActive=false;trialPending=false;$('trialTimer').classList.remove('on');}
 function endTrial(){stopTrialTimer();trialUsedServer=true;
@@ -5341,9 +5387,12 @@ function stopPixTimers(){clearInterval(pixPollId);clearInterval(pixCountId);pixP
 function resetPixUI(){stopPixTimers();pixPaymentId=null;pixCodeText='';
   $('pixBox').classList.remove('on');$('pixPay').style.display='block';$('pixSuccess').classList.remove('on');
   $('pixNew').classList.remove('on');$('pixFallback').classList.remove('on');
+  const st=$('pixOrderStatus');st.textContent='Pendente';st.className='v';
+  $('pixCreatedAt').textContent='—';$('pixOrderId').textContent='—';
   $('proSubscribe').style.display='';document.querySelector('.pro-pay').style.display='';}
 function pixExpiredUI(msg){stopPixTimers();
   $('pixStatus').textContent=msg||'⌛ Esse código Pix expirou. Gera um novo para pagar.';
+  const st=$('pixOrderStatus');st.textContent='Expirado';st.className='v bad';
   $('pixCountdown').textContent='';$('pixNew').classList.add('on');}
 function showPix(pix){pixPaymentId=pix.paymentId;pixCodeText=pix.qrCode||'';
   pixExpiresAt=pix.expiresAt?new Date(pix.expiresAt).getTime():Date.now()+30*60*1000;
@@ -5352,16 +5401,18 @@ function showPix(pix){pixPaymentId=pix.paymentId;pixCodeText=pix.qrCode||'';
   $('pixCode').textContent=pixCodeText;
   $('pixCopy').textContent='📋 Copiar código Pix';
   $('pixStatus').textContent='⏳ Aguardando o pagamento... pode pagar, eu fico de olho aqui.';
+  const st=$('pixOrderStatus');st.textContent='Pendente';st.className='v';
+  $('pixCreatedAt').textContent=new Date().toLocaleString('pt-BR');
+  $('pixOrderId').textContent=pix.paymentId||'—';
   $('pixNew').classList.remove('on');$('pixFallback').classList.remove('on');
   $('pixSuccess').classList.remove('on');$('pixPay').style.display='block';
-  $('pixBox').classList.add('on');
+  $('pixBox').classList.add('on');$('pixBox').scrollTop=0;
   $('proSubscribe').style.display='none';document.querySelector('.pro-pay').style.display='none';
   document.querySelector('.pro-signup').style.display='none';
-  $('proGate').scrollTop=0;
   stopPixTimers();
   const tick=()=>{const left=pixExpiresAt-Date.now();
     if(left<=0){pixExpiredUI();return;}
-    $('pixCountdown').textContent='⌛ Código válido por mais '+fmtTrial(left);};
+    $('pixCountdown').textContent='🕐 Tempo de validade: '+fmtTrial(left);};
   tick();pixCountId=setInterval(tick,1000);
   const poll=async()=>{if(!pixPaymentId)return;
     try{const d=await apiJSON('/api/checkout/pix/'+encodeURIComponent(pixPaymentId));
@@ -5369,10 +5420,11 @@ function showPix(pix){pixPaymentId=pix.paymentId;pixCodeText=pix.qrCode||'';
         stopPixTimers();
         if(d.user){window.setAccountUser(d.user);window.dispatchEvent(new CustomEvent('interlive-account-changed'));}
         else{try{const me=await apiJSON('/api/me');window.setAccountUser(me.user);}catch(e){}}
-        $('pixPay').style.display='none';$('pixSuccess').classList.add('on');$('proGate').scrollTop=0;
+        const st=$('pixOrderStatus');st.textContent='Confirmado ✅';st.className='v ok';
+        $('pixPay').style.display='none';$('pixSuccess').classList.add('on');$('pixBox').scrollTop=0;
         return;}
       if(['cancelled','rejected','expired'].includes(d.status))
-        pixExpiredUI('❌ Esse Pix não foi concluído ('+d.status+'). Gera um novo código para tentar de novo.');
+        pixExpiredUI('❌ Esse Pix não foi concluído. Gera um novo código para tentar de novo.');
     }catch(e){/* rede oscilou: continua tentando no próximo ciclo */}};
   pixPollId=setInterval(poll,4000);poll();}
 $('pixCopy').onclick=async()=>{
@@ -5386,6 +5438,9 @@ $('pixNew').onclick=async()=>{const b=$('pixNew');b.disabled=true;b.textContent=
   catch(e){if(e.code==='pix_direct_failed'){$('pixFallback').classList.add('on');}
     $('pixStatus').textContent='⚠️ '+e.message;}
   b.disabled=false;b.textContent='Gerar novo código Pix';};
+$('pixClose').onclick=()=>{resetPixUI();
+  document.querySelector('.pro-signup').style.display=accountUser?'none':'block';
+  $('proGate').scrollTop=0;};
 $('pixEnter').onclick=()=>{resetPixUI();closeProPlan();
   $('status').textContent='👑 Pro ativo! Todos os jogos liberados. Escolhe um e boa live! 🎉';};
 $('pixFallback').onclick=async()=>{const b=$('pixFallback');b.disabled=true;b.textContent='Abrindo o Mercado Pago... ⏳';
