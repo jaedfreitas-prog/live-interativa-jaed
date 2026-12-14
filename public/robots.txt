@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://live-interativa-jaed.onrender.com/sitemap.xml
