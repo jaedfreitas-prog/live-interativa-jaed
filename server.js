@@ -9,45 +9,176 @@ const { WebSocketServer } = WebSocket;
 const { TikTokLiveConnection, WebcastEvent } = require('tiktok-live-connector');
 
 const PORT = process.env.PORT || 3000;
-const clients = new Set();
-let connection = null;
-let currentUser = null;
 
-function broadcast(obj) {
+// ===== Multiusuário: uma sessão de live por usuário Pro =====
+// Cada usuário conecta o próprio @ e recebe SÓ os eventos da live dele
+// (sala WebSocket por userId). Limites protegem o servidor e o IP único:
+// teto de lives simultâneas, 1 conexão TikTok por usuário, fila espaçada
+// de conexões, backoff em erro, anti-flood de eventos e limpeza por
+// inatividade. Configurável por variáveis de ambiente.
+const MAX_LIVES = Math.max(1, Number(process.env.MAX_LIVES) || 60);
+const LIVE_IDLE_MS = Math.max(60000, Number(process.env.LIVE_IDLE_MS) || 30 * 60 * 1000); // sem eventos
+const LIVE_NO_CLIENT_MS = Math.max(30000, Number(process.env.LIVE_NO_CLIENT_MS) || 2 * 60 * 1000); // sem tela aberta
+const CONNECT_SPACING_MS = Math.max(0, Number(process.env.CONNECT_SPACING_MS) || 1500); // respiro entre conexões TikTok (IP único)
+const MAX_EVENTS_PER_SEC = Math.max(10, Number(process.env.MAX_EVENTS_PER_SEC) || 200);
+const sessions = new Map(); // userId -> sessão
+let lastConnectAt = 0;
+let connectQueue = Promise.resolve();
+
+function activeLiveCount() {
+  let n = 0;
+  for (const s of sessions.values()) if (s.connection || s.connecting) n++;
+  return n;
+}
+function getSession(userId) {
+  let s = sessions.get(userId);
+  if (!s) {
+    s = { userId, tiktokUser: null, connection: null, connecting: false,
+      clients: new Set(), lastEventAt: Date.now(), noClientSince: null,
+      failures: 0, cooldownUntil: 0, cleanupTimer: null,
+      floodWindowStart: Date.now(), floodCount: 0, dropped: 0 };
+    sessions.set(userId, s);
+  }
+  return s;
+}
+function sendToSession(s, obj) {
   const msg = JSON.stringify(obj);
-  for (const ws of clients) if (ws.readyState === 1) ws.send(msg);
+  for (const ws of s.clients) if (ws.readyState === 1) { try { ws.send(msg); } catch {} }
+}
+// Anti-flood: teto de eventos/segundo por sessão; excesso é descartado
+// (live gigante não derruba as outras). Presentes nunca são descartados
+// antes de chat/curtida: eles têm prioridade dentro do teto.
+function emitToSession(s, obj) {
+  const now = Date.now();
+  if (now - s.floodWindowStart >= 1000) { s.floodWindowStart = now; s.floodCount = 0; }
+  s.floodCount++;
+  if (s.floodCount > MAX_EVENTS_PER_SEC && obj.type !== 'gift' && obj.type !== 'status') { s.dropped++; return; }
+  if (s.floodCount > MAX_EVENTS_PER_SEC * 2) { s.dropped++; return; }
+  s.lastEventAt = now;
+  sendToSession(s, obj);
+}
+async function disconnectSession(s, reason) {
+  if (s.cleanupTimer) { clearTimeout(s.cleanupTimer); s.cleanupTimer = null; }
+  const conn = s.connection;
+  s.connection = null; s.connecting = false;
+  if (conn) { try { await conn.disconnect(); } catch {} }
+  if (reason) sendToSession(s, { type: 'status', text: reason });
+}
+function scheduleNoClientCleanup(s) {
+  if (s.cleanupTimer) clearTimeout(s.cleanupTimer);
+  s.noClientSince = Date.now();
+  s.cleanupTimer = setTimeout(() => {
+    if (s.clients.size === 0) {
+      disconnectSession(s).finally(() => { if (s.clients.size === 0) sessions.delete(s.userId); });
+    }
+  }, LIVE_NO_CLIENT_MS);
+  if (s.cleanupTimer.unref) s.cleanupTimer.unref();
+}
+// Varredura periódica: live sem eventos há muito tempo libera a vaga.
+const idleSweeper = setInterval(() => {
+  const now = Date.now();
+  for (const s of [...sessions.values()]) {
+    if ((s.connection || s.connecting) && now - s.lastEventAt > LIVE_IDLE_MS) {
+      console.log('[live] sessão', s.userId, 'encerrada por inatividade');
+      disconnectSession(s, 'Live encerrada por inatividade. Toque em Conectar para voltar.');
+    }
+    if (!s.connection && !s.connecting && s.clients.size === 0) sessions.delete(s.userId);
+  }
+}, 60000);
+if (idleSweeper.unref) idleSweeper.unref();
+
+// Mock SÓ para teste local automatizado (nunca definir em produção):
+// emite um presente/comentário identificados pelo @ conectado.
+class MockTikTokConnection extends require('events').EventEmitter {
+  constructor(username) { super(); this.username = username; }
+  async connect() {
+    setTimeout(() => {
+      this.emit(WebcastEvent.GIFT, { user: { uniqueId: 'fan_' + this.username, nickname: 'Fã de ' + this.username, profilePictureUrl: '' },
+        giftDetails: { giftName: 'Rosa', diamondCount: 1, giftType: 0 }, repeatCount: 1, repeatEnd: true });
+      this.emit(WebcastEvent.CHAT, { user: { uniqueId: 'fan_' + this.username, nickname: 'Fã', profilePictureUrl: '' },
+        comment: 'oi da live de ' + this.username });
+    }, 60);
+    return { roomId: 'mock-' + this.username };
+  }
+  async disconnect() {}
 }
 
-async function connectTikTok(username) {
-  if (connection) { try { await connection.disconnect(); } catch {} connection = null; }
-  currentUser = username.replace('@', '').trim();
-  broadcast({ type: 'status', text: `Conectando em @${currentUser}...` });
-  connection = new TikTokLiveConnection(currentUser, { processInitialData: false });
+async function connectTikTok(userId, username) {
+  const s = getSession(userId);
+  const clean = String(username || '').replace('@', '').trim().slice(0, 64);
+  if (!clean) return { ok: false, status: 400, error: 'Digita seu @ do TikTok.' };
+  const now = Date.now();
+  if (now < s.cooldownUntil) {
+    const secs = Math.ceil((s.cooldownUntil - now) / 1000);
+    return { ok: false, status: 429, error: `Calma aí 💞 Tenta conectar de novo em ${secs}s.` };
+  }
+  // Teto de lives simultâneas (reconectar a própria não conta de novo).
+  if (!s.connection && !s.connecting && activeLiveCount() >= MAX_LIVES) {
+    return { ok: false, status: 429, error: 'A plataforma está cheia agora 😅 Tenta de novo em alguns minutos.' };
+  }
+  // 1 conexão por usuário: reconectar substitui a anterior.
+  if (s.connection || s.connecting) await disconnectSession(s);
+  s.tiktokUser = clean;
+  s.connecting = true;
+  s.lastEventAt = Date.now();
+  sendToSession(s, { type: 'status', text: `Conectando em @${clean}...` });
+
+  const connection = process.env.TIKTOK_MOCK === '1'
+    ? new MockTikTokConnection(clean)
+    : new TikTokLiveConnection(clean, { processInitialData: false });
+  s.connection = connection;
+  const alive = () => s.connection === connection;
 
   connection.on(WebcastEvent.GIFT, d => {
+    if (!alive()) return;
     if (d.giftDetails?.giftType === 1 && !d.repeatEnd) return; // espera combo terminar
-    broadcast({ type: 'gift', user: d.user?.uniqueId || 'alguém', nickname: d.user?.nickname || '',
+    emitToSession(s, { type: 'gift', user: d.user?.uniqueId || 'alguém', nickname: d.user?.nickname || '',
       gift: d.giftDetails?.giftName || 'Presente', coins: (d.giftDetails?.diamondCount || 1) * (d.repeatCount || 1),
       avatar: d.user?.profilePictureUrl || '' });
   });
-  connection.on(WebcastEvent.CHAT, d => broadcast({ type: 'chat', user: d.user?.uniqueId || '', nickname: d.user?.nickname || '', comment: d.comment || '', avatar: d.user?.profilePictureUrl || '' }));
-  connection.on(WebcastEvent.LIKE, d => broadcast({ type: 'like', user: d.user?.uniqueId || '', nickname: d.user?.nickname || '', count: d.likeCount || 1, total: d.totalLikeCount || 0, avatar: d.user?.profilePictureUrl || '' }));
-  connection.on(WebcastEvent.FOLLOW, d => broadcast({ type: 'follow', user: d.user?.uniqueId || '', nickname: d.user?.nickname || '', avatar: d.user?.profilePictureUrl || '' }));
-  connection.on(WebcastEvent.SHARE, d => broadcast({ type: 'share', user: d.user?.uniqueId || '' }));
-  connection.on(WebcastEvent.MEMBER, d => broadcast({ type: 'join', user: d.user?.uniqueId || '', nickname: d.user?.nickname || '', avatar: d.user?.profilePictureUrl || '' }));
+  connection.on(WebcastEvent.CHAT, d => { if (alive()) emitToSession(s, { type: 'chat', user: d.user?.uniqueId || '', nickname: d.user?.nickname || '', comment: d.comment || '', avatar: d.user?.profilePictureUrl || '' }); });
+  connection.on(WebcastEvent.LIKE, d => { if (alive()) emitToSession(s, { type: 'like', user: d.user?.uniqueId || '', nickname: d.user?.nickname || '', count: d.likeCount || 1, total: d.totalLikeCount || 0, avatar: d.user?.profilePictureUrl || '' }); });
+  connection.on(WebcastEvent.FOLLOW, d => { if (alive()) emitToSession(s, { type: 'follow', user: d.user?.uniqueId || '', nickname: d.user?.nickname || '', avatar: d.user?.profilePictureUrl || '' }); });
+  connection.on(WebcastEvent.SHARE, d => { if (alive()) emitToSession(s, { type: 'share', user: d.user?.uniqueId || '' }); });
+  connection.on(WebcastEvent.MEMBER, d => { if (alive()) emitToSession(s, { type: 'join', user: d.user?.uniqueId || '', nickname: d.user?.nickname || '', avatar: d.user?.profilePictureUrl || '' }); });
   connection.on(WebcastEvent.ROOM_USER, d => {
+    if (!alive()) return;
     const count = parseInt(d.totalUser || d.total || '0', 10);
-    if (!Number.isNaN(count)) broadcast({ type: 'viewers', count });
+    if (!Number.isNaN(count)) emitToSession(s, { type: 'viewers', count });
   });
-  connection.on(WebcastEvent.STREAM_END, () => broadcast({ type: 'status', text: 'A live terminou.' }));
+  connection.on(WebcastEvent.STREAM_END, () => {
+    if (!alive()) return;
+    sendToSession(s, { type: 'status', text: 'A live terminou.' });
+    disconnectSession(s);
+  });
+
+  // Fila global espaçada: muitas conexões ao mesmo tempo do mesmo IP
+  // podem ser bloqueadas pelo TikTok; uma de cada vez, com respiro.
+  const attempt = async () => {
+    const wait = Math.max(0, lastConnectAt + CONNECT_SPACING_MS - Date.now());
+    if (wait) await new Promise(r => setTimeout(r, wait));
+    lastConnectAt = Date.now();
+    return connection.connect();
+  };
+  const queued = connectQueue.then(attempt, attempt);
+  connectQueue = queued.catch(() => {});
 
   try {
-    const state = await connection.connect();
-    broadcast({ type: 'status', text: `Conectado na live de @${currentUser}! Sala ${state.roomId}` });
-    return { ok: true };
+    const state = await queued;
+    if (!alive()) return { ok: false, status: 409, error: 'Conexão substituída.' };
+    s.connecting = false;
+    s.failures = 0;
+    s.lastEventAt = Date.now();
+    sendToSession(s, { type: 'status', text: `Conectado na live de @${clean}! Sala ${state.roomId}` });
+    console.log('[live] usuário', userId, 'conectado em @' + clean, `(${activeLiveCount()}/${MAX_LIVES} lives)`);
+    return { ok: true, lives: activeLiveCount(), maxLives: MAX_LIVES };
   } catch (e) {
-    broadcast({ type: 'status', text: `Não consegui conectar: ${e.message}. A live está no ar?` });
-    return { ok: false, error: e.message };
+    if (alive()) { s.connection = null; s.connecting = false; }
+    s.failures++;
+    // Backoff exponencial por usuário: 5s, 10s, 20s... teto 5 min.
+    s.cooldownUntil = Date.now() + Math.min(5 * 60 * 1000, 5000 * 2 ** (s.failures - 1));
+    sendToSession(s, { type: 'status', text: `Não consegui conectar: ${e.message}. A live está no ar?` });
+    return { ok: false, status: 502, error: e.message };
   }
 }
 
@@ -518,7 +649,7 @@ async function handleAuthAPI(req, res, pathname) {
     }
     if (req.method === 'POST' && pathname === '/api/logout') {
       const data = verifyToken(tokenFromReq(req));
-      if (data) lastSeen.delete(data.sub);
+      if (data) { lastSeen.delete(data.sub); const s = sessions.get(data.sub); if (s) disconnectSession(s); }
       return sendJSON(res, 200, { ok: true }, { 'Set-Cookie': 'interlive_session=; HttpOnly; Path=/; SameSite=Lax; Max-Age=0' });
     }
     if (req.method === 'GET' && pathname === '/api/me') {
@@ -662,7 +793,7 @@ async function handleAuthAPI(req, res, pathname) {
         if (!target) return sendJSON(res, 404, { error: 'Usuário não encontrado.' });
         if (target.admin) return sendJSON(res, 400, { error: 'A conta administradora não pode ser bloqueada.' });
         await setUserStatus(target.id, m[2] === 'block' ? 'bloqueado' : 'ativo');
-        if (m[2] === 'block') lastSeen.delete(target.id);
+        if (m[2] === 'block') { lastSeen.delete(target.id); const s = sessions.get(target.id); if (s) { disconnectSession(s, 'Sua conta foi bloqueada.'); for (const ws of [...s.clients]) { try { ws.close(4403, 'bloqueado'); } catch {} } } }
         return sendJSON(res, 200, { ok: true });
       }
       const pr = /^\/api\/admin\/users\/(\d+)\/pro$/.exec(pathname);
@@ -670,7 +801,7 @@ async function handleAuthAPI(req, res, pathname) {
         const target = await findUserById(Number(pr[1]));
         if (!target) return sendJSON(res, 404, { error: 'Usuário não encontrado.' });
         if (target.admin) return sendJSON(res, 400, { error: 'A administradora já tem tudo liberado. 👑' });
-        if (req.method === 'DELETE') { await setUserPro(target.id, null); return sendJSON(res, 200, { ok: true }); }
+        if (req.method === 'DELETE') { await setUserPro(target.id, null); const s = sessions.get(target.id); if (s) disconnectSession(s, 'Seu Pro terminou.'); return sendJSON(res, 200, { ok: true }); }
         const { dias } = await readJSONBody(req).catch(() => ({}));
         const d = Math.min(366, Math.max(1, Number(dias) || 30));
         await setUserPro(target.id, new Date(Date.now() + d * 24 * 3600 * 1000).toISOString());
@@ -681,7 +812,7 @@ async function handleAuthAPI(req, res, pathname) {
         const target = await findUserById(Number(d[1]));
         if (!target) return sendJSON(res, 404, { error: 'Usuário não encontrado.' });
         if (target.admin) return sendJSON(res, 400, { error: 'A conta administradora não pode ser apagada.' });
-        await deleteUser(target.id); lastSeen.delete(target.id);
+        await deleteUser(target.id); lastSeen.delete(target.id); const s = sessions.get(target.id); if (s) { disconnectSession(s); for (const ws of [...s.clients]) { try { ws.close(4403, 'conta apagada'); } catch {} } sessions.delete(target.id); }
         return sendJSON(res, 200, { ok: true });
       }
       return sendJSON(res, 404, { error: 'Rota admin não encontrada.' });
@@ -695,8 +826,9 @@ async function handleAuthAPI(req, res, pathname) {
 
 const server = http.createServer(async (req, res) => {
   const pathname0 = new URL(req.url, 'http://x').pathname;
+  if (pathname0 === '/healthz') { sendJSON(res, 200, { ok: true, lives: activeLiveCount(), maxLives: MAX_LIVES }); return; }
   if (pathname0.startsWith('/api/')) { handleAuthAPI(req, res, pathname0); return; }
-  if (req.url.startsWith('/tts') || req.url.startsWith('/connect')) {
+  if (req.url.startsWith('/tts') || req.url.startsWith('/connect') || req.url.startsWith('/disconnect')) {
     // Conectar no TikTok e voz (/tts): só Pro/admin, sem exceção pública.
     const me = dbReady ? await currentUserFromReq(req).catch(() => null) : null;
     if (!isProUser(me)) {
@@ -704,16 +836,25 @@ const server = http.createServer(async (req, res) => {
     }
   }
   if (req.url.startsWith('/tts')) { handleTTS(req, res); return; }
-  if (req.url.startsWith('/connect')) {
+  if (req.url.startsWith('/connect') || req.url.startsWith('/disconnect')) {
+    const me = await currentUserFromReq(req).catch(() => null);
+    if (!isProUser(me)) { sendJSON(res, 403, { error: 'Este jogo é do InterLive Pro. 👑', code: 'pro_required' }); return; }
+    if (req.url.startsWith('/disconnect')) {
+      const s = sessions.get(me.id);
+      if (s) await disconnectSession(s, 'Desconectado da live.');
+      sendJSON(res, 200, { ok: true }); return;
+    }
     const u = new URL(req.url, 'http://x').searchParams.get('user') || '';
-    connectTikTok(u).then(r => { res.writeHead(200, {'Content-Type':'application/json'}); res.end(JSON.stringify(r)); });
+    const r = await connectTikTok(me.id, u);
+    sendJSON(res, r.ok ? 200 : (r.status || 502), r);
     return;
   }
   const pathname = new URL(req.url, 'http://x').pathname;
   const file = pathname === '/' ? 'index.html' : pathname.slice(1);
   const fp = path.join(__dirname, 'public', file);
   const TYPES = { '.html': 'text/html; charset=utf-8', '.webmanifest': 'application/manifest+json; charset=utf-8',
-    '.js': 'text/javascript; charset=utf-8', '.png': 'image/png', '.json': 'application/json; charset=utf-8' };
+    '.js': 'text/javascript; charset=utf-8', '.png': 'image/png', '.json': 'application/json; charset=utf-8',
+    '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8' };
   if (fp.startsWith(path.join(__dirname, 'public')) && fs.existsSync(fp) && fs.statSync(fp).isFile()) {
     // Página, SW e manifest nunca ficam em cache (senão o iPhone abre versão velha);
     // ícones podem cachear.
@@ -728,11 +869,34 @@ const server = http.createServer(async (req, res) => {
 const wss = new WebSocketServer({ server, verifyClient: async (info, cb) => {
   try {
     const u = dbReady ? await currentUserFromReq(info.req) : null;
-    cb(isProUser(u), 403, 'pro necessario');
+    if (!isProUser(u)) return cb(false, 403, 'pro necessario');
+    info.req.interliveUserId = u.id;
+    cb(true);
   } catch { cb(false, 403, 'pro necessario'); }
 } });
-wss.on('connection', ws => { clients.add(ws); ws.on('close', () => clients.delete(ws));
-  ws.send(JSON.stringify({ type: 'status', text: currentUser ? `Ouvindo @${currentUser}` : 'Digite seu @ e toque em Conectar' })); });
+wss.on('connection', (ws, req) => {
+  const s = getSession(req.interliveUserId);
+  if (s.cleanupTimer) { clearTimeout(s.cleanupTimer); s.cleanupTimer = null; }
+  s.clients.add(ws);
+  ws.isAlive = true;
+  ws.on('pong', () => { ws.isAlive = true; });
+  ws.on('close', () => {
+    s.clients.delete(ws);
+    if (s.clients.size === 0) scheduleNoClientCleanup(s);
+  });
+  ws.on('error', () => { try { ws.terminate(); } catch {} });
+  ws.send(JSON.stringify({ type: 'status', text: s.tiktokUser && (s.connection || s.connecting)
+    ? `Ouvindo @${s.tiktokUser}` : 'Digite seu @ e toque em Conectar' }));
+});
+// Ping/pong: derruba tela morta para não segurar vaga de live.
+const wsHeartbeat = setInterval(() => {
+  for (const s of sessions.values()) for (const ws of [...s.clients]) {
+    if (ws.isAlive === false) { try { ws.terminate(); } catch {} s.clients.delete(ws); continue; }
+    ws.isAlive = false;
+    try { ws.ping(); } catch {}
+  }
+}, 30000);
+if (wsHeartbeat.unref) wsHeartbeat.unref();
 
 initDB().catch(e => console.error('[auth] Falha ao iniciar banco:', e.message))
-  .finally(() => server.listen(PORT, () => console.log(`InterLive em http://localhost:${PORT}`)));
+  .finally(() => server.listen(PORT, () => console.log(`InterLive em http://localhost:${PORT} (máx. ${MAX_LIVES} lives simultâneas)`)));
